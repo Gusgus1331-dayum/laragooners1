@@ -1,61 +1,54 @@
-<?= $this->extend('layouts/main') ?>
-<?= $this->section('content') ?>
+<?= view('partials/header', ['judulHalaman' => $mode === 'edit' ? 'Ubah Kegiatan' : 'Tambah Kegiatan']) ?>
 
-<div class="row justify-content-center">
-    <div class="col-md-6">
-        <div class="card p-4">
-            <h5 class="mb-4 fw-bold"><?= $mode === 'edit' ? 'Ubah Kegiatan' : 'Tambah Kegiatan' ?></h5>
+<h2><?= $mode === 'edit' ? 'Ubah Kegiatan' : 'Tambah Kegiatan' ?></h2>
 
-            <?php if ($errors = session('errors')): ?>
-                <div class="alert alert-danger py-2 small">
-                    <ul class="mb-0 ps-3">
-                        <?php foreach ($errors as $error): ?>
-                            <li><?= esc($error) ?></li>
-                        <?php endforeach; ?>
-                    </ul>
-                </div>
-            <?php endif; ?>
-
-            <form action="<?= esc($action) ?>" method="post">
-                <?= csrf_field() ?>
-
-                <div class="mb-3">
-                    <label class="form-label small fw-bold">Judul</label>
-                    <input type="text" name="judul" class="form-control form-control-sm" value="<?= esc(old('judul') ?? ($item['judul'] ?? '')) ?>" required>
-                </div>
-
-                <div class="mb-3">
-                    <label class="form-label small fw-bold">Kategori</label>
-                    <select name="kategori" class="form-select form-select-sm" required>
-                        <option value="">-- Pilih Kategori --</option>
-                        <?php
-                        // Cek apakah $daftarKategori ada isinya
-                        if (!empty($daftarKategori)):
-                            $currentKategori = old('kategori') ?? ($item['kategori'] ?? '');
-                            foreach ($daftarKategori as $kat):
-                        ?>
-                                <option value="<?= esc($kat['kategori']) ?>" <?= $currentKategori === $kat['kategori'] ? 'selected' : '' ?>>
-                                    <?= esc($kat['kategori']) ?>
-                                </option>
-                        <?php
-                            endforeach;
-                        endif;
-                        ?>
-                    </select>
-                </div>
-
-                <div class="mb-4">
-                    <label class="form-label small fw-bold">Kuota</label>
-                    <input type="number" name="kuota" class="form-control form-control-sm" value="<?= esc(old('kuota') ?? ($item['kuota'] ?? 0)) ?>" required>
-                </div>
-
-                <div class="d-flex justify-content-between">
-                    <a href="<?= site_url('kegiatan') ?>" class="btn btn-light btn-sm border">Batal</a>
-                    <button type="submit" class="btn btn-primary btn-sm">Simpan</button>
-                </div>
-            </form>
-        </div>
+<!-- 1. TAMPILAN PESAN ERROR -->
+<?php $errors = session('errors') ?? []; ?>
+<?php if ($errors !== []): ?>
+    <div role="alert" style="color:#a10000; border: 1px solid #a10000; padding: 10px; margin-bottom: 15px;">
+        <strong>Periksa kembali data:</strong>
+        <ul>
+            <?php foreach ($errors as $message): ?>
+                <li><?= esc($message) ?></li>
+            <?php endforeach; ?>
+        </ul>
     </div>
-</div>
+<?php endif; ?>
 
-<?= $this->endSection() ?>
+<!-- TAMBAHAN "novalidate" BIAR BROWSER GAK NGEBLOKIR -->
+<form action="<?= esc($action) ?>" method="post" novalidate>
+    <?= csrf_field() ?>
+
+    <!-- INPUT JUDUL -->
+    <p>
+        <label for="judul">Judul Kegiatan</label><br>
+        <input id="judul" name="judul" type="text" maxlength="150" value="<?= esc(old('judul') ?? ($item['judul'] ?? '')) ?>">
+    </p>
+
+    <!-- INPUT KATEGORI (DROPDOWN) -->
+    <p>
+        <label for="kategori">Kategori</label><br>
+        <select id="kategori" name="kategori">
+            <option value="">-- Pilih Kategori --</option>
+            <?php
+            $list_kategori = ['Teknologi', 'Kreatif', 'Komunikasi', 'UKM'];
+            $selected = old('kategori') ?? ($item['kategori'] ?? '');
+            foreach ($list_kategori as $kat) {
+                $is_selected = ($selected === $kat) ? 'selected' : '';
+                echo "<option value='$kat' $is_selected>$kat</option>";
+            }
+            ?>
+        </select>
+    </p>
+
+    <!-- INPUT KUOTA -->
+    <p>
+        <label for="kuota">Kuota</label><br>
+        <input id="kuota" name="kuota" type="number" min="0" max="1000" value="<?= esc(old('kuota') ?? ($item['kuota'] ?? 0)) ?>">
+    </p>
+
+    <button type="submit">Simpan</button>
+    <a href="<?= site_url('kegiatan') ?>">Batal</a>
+</form>
+
+<?= view('partials/footer') ?>

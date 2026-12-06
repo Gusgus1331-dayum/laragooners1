@@ -32,12 +32,4 @@ class KegiatanModel extends Model
             ->get()
             ->getResultArray();
     }
-    public function daftarKategori(): array
-    {
-        return $this->builder()
-            ->select('kategori')
-            ->distinct()
-            ->orderBy('kategori', 'ASC')
-            ->get()->getResultArray();
-    }
 }

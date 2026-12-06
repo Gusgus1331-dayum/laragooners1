@@ -1,29 +1,31 @@
-<?= $this->extend('layouts/main') ?>
-<?= $this->section('content') ?>
+<!DOCTYPE html>
+<html lang="id">
 
-<div class="row justify-content-center mt-5">
-    <div class="col-md-4">
-        <div class="card p-4">
-            <h4 class="text-center mb-4">Login Portal</h4>
+<head>
+    <meta charset="utf-8">
+    <title>Login Portal Kegiatan</title>
+</head>
 
-            <?php if (session('error')): ?>
-                <div class="alert alert-danger py-2 small"><?= esc(session('error')) ?></div>
-            <?php endif; ?>
+<body>
+    <h1>Login Portal Kegiatan Kampus</h1>
 
-            <form method="post" action="<?= site_url('login') ?>">
-                <?= csrf_field() ?>
-                <div class="mb-3">
-                    <label class="form-label small fw-bold">Email</label>
-                    <input type="email" name="email" class="form-control form-control-sm" value="<?= esc(old('email')) ?>" required>
-                </div>
-                <div class="mb-4">
-                    <label class="form-label small fw-bold">Password</label>
-                    <input type="password" name="password" class="form-control form-control-sm" required>
-                </div>
-                <button type="submit" class="btn btn-primary w-100 btn-sm">Masuk</button>
-            </form>
-        </div>
-    </div>
-</div>
+    <?php if (session('error')): ?>
+        <p role="alert" style="color:red">
+            <?= esc(session('error')) ?>
+        </p>
+    <?php endif; ?>
 
-<?= $this->endSection() ?>
+    <form method="post" action="<?= site_url('login') ?>">
+        <?= csrf_field() ?>
+        <label>Email
+            <input type="email" name="email" value="<?= esc(old('email')) ?>" required>
+        </label><br>
+        <label>Password
+            <input type="password" name="password" required>
+        </label><br>
+        <button type="submit">Masuk</button>
+    </form>
+    <a href="<?= site_url('kegiatan') ?>">Lihat kegiatan publik</a>
+</body>
+
+</html>

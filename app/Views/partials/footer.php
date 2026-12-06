@@ -1,5 +1,5 @@
 <hr>
-<footer><small>Pemrograman Framework - Minggu 7</small></footer>
+<footer><small>Pemrograman Framework - Minggu 5</small></footer>
 </body>
 
 </html>

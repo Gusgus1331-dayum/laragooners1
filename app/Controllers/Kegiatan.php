@@ -95,10 +95,9 @@ class Kegiatan extends BaseController
     {
         helper(['url', 'form']);
         return view('kegiatan/form', [
-            'mode'           => 'tambah',
-            'action'         => site_url('kegiatan/simpan'),
-            'item'           => [],
-            'daftarKategori' => $this->modelKegiatan()->daftarKategori(), // INI WAJIB ADA
+            'mode'   => 'tambah',
+            'action' => site_url('kegiatan/simpan'),
+            'item'   => [],
         ]);
     }
 
@@ -118,12 +117,12 @@ class Kegiatan extends BaseController
     {
         helper(['url', 'form']);
         return view('kegiatan/form', [
-            'mode'           => 'edit',
-            'action'         => site_url('kegiatan/' . $id . '/update'),
-            'item'           => $this->pastikanAda($id),
-            'daftarKategori' => $this->modelKegiatan()->daftarKategori(), // INI WAJIB ADA
+            'mode'   => 'edit',
+            'action' => site_url('kegiatan/' . $id . '/update'),
+            'item'   => $this->pastikanAda($id),
         ]);
     }
+
     public function perbarui(int $id)
     {
         $this->pastikanAda($id);
