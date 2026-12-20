@@ -1,0 +1,28 @@
+:root {
+  --portal-accent: #087b83;
+}
+.app-header .navbar-nav .nav-link {
+  font-weight: 500;
+}
+.app-sidebar .brand-link {
+  padding: 1rem;
+  display: block;
+}
+.app-content {
+  padding-bottom: 1.25rem;
+}
+.card-title {
+  font-weight: 600;
+}
+.table td,
+.table th {
+  vertical-align: middle;
+}
+@media (max-width: 576px) {
+  .card-header {
+    align-items: flex-start !important;
+  }
+  .table {
+    font-size: 0.875rem;
+  }
+}
