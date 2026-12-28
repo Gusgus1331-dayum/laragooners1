@@ -4,8 +4,10 @@ namespace App\Controllers;
 
 use App\Libraries\AuditLogger;
 use App\Libraries\LoginThrottle;
+use App\Libraries\PengolahGambar;
 use App\Models\UserModel;
 use CodeIgniter\Database\Exceptions\DatabaseException;
+use Throwable;
 
 class Registrasi extends BaseController
 {
@@ -47,6 +49,11 @@ class Registrasi extends BaseController
             'nim'   => UserModel::ATURAN_DATA['nim'] . '|is_unique[akun.nim]',
             'prodi' => UserModel::ATURAN_DATA['prodi'],
         ]);
+        $foto = $this->request->getFile('foto');
+
+        if ($adaFoto = $foto !== null && $foto->getError() !== UPLOAD_ERR_NO_FILE) {
+            $aturan['foto'] = 'uploaded[foto]|' . PengolahGambar::aturan('foto');
+        }
 
         if (! $this->validateData($data, $aturan, $this->pesan())) {
             $pembatas->catat(LoginThrottle::DAFTAR, $data['email'], false);
@@ -55,10 +62,21 @@ class Registrasi extends BaseController
         }
 
         unset($data['konfirmasi']);
+        $pengolah = PengolahGambar::profil();
+        $berkas   = [];
 
         try {
-            $user = model(UserModel::class)->buatAkun($data, $pengunjung ? 'pengunjung' : 'mahasiswa');
+            $berkas = $adaFoto ? $pengolah->buat($foto->getTempName()) : [];
+        } catch (Throwable $e) {
+            log_message('error', 'Foto pendaftaran gagal: ' . $e->getMessage());
+
+            return $this->ulangi($data, ['Foto tidak bisa dipakai. Pilih foto lain, atau kosongkan dulu.']);
+        }
+
+        try {
+            $user = model(UserModel::class)->buatAkun($data + $berkas, $pengunjung ? 'pengunjung' : 'mahasiswa');
         } catch (DatabaseException $e) {
+            $pengolah->hapus($berkas);
             // Dua pendaftaran bersamaan bisa lolos validasi, lalu ditolak indeks unik.
             $pembatas->catat(LoginThrottle::DAFTAR, $data['email'], false);
             log_message('error', 'Registrasi gagal: ' . $e->getMessage());
@@ -87,6 +105,7 @@ class Registrasi extends BaseController
             'email'      => UserModel::PESAN_EMAIL,
             'password'   => UserModel::PESAN_SANDI,
             'konfirmasi' => ['matches' => 'Ulangi kata sandi yang sama.'],
+            'foto'       => PengolahGambar::PESAN,
         ];
     }
 }

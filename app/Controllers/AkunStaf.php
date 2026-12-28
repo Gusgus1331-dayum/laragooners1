@@ -20,40 +20,47 @@ class AkunStaf extends KelolaAkun
     public function simpan()
     {
         $data = [
-            'nama'  => trim((string) $this->request->getPost('nama')),
-            'email' => strtolower(trim((string) $this->request->getPost('email'))),
-            'role'  => (string) $this->request->getPost('role'),
+            'nama'       => trim((string) $this->request->getPost('nama')),
+            'email'      => strtolower(trim((string) $this->request->getPost('email'))),
+            'role'       => (string) $this->request->getPost('role'),
+            'password'   => (string) $this->request->getPost('password'),
+            'konfirmasi' => (string) $this->request->getPost('konfirmasi'),
         ];
         $aturan = [
-            'nama'  => 'required|max_length[100]',
-            'email' => 'required|valid_email|max_length[190]|is_unique[auth_identities.secret]',
-            'role'  => 'required|in_list[admin,pemantau]',
+            'nama'       => UserModel::ATURAN_DATA['nama'],
+            'email'      => UserModel::ATURAN_EMAIL,
+            'role'       => 'required|in_list[admin,pemantau]',
+            'password'   => UserModel::ATURAN_SANDI,
+            'konfirmasi' => 'matches[password]',
         ];
         $pesan = [
-            'nama'  => ['required' => 'Isi nama lengkap.', 'max_length' => 'Nama maksimal 100 karakter.'],
-            'email' => [
-                'required'    => 'Isi email.',
-                'valid_email' => 'Isi email dengan format nama@contoh.com.',
-                'max_length'  => 'Email maksimal 190 karakter.',
-                'is_unique'   => 'Email ini sudah terdaftar.',
-            ],
-            'role' => ['required' => 'Pilih role.', 'in_list' => 'Pilih role admin atau pemantau.'],
+            'nama'       => UserModel::PESAN_DATA['nama'],
+            'email'      => UserModel::PESAN_EMAIL,
+            'role'       => ['required' => 'Pilih role.', 'in_list' => 'Pilih role admin atau pemantau.'],
+            'password'   => UserModel::PESAN_SANDI,
+            'konfirmasi' => ['matches' => 'Ulangi kata sandi yang sama.'],
         ];
 
         if (! $this->validateData($data, $aturan, $pesan)) {
-            return $this->kembali()->withInput()->with('errors', $this->validator->getErrors());
+            return $this->ulangi($data, $this->validator->getErrors());
         }
 
         try {
-            [$user, $sandi] = model(UserModel::class)->buatStaf($data['nama'], $data['email'], $data['role']);
+            $user = model(UserModel::class)->buatStaf($data['nama'], $data['email'], $data['password'], $data['role']);
         } catch (DatabaseException $e) {
             log_message('error', 'Gagal membuat akun staf: ' . $e->getMessage());
 
-            return $this->kembali()->withInput()->with('error', 'Akun belum tersimpan. Periksa apakah email sudah terdaftar, lalu coba lagi.');
+            return $this->ulangi($data, ['Akun belum tersimpan. Periksa apakah email sudah terdaftar, lalu coba lagi.']);
         }
 
         AuditLogger::catat('buat akun ' . $data['role'], 'akun ' . $user->id);
 
-        return $this->tampilkanSandi($data['nama'], $sandi);
+        return $this->kembali()->with('success', "Akun {$data['nama']} sudah jadi. Beri tahu dia email dan kata sandinya. Kata sandi itu wajib diganti saat pertama masuk.");
+    }
+
+    private function ulangi(array $data, array $galat)
+    {
+        // Kata sandi sengaja tidak ikut disimpan di sesi.
+        return $this->kembali()->with('isian', array_diff_key($data, ['password' => 1, 'konfirmasi' => 1]))->with('errors', $galat);
     }
 }

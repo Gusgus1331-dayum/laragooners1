@@ -28,7 +28,7 @@ class RoleFilter implements FilterInterface
         }
 
         // Kata sandi sementara wajib diganti sebelum membuka halaman lain (AP-04).
-        if (auth()->loggedIn() && ! in_array(trim(uri_string(), '/'), ['profil', 'profil/password', 'logout'], true)
+        if (auth()->loggedIn() && ! in_array(trim(uri_string(), '/'), ['profil', 'profil/password', 'logout', 'foto-profil/' . auth()->id()], true)
             && auth()->user()->requiresPasswordReset()) {
             return redirect()->to(site_url('profil'))->withCookies();
         }

@@ -28,13 +28,15 @@ final class RekapTest extends CIUnitTestCase
     // AC-P30.1, AC-P30.2
     public function testCsvAmanDiExcel(): void
     {
-        $csv = PembuatCsv::buat(['Nama'], [['=1+1'], ['+62'], ['-5'], ['@SUM(A1)'], [' =1'], ["\t=1"], ['Budi; "Ani"'], ['Élan'], [null]]);
+        $csv = PembuatCsv::buat(['Nama'], [['=1+1'], ['+62'], ['-5'], ['@SUM(A1)'], [' =1'], ["\t=1"], ['-'], ['Budi; "Ani"'], ['Élan'], [null]]);
 
         $this->assertStringStartsWith("\xEF\xBB\xBFNama\r\n", $csv);
 
         foreach (["'=1+1", "'+62", "'-5", "'@SUM(A1)", "' =1", "'\t=1", '"Budi; ""Ani"""', 'Élan'] as $isi) {
             $this->assertStringContainsString($isi, $csv);
         }
+        // NIM yang mirip angka tetap teks, angka biasa tetap angka.
+        $this->assertStringContainsString("\"=\"\"2024000001\"\"\";\"=\"\"0012\"\"\";\"=\"\"1234E567\"\"\";0;100\r\n", PembuatCsv::buat(['A'], [['2024000001', '0012', '1234E567', 0, 100]]));
         $this->assertDoesNotMatchRegularExpression('/^"?\s*[=+\-@]/m', $csv);
     }
 
@@ -49,11 +51,16 @@ final class RekapTest extends CIUnitTestCase
 
         $hasil = $this->get('rekap/peserta.csv', ['kegiatan' => (string) $id]);
         $hasil->assertHeader('Content-Type', 'text/csv; charset=UTF-8');
-        $this->assertStringContainsString("'=cmd();C2024000001;\"Sistem Informasi\";Terdaftar;\r\n", $hasil->response()->getBody());
+        $this->assertStringContainsString("1;'=cmd();C2024000001;\"Sistem Informasi\";", $hasil->response()->getBody());
         $this->assertStringNotContainsString('rahasia@uji.test', $hasil->response()->getBody());
         $this->seeInDatabase('log_aktivitas', ['aksi' => 'ekspor CSV', 'target' => 'peserta kegiatan ' . $id]);
 
-        $this->get('rekap/kegiatan.csv');
+        $this->assertStringContainsString("Terdaftar;\"Belum ditandai\"\r\n", $hasil->response()->getBody());
+        $this->assertStringContainsString("filename=\"peserta-{$id}-kegiatan-uji-", $hasil->response()->getHeaderLine('Content-Disposition'));
+
+        $isi = $this->get('rekap/kegiatan.csv')->response()->getBody();
+        $this->assertStringContainsString("\r\n\r\nNo;Kegiatan;Kategori;", $isi);
+        $this->assertStringContainsString(";Total;;;;;;10;1;0;0;0%\r\n", $isi);
         $this->seeNumRecords(2, 'log_aktivitas', ['aksi' => 'ekspor CSV']);
 
         // Pemantau tidak bisa mengambil peserta dari kegiatan draft.

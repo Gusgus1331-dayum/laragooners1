@@ -11,6 +11,15 @@ use RuntimeException;
  */
 class PengolahGambar
 {
+    public const PESAN = [
+        'uploaded' => 'Pilih foto dulu. Ukurannya maksimal 2 MB.',
+        'max_size' => 'Foto maksimal 2 MB.',
+        'is_image' => 'Foto harus JPG, PNG, atau WebP.',
+        'mime_in'  => 'Foto harus JPG, PNG, atau WebP.',
+        'ext_in'   => 'Foto harus JPG, PNG, atau WebP.',
+        'max_dims' => 'Foto maksimal 5000 x 5000 piksel.',
+    ];
+
     /** Aturan validasi untuk satu kolom unggahan. Batas 5000 px menjaga memori, karena berkas kecil bisa sangat besar saat dibuka. */
     public static function aturan(string $kolom): string
     {
@@ -36,6 +45,11 @@ class PengolahGambar
     public static function narasumber(): self
     {
         return new self(config('Portal')->folderNarasumber, ['foto' => [240, 30 * 1024]]);
+    }
+
+    public static function profil(): self
+    {
+        return new self(config('Portal')->folderProfil, ['foto' => [400, 50 * 1024]]);
     }
 
     public static function kampus(): self

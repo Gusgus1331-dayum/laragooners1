@@ -3,13 +3,14 @@
 
 <?php $this->section('konten') ?>
 <h1>Foto kampus</h1>
-<p>Tampil di dashboard, halaman masuk, dan halaman buat akun.</p>
+<p>Jadi latar halaman masuk dan buat akun, dan tampil di dashboard.</p>
 <?= view('partials/pesan') ?>
+<div class="pratinjau"><?= foto_kampus('Foto kampus saat ini') ?: '<div class="slot">' . ikon('gambar') . '<span>Belum ada foto</span></div>' ?></div>
 <form class="wadah-form" method="post" enctype="multipart/form-data" action="<?= site_url('foto-kampus') ?>">
     <?= csrf_field() ?>
     <div class="field">
         <label for="foto">Berkas foto</label>
-        <span class="petunjuk" id="h-foto">JPG, PNG, atau WebP. Maksimal 2 MB. Foto melebar paling pas. Ukurannya dikecilkan otomatis dan fotonya tidak dipotong.</span>
+        <span class="petunjuk" id="h-foto">JPG, PNG, atau WebP. Maksimal 2 MB. Foto melebar paling pas. Ukurannya dikecilkan otomatis dan fotonya tampil utuh di dashboard. Di halaman masuk, tepinya bisa terpotong supaya memenuhi layar.</span>
         <input id="foto" name="foto" type="file" accept="image/jpeg,image/png,image/webp" required aria-describedby="h-foto">
     </div>
     <div class="baris">

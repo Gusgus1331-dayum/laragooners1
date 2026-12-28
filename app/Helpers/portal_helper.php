@@ -120,6 +120,23 @@ function foto_kampus(string $alt = ''): string
 }
 
 /**
+ * Foto profil bulat kecil, atau huruf awal nama jika belum ada. Yang besar menampilkan foto utuh.
+ */
+function foto_profil(int|string $id, string $nama, ?string $foto, bool $besar = false): string
+{
+    if (App\Libraries\PengolahGambar::profil()->lokasi((string) $foto) === null) {
+        return '<span class="avatar' . ($besar ? ' avatar-besar' : '') . '" aria-hidden="true">' . esc(mb_strtoupper(mb_substr(trim($nama), 0, 1))) . '</span>';
+    }
+
+    // Nama berkas ikut di alamat, supaya foto baru langsung tampil.
+    $url = site_url('foto-profil/' . (int) $id) . '?v=' . substr($foto, 0, 8);
+
+    return $besar
+        ? '<img class="foto-diri" src="' . $url . '" alt="Foto ' . esc($nama, 'attr') . '">'
+        : '<img class="avatar" src="' . $url . '" alt="" width="40" height="40">';
+}
+
+/**
  * Jumlah kursi terisi dengan batang kecil, untuk tabel staf.
  */
 function terisi(array $item): string
@@ -226,7 +243,7 @@ function lencana_daftar(string $status, ?string $hadir): string
 function menu_staf(): array
 {
     return ['dashboard' => 'Dashboard', 'kegiatan' => 'Kegiatan']
-        + (boleh_kelola() ? ['kategori' => 'Kategori', 'mahasiswa' => 'Peserta'] : [])
+        + (boleh_kelola() ? ['kategori' => 'Kategori', 'mahasiswa' => 'Peserta', 'foto-kampus' => 'Foto kampus'] : [])
         + (peran() === 'superadmin' ? ['akun-staf' => 'Akun staf', 'log' => 'Log aktivitas'] : [])
         + ['rekap' => 'Rekap', 'kegiatan/statistik' => 'Statistik', 'profil' => 'Profil'];
 }

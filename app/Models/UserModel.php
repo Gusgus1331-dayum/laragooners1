@@ -55,7 +55,7 @@ class UserModel extends ShieldUserModel
     {
         parent::initialize();
 
-        $this->allowedFields = [...$this->allowedFields, 'nama', 'nim', 'prodi', 'asal', 'telepon'];
+        $this->allowedFields = [...$this->allowedFields, 'nama', 'nim', 'prodi', 'asal', 'telepon', 'foto'];
     }
 
     /**
@@ -84,17 +84,14 @@ class UserModel extends ShieldUserModel
     }
 
     /**
-     * Membuat akun staf dengan kata sandi sementara yang wajib diganti (AP-04).
-     *
-     * @return array{User, string} Akun dan kata sandi sementaranya.
+     * Membuat akun staf dengan kata sandi dari superadmin, yang wajib diganti saat pertama masuk (AP-04).
      */
-    public function buatStaf(string $nama, string $email, string $role): array
+    public function buatStaf(string $nama, string $email, string $sandi, string $role): User
     {
-        $sandi = self::sandiSementara();
-        $user  = $this->buatAkun(['nama' => $nama, 'email' => $email, 'password' => $sandi], $role);
+        $user = $this->buatAkun(['nama' => $nama, 'email' => $email, 'password' => $sandi], $role);
         $user->forcePasswordReset();
 
-        return [$user, $sandi];
+        return $user;
     }
 
     public function resetSandi(User $user): string
@@ -166,7 +163,7 @@ class UserModel extends ShieldUserModel
     public function berperan(array $role, string $cari = ''): static
     {
         $this->asArray()
-            ->select('akun.id, akun.nama, akun.nim, akun.prodi, akun.asal, akun.active, g.group AS role, i.secret AS email')
+            ->select('akun.id, akun.nama, akun.nim, akun.prodi, akun.asal, akun.foto, akun.active, g.group AS role, i.secret AS email')
             ->join('auth_groups_users g', 'g.user_id = akun.id')
             ->join('auth_identities i', "i.user_id = akun.id AND i.type = 'email_password'")
             ->whereIn('g.group', $role)

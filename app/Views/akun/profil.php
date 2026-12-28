@@ -8,6 +8,25 @@
     <div class="alert alert-warn" role="alert"><div><strong>Ganti kata sandi dulu</strong><p>Kata sandimu masih sementara. Halaman lain terbuka setelah kamu menggantinya.</p></div></div>
 <?php else: ?>
     <?php $siswa = peran() === 'mahasiswa'; ?>
+    <div class="kenalan">
+        <?= foto_profil($user->id, $user->nama, $user->foto, besar: true) ?>
+        <form data-validasi method="post" enctype="multipart/form-data" action="<?= site_url('profil/foto') ?>">
+            <?= csrf_field() ?>
+            <div class="field">
+                <label for="foto">Foto profil</label>
+                <span class="petunjuk" id="h-foto">JPG, PNG, atau WebP. Maksimal 2 MB. Hanya terlihat olehmu dan admin.</span>
+                <input id="foto" name="foto" type="file" accept="image/jpeg,image/png,image/webp" required data-error="e-foto" aria-describedby="h-foto" data-maks-satu="<?= 2 * 1024 * 1024 ?>">
+                <span id="e-foto" class="galat">Pilih foto paling besar 2 MB.</span>
+            </div>
+            <div class="baris">
+                <button class="btn" type="submit"><?= ikon('unggah') ?><?= $user->foto ? 'Ganti foto' : 'Unggah foto' ?></button>
+                <?php if ($user->foto): ?>
+                    <button type="button" class="btn btn-bahaya" data-dialog="hapus-foto" data-nama="Foto profilmu" data-aksi="<?= site_url('profil/foto/hapus') ?>"><?= ikon('hapus') ?>Hapus foto</button>
+                <?php endif; ?>
+            </div>
+        </form>
+    </div>
+    <?= view('partials/dialog', ['id' => 'hapus-foto', 'judul' => 'Hapus foto profil?', 'awal' => 'Foto profilmu', 'lanjutan' => 'akan dihapus dan tidak bisa dikembalikan.', 'tombol' => 'Hapus foto']) ?>
     <dl class="fakta">
         <?php if (adalah_peserta()): ?><dt>Nama</dt><dd class="patah"><?= esc($user->nama) ?></dd><?php endif; ?>
         <?php if ($siswa): ?>
