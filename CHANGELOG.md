@@ -1,5 +1,22 @@
 # Catatan Versi
 
+## v1.2 - 28 Desember 2026
+
+Halaman kegiatan bisa memuat narasumber, foto acara, dan catatan acara.
+
+**Yang perlu dilakukan tim:**
+1. Cadangkan database: `mysqldump -u root --result-file=writable/backup/sebelum-v1.2.sql db_portal_kampus`
+2. `php spark migrate --all`
+
+### Ditambah
+- Narasumber per kegiatan dengan jabatan dan foto yang boleh dikosongkan. Terlihat oleh semua orang.
+- Galeri dokumentasi, paling banyak 30 foto per kegiatan. Hanya untuk pengguna yang sudah masuk.
+- Catatan acara yang diisi dari halaman detail. Hanya untuk pengguna yang sudah masuk.
+- Peringatan sebelum mengunggah jika foto terlalu besar atau terlalu banyak.
+
+### Diubah
+- Menghapus kegiatan juga menghapus foto narasumber dan dokumentasinya. Kegiatan yang punya pendaftar tetap tidak bisa dihapus.
+
 ## v1.1 - 28 Desember 2026
 
 Peserta yang hadir bisa mengunduh sertifikat.

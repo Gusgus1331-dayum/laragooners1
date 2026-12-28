@@ -131,3 +131,5 @@ _modules/*
 # Poster unggahan
 /public/uploads/poster/*
 !/public/uploads/poster/index.html
+/public/uploads/narasumber/*
+!/public/uploads/narasumber/index.html

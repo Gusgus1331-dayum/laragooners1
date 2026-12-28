@@ -2,7 +2,9 @@
 
 namespace App\Controllers;
 
+use App\Models\KegiatanModel;
 use CodeIgniter\Controller;
+use CodeIgniter\Exceptions\PageNotFoundException;
 use CodeIgniter\HTTP\RequestInterface;
 use CodeIgniter\HTTP\ResponseInterface;
 use Psr\Log\LoggerInterface;
@@ -41,6 +43,15 @@ abstract class BaseController extends Controller
 
         // Preload any models, libraries, etc, here.
         // $this->session = service('session');
+    }
+
+    /**
+     * Kegiatan yang boleh dilihat pengguna ini. Draft hanya untuk pengelola.
+     */
+    protected function kegiatanTerlihat(int $id): array
+    {
+        return model(KegiatanModel::class)->lengkap(boleh_kelola())->find($id)
+            ?? throw PageNotFoundException::forPageNotFound('Kegiatan tidak ditemukan.');
     }
 
     protected function kirimPdf(string $nama, string $isi)

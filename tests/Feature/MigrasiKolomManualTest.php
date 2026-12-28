@@ -17,7 +17,7 @@ final class MigrasiKolomManualTest extends CIUnitTestCase
 
     protected $namespace;
 
-    private const URUTAN = ['125000_AmankanKolomManual', '130000_LengkapiKegiatan', '140000_UbahFotoJadiPoster', '150000_CreateFavorit', '160000_SalinKolomManual', '170000_CreateSertifikat'];
+    private const URUTAN = ['125000_AmankanKolomManual', '130000_LengkapiKegiatan', '140000_UbahFotoJadiPoster', '150000_CreateFavorit', '160000_SalinKolomManual', '170000_CreateSertifikat', '180000_CreateIsiAcara'];
 
     private function jalankan(string $arah, array $urutan): void
     {

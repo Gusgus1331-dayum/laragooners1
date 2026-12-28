@@ -13,7 +13,7 @@ class Pendaftaran extends BaseController
 {
     public function daftar(int $id)
     {
-        $this->pastikanAda($id);
+        $this->kegiatanTerlihat($id);
         $galat = model(PendaftaranModel::class)->daftar(auth()->id(), $id);
 
         return $this->kembali($id, $galat, 'daftar kegiatan', 'Kamu sudah terdaftar di kegiatan ini.');
@@ -52,7 +52,7 @@ class Pendaftaran extends BaseController
         $model = model(PendaftaranModel::class);
 
         return view('kegiatan/pendaftar', [
-            'item'      => $this->pastikanAda($id),
+            'item'      => $this->kegiatanTerlihat($id),
             'hadir'     => $model->where(['kegiatan_id' => $id, 'status' => 'terdaftar', 'hadir' => 1])->countAllResults(),
             'pendaftar' => $model->pendaftar($id)->paginate(50),
             'pager'     => $model->pager,
@@ -79,12 +79,6 @@ class Pendaftaran extends BaseController
 
         return redirect()->to(strtok(previous_url(), '#') . '#pendaftar-' . $id)
             ->with($galat === null ? 'success' : 'error', $galat ?? 'Kehadiran sudah disimpan.');
-    }
-
-    private function pastikanAda(int $id): array
-    {
-        return model(KegiatanModel::class)->lengkap(boleh_kelola())->find($id)
-            ?? throw PageNotFoundException::forPageNotFound('Kegiatan tidak ditemukan.');
     }
 
     private function kembali(int $id, ?string $galat, string $aksi, string $sukses)

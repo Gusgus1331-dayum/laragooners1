@@ -6,26 +6,45 @@ use GdImage;
 use RuntimeException;
 
 /**
- * Membuat dua ukuran poster dari satu gambar (FR-P15).
+ * Membuat ukuran kecil dari satu gambar unggahan (FR-P15, FR-P23, FR-P24).
  * Gambar selalu digambar ulang, jadi data yang tertanam di berkas asli tidak ikut tersimpan.
  */
-class PengolahPoster
+class PengolahGambar
 {
-    // kolom => [lebar maksimal, target ukuran berkas]
-    private const UKURAN = [
-        'poster_kartu' => [400, 50 * 1024],
-        'poster_flyer' => [1200, 250 * 1024],
-    ];
-
-    private readonly string $folder;
-
-    public function __construct()
+    /** Aturan validasi untuk satu kolom unggahan. Batas 5000 px menjaga memori, karena berkas kecil bisa sangat besar saat dibuka. */
+    public static function aturan(string $kolom): string
     {
-        $this->folder = config('Portal')->folderPoster;
+        return "max_size[{$kolom},2048]|is_image[{$kolom}]|mime_in[{$kolom},image/jpeg,image/png,image/webp]"
+            . "|ext_in[{$kolom},jpg,jpeg,png,webp]|max_dims[{$kolom},5000,5000]";
     }
 
     /**
-     * @return array{poster_kartu: string, poster_flyer: string} Nama berkas baru.
+     * @param array<string, array{int, int}> $ukuran kolom => [lebar maksimal, target ukuran berkas]
+     */
+    private function __construct(private readonly string $folder, private readonly array $ukuran)
+    {
+        if (! is_dir($folder)) {
+            mkdir($folder, 0775, true);
+        }
+    }
+
+    public static function poster(): self
+    {
+        return new self(config('Portal')->folderPoster, ['poster_kartu' => [400, 50 * 1024], 'poster_flyer' => [1200, 250 * 1024]]);
+    }
+
+    public static function narasumber(): self
+    {
+        return new self(config('Portal')->folderNarasumber, ['foto' => [240, 30 * 1024]]);
+    }
+
+    public static function dokumentasi(): self
+    {
+        return new self(config('Portal')->folderDokumentasi, ['thumbnail' => [400, 50 * 1024], 'berkas' => [1600, 400 * 1024]]);
+    }
+
+    /**
+     * @return array<string, string> kolom => nama berkas baru.
      */
     public function buat(string $sumber): array
     {
@@ -40,7 +59,7 @@ class PengolahPoster
         $nama   = [];
 
         try {
-            foreach (self::UKURAN as $kolom => [$lebar, $target]) {
+            foreach ($this->ukuran as $kolom => [$lebar, $target]) {
                 $nama[$kolom] = bin2hex(random_bytes(16)) . (function_exists('imagewebp') ? '.webp' : '.jpg');
                 $this->tulis($this->perkecil($gambar, $lebar), $this->folder . $nama[$kolom], $target);
             }
@@ -54,14 +73,21 @@ class PengolahPoster
     }
 
     /**
-     * Hanya menghapus berkas di dalam folder poster, apa pun nama yang diterima.
+     * Lokasi berkas, atau null jika tidak ada atau berada di luar folder, apa pun nama yang diterima.
      */
+    public function lokasi(string $nama): ?string
+    {
+        $lokasi = realpath($this->folder . $nama);
+
+        return $lokasi !== false && is_file($lokasi) && dirname($lokasi) === realpath($this->folder) ? $lokasi : null;
+    }
+
     public function hapus(array $nama): void
     {
         foreach (array_filter($nama) as $berkas) {
-            $lokasi = realpath($this->folder . $berkas);
+            $lokasi = $this->lokasi($berkas);
 
-            if ($lokasi !== false && dirname($lokasi) === realpath($this->folder)) {
+            if ($lokasi !== null) {
                 unlink($lokasi);
             }
         }
@@ -105,7 +131,7 @@ class PengolahPoster
             $berhasil = str_ends_with($tujuan, '.webp') ? imagewebp($gambar, $tujuan, $mutu) : imagejpeg($gambar, $tujuan, $mutu);
 
             if (! $berhasil) {
-                throw new RuntimeException('Poster tidak bisa ditulis ke folder uploads/poster.');
+                throw new RuntimeException('Gambar tidak bisa ditulis ke folder ' . $this->folder);
             }
 
             clearstatcache(true, $tujuan);

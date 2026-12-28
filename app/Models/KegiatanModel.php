@@ -11,7 +11,7 @@ class KegiatanModel extends Model
     protected $returnType    = 'array';
     protected $allowedFields = [
         'judul', 'kategori_id', 'kuota', 'poster_kartu', 'poster_flyer', 'deskripsi', 'lokasi',
-        'tanggal_mulai', 'tanggal_selesai', 'batas_daftar', 'status',
+        'tanggal_mulai', 'tanggal_selesai', 'batas_daftar', 'status', 'catatan_acara',
     ];
     protected $useTimestamps = true;
     protected $afterFind     = ['isiStatusTurunan'];

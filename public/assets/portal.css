@@ -590,3 +590,14 @@ td.patah { min-inline-size: 11rem; }
 .sandi-sementara { font-family: ui-monospace, Consolas, monospace; font-size: 1.25rem; font-weight: 700; letter-spacing: .04em; user-select: all; }
 .konten-staf .wadah-form, .halaman > .wadah-form { inline-size: min(100%, 44rem); }
 tr[id] { scroll-margin-block-start: calc(var(--nav-h) + var(--s4)); }
+.narasumber, .galeri { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s4); }
+.narasumber li { display: flex; gap: var(--s4); align-items: center; }
+.narasumber li > div { flex: 1; min-inline-size: 0; overflow-wrap: anywhere; }
+.narasumber p { margin: 0; }
+.narasumber img { inline-size: 4rem; block-size: 4rem; object-fit: cover; border-radius: var(--radius); flex: none; }
+.galeri { grid-template-columns: repeat(auto-fill, minmax(min(100%, 9rem), 1fr)); }
+.galeri a { display: block; }
+.galeri img { display: block; inline-size: 100%; block-size: auto; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--radius); background: var(--cream-card); }
+.galeri p { margin: var(--s2) 0 0; overflow-wrap: anywhere; }
+.galeri .btn { margin-block-start: var(--s2); }
+.detail .baris + .baris { margin-block-start: var(--s4); }

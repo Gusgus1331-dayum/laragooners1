@@ -2,7 +2,7 @@
 
 namespace App\Database\Seeds;
 
-use App\Libraries\PengolahPoster;
+use App\Libraries\PengolahGambar;
 use App\Models\KategoriModel;
 use App\Models\KegiatanModel;
 use App\Models\PendaftaranModel;
@@ -50,7 +50,7 @@ class KegiatanSeeder extends Seeder
                 'tanggal_selesai' => $mulai->addHours(3)->toDateTimeString(),
                 'batas_daftar'    => $mulai->subDays(2)->toDateTimeString(),
                 'status'          => $status,
-            ] + ($poster ? (new PengolahPoster())->buat(__DIR__ . "/poster/{$poster}.webp") : []));
+            ] + ($poster ? PengolahGambar::poster()->buat(__DIR__ . "/poster/{$poster}.webp") : []));
         }
 
         $this->daftarkanMahasiswaDemo();
