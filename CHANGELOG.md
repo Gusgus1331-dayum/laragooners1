@@ -1,5 +1,20 @@
 # Catatan Versi
 
+## v1.9 - 28 Desember 2026
+
+Mahasiswa bisa masuk memakai NIM.
+
+Tim tidak perlu menjalankan `composer install` atau `migrate`. Cukup `git pull`.
+
+### Ditambah
+- Mahasiswa bisa masuk dengan NIM atau email, memakai kata sandi yang sama. Staf tetap memakai email. Akun lama yang belum punya NIM juga tetap memakai email.
+
+### Diubah
+- Pesan gagal masuk sekarang menyebut NIM dan email. Salah kata sandi lewat NIM atau email dihitung bersama untuk akun yang sama.
+
+### Dihapus
+- Tiga poster lama di `public/uploads/kegiatan/`. Kegiatan yang masih memakainya menampilkan "Belum ada poster" sampai diunggah poster baru.
+
 ## v1.8 - 28 Desember 2026
 
 Pendaftaran punya tanggal dibuka, dan urutan tanggalnya tidak bisa terbalik lagi.

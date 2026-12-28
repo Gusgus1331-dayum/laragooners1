@@ -50,20 +50,22 @@ v1.8 `claude/relaxed-carson-8hsomn`: tanggal pendaftaran dibuka (FR-P11, FR-P12,
 - Perlu `php spark migrate` (kolom baru `buka_daftar`). Cadangkan database dulu.
 - Dicek di Chromium pada 360, 768, 1280 px dan dua mode.
 
-## Sedang dikerjakan
-Calon v1.9 di branch `claude/relaxed-carson-8hsomn`: masuk dengan NIM (FR-P02, FR-P03). **Menunggu "oke" jonjon.**
+v1.9 `claude/relaxed-carson-8hsomn`: masuk dengan NIM (FR-P02, FR-P03). Digabung ke `main` 28 Desember 2026 setelah "oke" jonjon.
 - Mahasiswa bisa masuk dengan NIM atau email. Staf tetap memakai email. Tidak perlu migrasi.
 - NIM dan email dari akun yang sama berbagi hitungan gagal login, jadi kunci bertahap tidak bisa diakali.
 - Akun lama tanpa NIM, termasuk Mahasiswa Demo, hanya bisa masuk dengan email.
 - Pengunjung luar tidak punya akun. Mereka melihat kegiatan tanpa login (PRD, role Tamu).
 - 3 poster lama di `public/uploads/kegiatan/` dihapus dari Git setelah disetujui jonjon.
 
+## Sedang dikerjakan
+Tidak ada.
+
 ## Pertanyaan atau tugas untuk jonjon
 Tidak ada.
 
 ## Langkah berikutnya
-- Setelah "oke" v1.9: isi CHANGELOG dan gabungkan ke `main`.
-- Tag v1.8 dan seterusnya dibuat dan didorong dari laptop jonjon, karena dari sesi cloud ditolak (403).
+- Menunggu laporan tim setelah mencoba v1.9.
+- Tag v1.9 dan seterusnya dibuat dan didorong dari laptop jonjon, karena dari sesi cloud ditolak (403).
 
 ## Keputusan jonjon, 28 Desember 2026
 - NIM: huruf dan angka, 8 sampai 20 karakter, otomatis huruf besar. Email bebas, labelnya "Email".
