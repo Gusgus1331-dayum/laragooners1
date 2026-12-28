@@ -18,7 +18,12 @@
     </div>
     <div class="baris">
         <button class="btn" type="submit"><?= ikon('unggah') ?>Unggah</button>
+        <?php if (url_poster($item['poster_flyer'])): ?>
+            <button type="button" class="btn btn-bahaya" data-dialog="hapus" data-nama="Poster <?= esc($item['judul'], 'attr') ?>"
+                data-aksi="<?= site_url('kegiatan/' . (int) $item['id'] . '/poster/hapus') ?>"><?= ikon('hapus') ?>Hapus poster</button>
+        <?php endif; ?>
         <a class="btn btn-tenang" href="<?= site_url('kegiatan/' . (int) $item['id']) ?>">Batal</a>
     </div>
 </form>
+<?= view('partials/dialog', ['id' => 'hapus', 'judul' => 'Hapus poster?', 'awal' => 'Poster ini', 'lanjutan' => 'akan dihapus dan tidak bisa dikembalikan. Kegiatannya tetap ada.', 'tombol' => 'Hapus poster']) ?>
 <?php $this->endSection() ?>

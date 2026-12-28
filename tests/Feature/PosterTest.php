@@ -125,6 +125,31 @@ final class PosterTest extends CIUnitTestCase
         $this->assertEqualsCanonicalizing(array_values($this->poster()), array_map(basename(...), $this->berkasPoster()));
     }
 
+    public function testHapusPoster(): void
+    {
+        $this->actingAs($this->buatAkun('admin'));
+        $tombol = "kegiatan/{$this->id}/poster/hapus";
+        $this->assertStringNotContainsString($tombol, $this->get("kegiatan/{$this->id}/poster")->response()->getBody());
+
+        $this->unggah($this->gambar('satu.jpg'));
+        $lama = $this->poster();
+        $this->assertStringContainsString($tombol, $this->get("kegiatan/{$this->id}/poster")->response()->getBody());
+
+        $this->kirim($tombol)->assertRedirectTo(site_url('kegiatan/' . $this->id));
+        $this->assertSame(['poster_kartu' => null, 'poster_flyer' => null], $this->poster());
+        $this->assertSame([], $this->berkasPoster());
+        $this->seeInDatabase('kegiatan', ['id' => $this->id]);
+
+        auth()->logout();
+
+        foreach (['kegiatan', "kegiatan/{$this->id}"] as $halaman) {
+            $isi = $this->get($halaman)->response()->getBody();
+            $this->assertStringContainsString('Belum ada poster', $isi);
+            $this->assertStringNotContainsString($lama['poster_kartu'], $isi);
+            $this->assertStringNotContainsString($lama['poster_flyer'], $isi);
+        }
+    }
+
     // AC-P13.4
     public function testHapusKegiatanIkutMenghapusPoster(): void
     {

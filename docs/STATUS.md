@@ -39,18 +39,18 @@ v1.5 `fitur/desain-baru`: tampilan baru, tempat poster 3:4, foto kampus, kotak s
 v1.6 `fitur/perlu-dikerjakan`: bagian "Perlu dikerjakan" di dashboard admin (FR-P22). Disetujui jonjon 28 Desember 2026, dan **jonjon menggabungkannya sendiri ke `main`**. Di awal sesi, pastikan `origin/main` sudah memuatnya sebelum membuat branch baru.
 
 ## Sedang dikerjakan
-Tidak ada.
+Calon v1.7 di branch `claude/relaxed-carson-8hsomn`: hapus foto dan poster (FR-P15). **Menunggu "oke" jonjon.**
+- Tombol "Hapus poster" di halaman Ganti poster, untuk admin dan superadmin.
+- Browser tidak lagi menyimpan gambar unggahan setahun, jadi gambar yang dihapus tidak bisa dibuka lagi dari alamat lamanya (`public/uploads/.htaccess`). Salinan yang terlanjur tersimpan sebelum versi ini hilang setelah riwayat browser dibersihkan.
+- Dicoba di Apache dan Chromium: poster, foto narasumber, dokumentasi, dan foto kampus hilang dari halaman, folder, dan alamat lamanya. Halaman poster dicek di 360, 768, 1280 px dan dua mode.
+- Catatan v1.6 di CHANGELOG tidak ikut saat v1.6 digabung ke `main`, jadi dibawa oleh branch ini.
 
 ## Pertanyaan atau tugas untuk jonjon
-- Gabungkan v1.6 ke `main`, lalu dorong tag v1.5 dan v1.6 dari laptop, karena push tag dari sesi cloud ditolak (403).
+- Bolehkah 3 poster lama di `public/uploads/kegiatan/` dihapus? Berkasnya ada di Git. Sekarang tombol hapus menghilangkannya dari halaman, tetapi berkasnya tetap di folder.
+- Dorong tag dari laptop, karena push tag dari sesi cloud ditolak (403). Tag v1.6 terdorong dengan nama `1.6`, tanpa huruf v.
 
 ## Langkah berikutnya
-**Tugas dari jonjon: cek apakah foto yang dihapus di kegiatan benar-benar hilang.** Maunya: foto yang dihapus hilang dari halaman dan berkasnya hilang dari folder. Belum dikerjakan. Yang terlihat dari membaca kode, belum dicoba langsung:
-- Hapus foto dokumentasi, narasumber, foto kampus, dan hapus kegiatan sudah memanggil `PengolahGambar::hapus()`. Ganti poster juga menghapus berkas lama. Sebagian besar sudah ada tesnya (`IsiAcaraTest`, `PosterTest`, `TampilanTest`).
-- **Belum ada tombol hapus poster.** Poster hanya bisa diganti, atau ikut hilang saat kegiatannya dihapus. Kemungkinan perlu ditambah.
-- Poster lama di `public/uploads/kegiatan/` tidak ikut terhapus, karena `PengolahGambar::poster()` hanya melihat `uploads/poster/`. Tiga berkasnya ada di Git, jadi tanya jonjon sebelum menghapusnya.
-- `public/.htaccess` menyuruh browser menyimpan gambar setahun. Alamat poster, foto narasumber, atau foto kampus yang sudah dihapus bisa masih terbuka di browser yang pernah melihatnya, walau berkasnya sudah tidak ada.
-- Kegiatan yang punya pendaftar memang tidak bisa dihapus, jadi fotonya tetap ada.
+- Setelah "oke": isi CHANGELOG, gabungkan ke `main`, tag v1.7.
 
 ## Keputusan jonjon, 28 Desember 2026
 - NIM: huruf dan angka, 8 sampai 20 karakter, otomatis huruf besar. Email bebas, labelnya "Email".

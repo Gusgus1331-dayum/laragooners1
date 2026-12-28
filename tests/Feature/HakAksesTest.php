@@ -64,6 +64,7 @@ final class HakAksesTest extends CIUnitTestCase
             ['post', 'kegiatan/simpan'],
             ['post', "kegiatan/{$this->id}/update"],
             ['post', "kegiatan/{$this->id}/poster"],
+            ['post', "kegiatan/{$this->id}/poster/hapus"],
             ['post', "kegiatan/{$this->id}/hapus"],
         ];
     }
