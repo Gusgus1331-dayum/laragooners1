@@ -6,11 +6,9 @@
 <?= view('partials/pesan') ?>
 <div class="detail">
     <div class="detail-poster">
-        <?= gambar_kegiatan($item, '4/5', 'Poster ' . $item['judul']) ?>
+        <?= gambar_kegiatan($item, 'Poster ' . $item['judul']) ?>
         <?php if ($poster = url_poster($item['poster_flyer'])): ?>
             <p class="jarak-atas"><a href="<?= $poster ?>">Lihat poster ukuran penuh</a></p>
-        <?php else: ?>
-            <p class="jarak-atas muted teks-kecil">Gambar ini dihitung dari judul kegiatan. Judul lain, gambar lain.</p>
         <?php endif; ?>
     </div>
     <div>

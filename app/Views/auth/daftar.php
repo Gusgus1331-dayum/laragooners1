@@ -5,7 +5,7 @@
 
 <?php $this->section('konten') ?>
     <?php $isian = session('isian') ?? []; ?>
-    <?= seni('Buat akun', 'Lomba', '1/1') ?>
+    <?= foto_kampus() ?>
     <div class="auth-isi">
         <h1>Buat akun</h1>
         <?= view('partials/pesan') ?>

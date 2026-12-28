@@ -4,7 +4,7 @@
 <?php $this->section('kelas') ?>wadah halaman auth<?php $this->endSection() ?>
 
 <?php $this->section('konten') ?>
-    <?= seni('Masuk', 'Kunjungan', '1/1') ?>
+    <?= foto_kampus() ?>
     <div class="auth-isi">
         <h1>Masuk</h1>
         <?= view('partials/pesan') ?>

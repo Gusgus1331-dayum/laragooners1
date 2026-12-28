@@ -10,9 +10,9 @@
     <?= csrf_field() ?>
     <div class="field">
         <label for="poster">Berkas poster</label>
-        <span class="petunjuk" id="h-poster">JPG, PNG, atau WebP. Maksimal 2 MB. Posternya tampil utuh, rasio 3:4 paling pas. Tanpa poster, portal memakai gambar dari judul.</span>
+        <span class="petunjuk" id="h-poster">JPG, PNG, atau WebP. Maksimal 2 MB. Posternya tampil utuh, rasio 3:4 paling pas.</span>
         <div class="unggah-info">
-            <div class="poster"><?= gambar_kegiatan($item, '4/5', 'Poster saat ini') ?></div>
+            <div class="poster"><?= gambar_kegiatan($item, 'Poster saat ini') ?></div>
             <input id="poster" name="poster" type="file" accept="image/jpeg,image/png,image/webp" required aria-describedby="h-poster">
         </div>
     </div>

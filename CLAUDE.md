@@ -29,19 +29,21 @@ Jika sumber bertentangan, urutannya: perintah terbaru jonjon, file ini, PRD, lal
 
 ## Desain
 
-**"Poster dari kode"** sejak v1.5. Acuannya `docs/desain/contoh-d.html` halaman D, aturannya `docs/desain/desain.md`. Jangan merancang ulang. Palet, rak buku, dan font di PRD (K-17, AC-P34.1, AC-P16.2) sudah tidak berlaku.
+Tampilan v1.5. Aturannya `docs/desain/desain.md`. Jangan merancang ulang. Palet, rak buku, dan font di PRD (K-17, AC-P34.1, AC-P16.2) sudah tidak berlaku.
 
 | Token | Terang | Gelap | Untuk |
 |---|---|---|---|
-| `--latar` | `#EEF0F3` | `#1A1D24` | Halaman |
-| `--muka` | `#F9FAFB` | `#242831` | Input, dialog, menu geser |
-| `--tinta` | `#15181F` | `#ECEEF3` | Teks |
-| `--redup` | `#565D6B` | `#A9B0BE` | Teks sekunder |
+| `--latar` | `#E3E6EB` | `#1A1D24` | Halaman |
+| `--muka` | `#F3F5F8` | `#242831` | Input, dialog, menu geser |
+| `--tinta` | `#1C212B` | `#ECEEF3` | Teks |
+| `--redup` | `#4C5361` | `#A9B0BE` | Teks sekunder |
 | `--aksi` | `#2A45D0` | `#9DB2FF` | Tombol utama, pilihan aktif, angka penting |
 | `--sisi` | `#17256B` | `#131C4D` | Sidebar staf |
+| `--kepala` | `#17256B` | `#2B3A7D` | Kepala tabel |
 
-- Latar halaman tetap abu. Tombol utama biru dan selalu berisi penuh. Tiap kategori punya warna sendiri (`warna_kategori()`), diambil dari palet gambarnya, dipakai di blok tanggal, kegiatan utama, dan panel pendaftaran. Hijau dan jingga hanya untuk kotak Statistik. Hijau, kuning, dan merah status hanya untuk pesan dan lencana.
-- Kegiatan tanpa poster memakai gambar dari `public/assets/seni.js`. Judul dan kategori sama harus selalu menghasilkan gambar sama, jadi jangan mengubah algoritmanya. Poster unggahan selalu didahulukan.
+- Latar halaman tetap abu. Tombol utama biru dan selalu berisi penuh. Tiap kategori punya warna sendiri (`warna_kategori()`), dipakai di blok tanggal, tabel, kegiatan utama, dan panel pendaftaran. Hijau dan jingga hanya untuk kotak Statistik. Hijau, kuning, dan merah status hanya untuk pesan dan lencana.
+- Jangan membuat gambar atau poster lewat kode (keputusan jonjon). Kegiatan tanpa poster menampilkan tempat kosong 3:4. Poster dan foto unggahan tidak pernah dipotong.
+- Foto kampus diunggah admin lewat `/foto-kampus`, tampil di dashboard, halaman masuk, dan halaman buat akun.
 - Selalu pakai token, bukan hex langsung. Judul memakai Funnel Display, isi memakai Funnel Sans, keduanya file lokal.
 - Mahasiswa: menu atas dan daftar kegiatan per bulan. Staf: sidebar kiri dan tabel.
 - Wajib benar di 360, 768, dan 1280 px, pada mode terang dan gelap.

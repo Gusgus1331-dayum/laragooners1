@@ -29,6 +29,5 @@
 </div></main>
 </div>
 <script src="<?= aset('portal.js') ?>" defer></script>
-<script src="<?= aset('seni.js') ?>" defer></script>
 </body>
 </html>

@@ -8,6 +8,7 @@ use CodeIgniter\Test\DatabaseTestTrait;
 use CodeIgniter\Test\FeatureTestTrait;
 use Tests\Support\Traits\BuatAkun;
 use Tests\Support\Traits\BuatKegiatan;
+use Tests\Support\Traits\UnggahGambar;
 
 /**
  * FR-P34 dengan desain D (v1.5): token, gambar dari judul, dan pemisahan tampilan mahasiswa dan staf.
@@ -20,6 +21,7 @@ final class TampilanTest extends CIUnitTestCase
     use BuatKegiatan;
     use DatabaseTestTrait;
     use FeatureTestTrait;
+    use UnggahGambar;
 
     protected $namespace;
 
@@ -27,7 +29,7 @@ final class TampilanTest extends CIUnitTestCase
     {
         $css = file_get_contents(FCPATH . 'assets/portal.css');
 
-        foreach (['--latar: #EEF0F3', '--muka: #F9FAFB', '--tinta: #15181F', '--redup: #565D6B'] as $token) {
+        foreach (['--latar: #E3E6EB', '--muka: #F3F5F8', '--tinta: #1C212B', '--redup: #4C5361'] as $token) {
             $this->assertStringContainsString($token, $css);
         }
 
@@ -36,19 +38,8 @@ final class TampilanTest extends CIUnitTestCase
         $this->assertStringNotContainsString('gradient', $css);
     }
 
-    public function testWarnaKategoriSamaDenganGambarnya(): void
+    public function testWarnaKategoriSelaluSama(): void
     {
-        $css  = file_get_contents(FCPATH . 'assets/portal.css');
-        $seni = file_get_contents(FCPATH . 'assets/seni.js');
-
-        preg_match_all('/^\.warna-[\w-]+ +\{ --pekat: (#\w{6})/m', $css, $warna);
-        $this->assertCount(8, $warna[1]);
-
-        foreach ($warna[1] as $hex) {
-            $this->assertStringContainsStringIgnoringCase($hex, $seni);
-        }
-
-        // Nomor palet kategori buatan admin dihitung dari hash() di seni.js.
         $this->assertSame('warna-seminar', warna_kategori(' Seminar '));
         $this->assertSame('warna-lain-3', warna_kategori('Bakti Sosial'));
         $this->assertSame('warna-lain-2', warna_kategori('Olahraga'));
@@ -78,15 +69,15 @@ final class TampilanTest extends CIUnitTestCase
         $this->assertStringNotContainsString('class="jalur', $hasil->response()->getBody());
     }
 
-    public function testGambarDariJudulHanyaJikaTanpaPoster(): void
+    public function testTempatPosterHanyaJikaTanpaPoster(): void
     {
         $id = $this->buatKegiatan();
-        $this->get('kegiatan/' . $id)->assertSeeElement('canvas.seni');
+        $this->get('kegiatan/' . $id)->assertSeeElement('.slot');
 
         file_put_contents(config('Portal')->folderPoster . 'a.webp', 'x');
         $this->db->table('kegiatan')->where('id', $id)->update(['poster_flyer' => 'a.webp']);
         $hasil = $this->get('kegiatan/' . $id);
-        $hasil->assertDontSeeElement('canvas.seni');
+        $hasil->assertDontSeeElement('.slot');
         $this->assertStringContainsString('uploads/poster/a.webp', $hasil->response()->getBody());
     }
 
@@ -102,6 +93,38 @@ final class TampilanTest extends CIUnitTestCase
         foreach ([['cari' => 'Masih'], ['urut' => 'judul'], ['page' => '2']] as $saringan) {
             $this->assertStringNotContainsString('judul-utama', $this->get('kegiatan', $saringan)->response()->getBody());
         }
+    }
+
+    public function testFotoKampusDiunggahDigantiDanDihapus(): void
+    {
+        $this->assertStringNotContainsString('foto-kampus', $this->get('login')->response()->getBody());
+        $this->actingAs($this->buatAkun('admin'));
+        $this->get('dashboard')->assertSee('Tambah foto kampus');
+
+        $this->unggahFoto($this->gambar('satu.jpg', 2000, 1000))->assertRedirectTo(site_url('dashboard'));
+        $satu = berkas_foto_kampus();
+        $this->assertSame([1400, 700], array_slice(getimagesize(config('Portal')->folderKampus . $satu[0]), 0, 2));
+
+        $this->unggahFoto($this->gambar('dua.jpg', 800, 600));
+        $dua = berkas_foto_kampus();
+        $this->assertCount(1, $dua);
+        $this->assertNotSame($satu, $dua);
+
+        file_put_contents($this->sementara . '/palsu.jpg', '<?php echo 1;');
+        $this->unggahFoto($this->sementara . '/palsu.jpg')->assertSessionHas('errors');
+        $this->assertSame($dua, berkas_foto_kampus());
+        $this->assertStringContainsString($dua[0], $this->get('dashboard')->response()->getBody());
+
+        $this->kirim('foto-kampus/hapus');
+        $this->assertSame([], berkas_foto_kampus());
+        $this->seeNumRecords(2, 'log_aktivitas', ['aksi' => 'ganti foto kampus']);
+    }
+
+    private function unggahFoto(string $berkas)
+    {
+        service('superglobals')->setFilesArray(['foto' => ['name' => basename($berkas), 'type' => 'image/jpeg', 'tmp_name' => $berkas, 'error' => UPLOAD_ERR_OK, 'size' => filesize($berkas)]]);
+
+        return $this->kirim('foto-kampus');
     }
 
     // AC-P33.1

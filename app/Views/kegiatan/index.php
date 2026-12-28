@@ -5,7 +5,7 @@
     <?= view('partials/pesan') ?>
     <?php if ($utama): ?>
         <section class="utama <?= warna_kategori($utama['kategori']) ?>" aria-labelledby="judul-utama">
-            <div class="utama-gambar"><?= gambar_kegiatan($utama, '4/3') ?></div>
+            <?php if (url_poster($utama['poster_flyer']) !== null): ?><div class="utama-gambar"><?= gambar_kegiatan($utama) ?></div><?php endif; ?>
             <div class="utama-isi">
                 <p>Berikutnya, masih dibuka</p>
                 <h1 id="judul-utama"><?= esc($utama['judul']) ?></h1>

@@ -29,5 +29,5 @@ $draft = $item['status_turunan'] === 'draft';
             </div>
         <?php endif; ?>
     </div>
-    <div class="jalur-gambar"><?= gambar_kegiatan($item, '15/4', kecil: true) ?></div>
+    <div class="jalur-gambar"><?= gambar_kegiatan($item, kecil: true) ?></div>
 </li>

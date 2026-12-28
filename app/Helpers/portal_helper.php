@@ -65,28 +65,49 @@ function url_poster(?string $berkas): ?string
 }
 
 /**
- * Gambar yang dihitung seni.js dari judul dan kategori. Tanpa $alt, gambar dianggap hiasan.
+ * Poster unggahan, atau tempat kosong berukuran sama jika belum ada. Tanpa $alt, gambarnya hanya hiasan.
  */
-function seni(string $judul, string $kategori, string $rasio, string $alt = ''): string
-{
-    return '<canvas class="seni" data-judul="' . esc($judul, 'attr') . '" data-kategori="' . esc($kategori, 'attr') . '" data-rasio="' . $rasio . '" '
-        . ($alt === '' ? 'aria-hidden="true"' : 'role="img" aria-label="' . esc($alt, 'attr') . '"') . '></canvas>';
-}
-
-/**
- * Poster unggahan jika ada, selain itu gambar dari judul. $rasio hanya untuk gambar dari judul.
- */
-function gambar_kegiatan(array $item, string $rasio, string $alt = '', bool $kecil = false): string
+function gambar_kegiatan(array $item, string $alt = '', bool $kecil = false): string
 {
     $url = url_poster(($kecil ? $item['poster_kartu'] : null) ?? $item['poster_flyer']);
 
     return $url === null
-        ? seni($item['judul'], $item['kategori'], $rasio, $alt)
-        : '<img src="' . $url . '" alt="' . esc($alt, 'attr') . '" width="300" height="400"' . ($kecil ? ' loading="lazy"' : '') . '>';
+        ? '<div class="slot"' . ($alt === '' ? ' aria-hidden="true"' : '') . '>' . ikon('gambar') . '<span>Belum ada poster</span></div>'
+        : '<img src="' . $url . '" alt="' . esc($alt, 'attr') . '" width="300" height="400" ' . ($kecil ? 'loading="lazy"' : 'fetchpriority="high"') . '>';
 }
 
 /**
- * Kelas CSS warna kategori. Pilihannya harus sama dengan palet di seni.js, termasuk hitungan untuk kategori buatan admin.
+ * @return list<string> Nama berkas foto kampus, kosong jika belum ada.
+ */
+function berkas_foto_kampus(): array
+{
+    return array_values(preg_grep('/\.(webp|jpg)$/', @scandir(config('Portal')->folderKampus) ?: []));
+}
+
+/**
+ * Tag gambar foto kampus, atau teks kosong jika belum ada.
+ */
+function foto_kampus(string $alt = ''): string
+{
+    $berkas = berkas_foto_kampus()[0] ?? null;
+    $ukuran = $berkas === null ? false : @getimagesize(config('Portal')->folderKampus . $berkas);
+
+    return $ukuran === false ? '' : '<img class="foto-kampus" src="' . base_url('uploads/kampus/' . $berkas) . '" alt="' . esc($alt, 'attr') . '" ' . $ukuran[3] . ' fetchpriority="high">';
+}
+
+/**
+ * Jumlah kursi terisi dengan batang kecil, untuk tabel staf.
+ */
+function terisi(array $item): string
+{
+    $terisi = (int) $item['terisi'];
+    $kuota  = (int) $item['kuota'];
+
+    return '<span class="terisi">' . $terisi . '/' . $kuota . '<progress max="' . max(1, $kuota) . '" value="' . $terisi . '" aria-hidden="true"></progress></span>';
+}
+
+/**
+ * Kelas CSS warna kategori. Kategori buatan admin memilih salah satu dari empat warna lain menurut namanya, jadi selalu sama.
  */
 function warna_kategori(string $nama): string
 {
@@ -118,6 +139,7 @@ function ikon(string $nama): string
         'unduh'   => '<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/>',
         'unggah'  => '<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12"/>',
         'centang' => '<path d="M20 6 9 17l-5-5"/>',
+        'gambar'  => '<rect width="18" height="18" x="3" y="3" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.1-3.1a2 2 0 0 0-2.8 0L6 21"/>',
         'silang'  => '<path d="M18 6 6 18M6 6l12 12"/>',
     ][$nama];
 

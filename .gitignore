@@ -133,3 +133,6 @@ _modules/*
 !/public/uploads/poster/index.html
 /public/uploads/narasumber/*
 !/public/uploads/narasumber/index.html
+/public/uploads/kampus/*
+!/public/uploads/kampus/index.html
+

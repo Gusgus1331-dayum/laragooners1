@@ -73,7 +73,7 @@ $tanggal = static fn (string $kolom): string => esc(old($kolom, isset($item[$kol
         <button class="btn" type="submit">Simpan</button>
         <a class="btn btn-tenang" href="<?= site_url('kegiatan') ?>">Batal</a>
         <?php if (isset($item['id'])): ?>
-            <a href="<?= site_url('kegiatan/' . (int) $item['id'] . '/poster') ?>">Ganti poster</a>
+            <a class="btn btn-tenang" href="<?= site_url('kegiatan/' . (int) $item['id'] . '/poster') ?>"><?= ikon('unggah') ?>Ganti poster</a>
         <?php endif; ?>
     </div>
 </form>
@@ -82,8 +82,8 @@ $tanggal = static fn (string $kolom): string => esc(old($kolom, isset($item[$kol
         <img src="<?= $poster ?>" alt="Poster saat ini" width="300" height="400">
         <p class="muted teks-kecil">Kegiatan ini memakai poster yang diunggah.</p>
     <?php else: ?>
-        <canvas class="seni" data-pratinjau data-judul="" data-kategori="" data-rasio="1/1" role="img" aria-label="Gambar kegiatan dari judul"></canvas>
-        <p class="muted teks-kecil">Ketik judul, gambarnya jadi sendiri. Poster boleh diunggah setelah kegiatan disimpan.</p>
+        <div class="slot"><?= ikon('gambar') ?><span>Belum ada poster</span></div>
+        <p class="muted teks-kecil"><?= isset($item['id']) ? 'Unggah lewat tombol Ganti poster.' : 'Simpan kegiatan dulu, lalu unggah posternya. Rasio 3:4 paling pas.' ?></p>
     <?php endif; ?>
 </div>
 </div>
