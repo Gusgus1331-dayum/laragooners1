@@ -104,7 +104,7 @@ function menu_staf(): array
 {
     return ['dashboard' => 'Dashboard', 'kegiatan' => 'Kegiatan']
         + (boleh_kelola() ? ['kategori' => 'Kategori', 'mahasiswa' => 'Mahasiswa'] : [])
-        + (peran() === 'superadmin' ? ['akun-staf' => 'Akun staf'] : [])
+        + (peran() === 'superadmin' ? ['akun-staf' => 'Akun staf', 'log' => 'Log aktivitas'] : [])
         + ['rekap' => 'Rekap', 'kegiatan/statistik' => 'Statistik', 'profil' => 'Profil'];
 }
 

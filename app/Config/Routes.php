@@ -48,6 +48,7 @@ $routes->post('kegiatan/(:num)/batal', 'Pendaftaran::batal/$1', $siswa);
 $routes->post('kegiatan/(:num)/favorit', 'Favorit::balik/$1', $siswa);
 $routes->get('favorit', 'Favorit::index', $siswa);
 $routes->get('kegiatan-saya', 'Pendaftaran::milikSaya', $siswa);
+$routes->get('log', 'LogAktivitas::index', $super);
 $routes->get('rekap', 'Rekap::index', $staf);
 $routes->get('rekap/([a-z]+)\.csv', 'Rekap::csv/$1', $staf);
 $routes->get('kegiatan/(:num)/laporan', 'Rekap::laporan/$1', $staf);

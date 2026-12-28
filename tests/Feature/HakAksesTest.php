@@ -118,7 +118,7 @@ final class HakAksesTest extends CIUnitTestCase
     // AC-P08.1
     public function testAkunStafHanyaUntukSuperadmin(): void
     {
-        $rute = [['get', 'akun-staf'], ['post', 'akun-staf'], ['post', 'akun-staf/1/reset-password'], ['post', 'akun-staf/1/status']];
+        $rute = [['get', 'log'], ['get', 'akun-staf'], ['post', 'akun-staf'], ['post', 'akun-staf/1/reset-password'], ['post', 'akun-staf/1/status']];
 
         foreach (['', 'mahasiswa', 'pemantau', 'admin'] as $role) {
             if ($role !== '') {
@@ -134,6 +134,7 @@ final class HakAksesTest extends CIUnitTestCase
 
         $this->actingAs($this->buatAkun('superadmin'));
         $this->get('akun-staf')->assertOK();
+        $this->get('log')->assertOK();
     }
 
     // AC-P07.3

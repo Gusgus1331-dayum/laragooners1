@@ -25,14 +25,24 @@ Fase 2 lengkap. v0.5 sampai v1.0.1 digabung ke `main` 28 Desember 2026 setelah "
 - Migrasi sudah berhasil di Laragon jonjon. Unggah poster di sana belum dilaporkan hasilnya.
 - v1.0.1 (branch yang sama): migrasi tahan terhadap kolom `kegiatan` yang ditambah manual. Ditemukan jonjon di Laragon.
 
+Fase 3 lengkap di branch bertumpuk, **belum digabung ke `main`**. Branch terakhir memuat semuanya:
+
+| Versi | Branch | Isi |
+|---|---|---|
+| v1.1 | `fitur/sertifikat` | Tandai hadir, sertifikat PDF (FR-P26, P27) |
+| v1.2 | `fitur/dokumentasi` | Narasumber, galeri, catatan acara (FR-P23 sampai P25) |
+| v1.3 | `fitur/laporan` | Laporan PDF, rekap, riwayat, CSV (FR-P28, P30) |
+| v1.4 | `fitur/log-aktivitas` | Log aktivitas, pemeriksaan pemantau (FR-P31, P32) |
+
 ## Sedang dikerjakan
-- Tidak ada.
+- Menunggu jonjon mengecek Fase 3 lalu menulis "oke".
 
 ## Pertanyaan atau tugas untuk jonjon
+- Cek di Laragon: unggah foto dan unduh PDF, karena keduanya belum pernah dicoba di Windows.
 - Tag v0.5, v0.6, v0.7, v1.0, dan v1.0.1 perlu di-push jonjon, karena push tag dari sesi cloud ditolak (403).
 
 ## Langkah berikutnya
-- Fase 3 (sertifikat, tandai hadir, narasumber, galeri, laporan, audit log) menunggu perintah jonjon.
+- Setelah "oke": gabungkan `fitur/log-aktivitas` ke `main`, lalu jonjon mem-push tag v1.1 sampai v1.4.
 
 ## Keputusan jonjon, 28 Desember 2026
 - NIM: huruf dan angka, 8 sampai 20 karakter, otomatis huruf besar. Email bebas, labelnya "Email".
@@ -40,7 +50,6 @@ Fase 2 lengkap. v0.5 sampai v1.0.1 digabung ke `main` 28 Desember 2026 setelah "
 - Semua akun sekarang hanya percobaan. Kata sandi demo boleh diganti lewat `.env`.
 - Gagal login selalu menampilkan: "Email atau kata sandi salah. Kalau sudah beberapa kali gagal, tunggu sebentar lalu coba lagi". Percobaan selama terkunci ditolak dan tidak menambah hukuman.
 - Kotak "Ingat saya" terlihat semua orang dengan tulisan khusus mahasiswa. Untuk staf diabaikan server.
-- Ditunda ke Fase 2: pemindahan kategori (sebagian AC-P35.4), serta cek halaman profil dan dashboard (sebagian AC-P34.3). Selama Fase 1 semua role masuk ke `/kegiatan`.
 - Fase 1 dibagi menjadi v0.1 sampai v0.4. Target demo 30 Januari 2027.
 
 ## Keputusan Fase 2
@@ -49,7 +58,14 @@ Fase 2 lengkap. v0.5 sampai v1.0.1 digabung ke `main` 28 Desember 2026 setelah "
 - Admin mereset kata sandi mahasiswa, superadmin mereset kata sandi staf. Kata sandi sementara wajib diganti saat masuk.
 - Semua dikerjakan di branch, satu per versi. Jonjon mengecek di akhir.
 
+## Keputusan Fase 3
+- Sertifikat format standar tanpa logo dan tanda tangan, tersedia otomatis setelah kegiatan selesai dan peserta hadir. Batal hadir mencabut sertifikat, hadir lagi memakai nomor yang sama.
+- Laporan boleh diunduh sebelum selesai dengan tanda DRAF. CSV peserta tanpa email.
+
 ## Pilihan teknis
+- Nomor sertifikat (`PKK/tahun/kegiatan/urut`) dibuat saat unduhan pertama. Kehadiran ditandai satu per satu.
+- CSV dipisah titik koma supaya rapi di Excel berbahasa Indonesia.
+- Catatan acara terlihat oleh semua yang sudah masuk. Kolom `urutan` narasumber tidak dibuat, urutannya menurut waktu ditambah.
 - Ringkasan mahasiswa ada di Kegiatan Saya. Alamat `/dashboard` untuk mahasiswa diarahkan ke sana.
 - Kata sandi superadmin tidak bisa direset dari Akun staf, dan akun superadmin hanya dibuat lewat seeder.
 - Satu unggahan poster menghasilkan ukuran kartu (400 px) dan flyer (1200 px).

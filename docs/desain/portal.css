@@ -601,3 +601,4 @@ tr[id] { scroll-margin-block-start: calc(var(--nav-h) + var(--s4)); }
 .galeri p { margin: var(--s2) 0 0; overflow-wrap: anywhere; }
 .galeri .btn { margin-block-start: var(--s2); }
 .detail .baris + .baris { margin-block-start: var(--s4); }
+.sebaris { white-space: nowrap; }

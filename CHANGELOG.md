@@ -1,5 +1,18 @@
 # Catatan Versi
 
+## v1.4 - 28 Desember 2026
+
+Superadmin bisa melihat siapa melakukan apa. Dengan ini Fase 3 lengkap.
+
+Tim tidak perlu menjalankan perintah tambahan untuk versi ini.
+
+### Ditambah
+- Halaman Log aktivitas, hanya untuk superadmin. Bisa disaring menurut pengguna, aksi, dan tanggal. Kata sandi tidak pernah dicatat.
+- Pemeriksaan otomatis yang memastikan akun pemantau tidak punya jalan untuk mengubah data kegiatan atau akun orang lain.
+
+### Diperbaiki
+- Foto berukuran sangat besar dari HP tidak lagi berisiko gagal diproses karena batas memori PHP.
+
 ## v1.3 - 28 Desember 2026
 
 Staf bisa mengunduh laporan dan rekap kegiatan.

@@ -48,6 +48,13 @@ class PengolahGambar
      */
     public function buat(string $sumber): array
     {
+        $batas = ini_parse_quantity(ini_get('memory_limit'));
+
+        // Foto 5000 x 5000 px butuh sekitar 100 MB saat dibuka, dan dua kali lipat saat diputar.
+        if ($batas > 0 && $batas < 256 * 1024 * 1024) {
+            ini_set('memory_limit', '256M');
+        }
+
         $isi    = file_get_contents($sumber);
         $gambar = $isi === false ? false : @imagecreatefromstring($isi);
 
