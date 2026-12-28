@@ -74,6 +74,12 @@ v1.11 `claude/relaxed-carson-8hsomn`: ubah data peserta lewat persetujuan admin 
 - Email baru tidak diverifikasi, karena portal tidak mengirim email.
 - Dicek di Chromium pada 360, 768, 1280 px dan dua mode.
 
+v1.12 `claude/relaxed-carson-8hsomn`: laporan PDF disusun ulang (FR-P28). Digabung ke `main` 28 Desember 2026 setelah "oke" jonjon. Tidak perlu migrasi.
+- Laporan PDF disusun ulang: kop, ringkasan, detail acara dengan poster, tema dan deskripsi, alur waktu, narasumber, kehadiran, catatan, dokumentasi. Ada nomor halaman dan keterangan foto.
+- Foto di PDF tetap memakai versi kecil 400 px, dua per baris, maksimal 12. Contoh 12 foto dan poster: 4 halaman, sekitar 340 KB, jadi dalam 0,2 detik di server uji.
+- Huruf PDF memakai Helvetica supaya ringan. Karakter yang tidak ada di sana memakai DejaVu Sans.
+- "Alur waktu" berasal dari tanggal pendaftaran dan acara. Belum ada isian khusus untuk susunan acara.
+
 ## Sedang dikerjakan
 Tidak ada.
 
@@ -81,7 +87,7 @@ Tidak ada.
 Tidak ada.
 
 ## Langkah berikutnya
-- Menunggu laporan tim setelah mencoba v1.10 dan v1.11. Saran: berhenti menambah fitur dan fokus tes sampai demo.
+- Menunggu laporan tim setelah mencoba v1.10 sampai v1.12. Saran: berhenti menambah fitur dan fokus tes sampai demo.
 - Tag v1.10 dan seterusnya dibuat dan didorong dari laptop jonjon, karena dari sesi cloud ditolak (403).
 
 ## Keputusan jonjon, 28 Desember 2026

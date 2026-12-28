@@ -88,7 +88,7 @@ final class RekapTest extends CIUnitTestCase
     {
         $selesai = $this->buatKegiatanSelesai();
         $belum   = $this->buatKegiatan();
-        $data    = ['narasumber' => [['nama' => 'Rina <b>', 'jabatan_info' => 'Dosen']], 'jumlahFoto' => 30, 'foto' => array_fill(0, 12, 'data:image/jpeg;base64,x')];
+        $data    = ['narasumber' => [['nama' => 'Rina <b>', 'jabatan_info' => 'Dosen']], 'jumlahFoto' => 30, 'poster' => null, 'foto' => array_fill(0, 12, ['gambar' => 'data:image/jpeg;base64,x', 'keterangan' => 'Sesi <i>satu</i>'])];
 
         foreach ([$selesai => false, $belum => true] as $id => $draf) {
             $item = model(KegiatanModel::class)->rekap(true)->find($id);
@@ -96,7 +96,7 @@ final class RekapTest extends CIUnitTestCase
 
             $this->assertSame($draf, str_contains($isi, 'DRAF'));
 
-            foreach (['Kegiatan Uji', 'Isi deskripsi', 'Isi catatan', 'Rina &lt;b&gt;', 'Dosen', 'Kuota', 'Terdaftar', 'Batal', 'Hadir', '12 dari 30 foto'] as $teks) {
+            foreach (['Kegiatan Uji', 'Isi deskripsi', 'Isi catatan', 'Rina &lt;b&gt;', 'Dosen', 'Kuota', 'Terdaftar', 'Batal', 'Hadir', '12 dari 30 foto', 'Gambar 12. Sesi &lt;i&gt;satu', 'Acara selesai'] as $teks) {
                 $this->assertStringContainsString($teks, $isi);
             }
         }
@@ -104,6 +104,15 @@ final class RekapTest extends CIUnitTestCase
         $this->actingAs($this->buatAkun('pemantau'));
         $this->assertStringStartsWith('%PDF-', $this->get("kegiatan/{$selesai}/laporan")->response()->getBody());
         $this->seeInDatabase('log_aktivitas', ['aksi' => 'unduh laporan', 'target' => 'kegiatan ' . $selesai]);
+    }
+
+    public function testLaporanTanpaIsiTetapJadi(): void
+    {
+        $id = $this->buatKegiatan(['status' => 'draft']);
+        // Kegiatan lama bisa belum punya tanggal, dan kuota boleh 0.
+        $this->db->table('kegiatan')->where('id', $id)->update(['kuota' => 0, 'lokasi' => null, 'deskripsi' => null, 'tanggal_mulai' => null, 'tanggal_selesai' => null, 'batas_daftar' => null, 'poster_kartu' => 'hilang.webp']);
+        $this->actingAs($this->buatAkun('admin'));
+        $this->assertStringStartsWith('%PDF-', $this->get("kegiatan/{$id}/laporan")->response()->getBody());
     }
 
     // AC-P28.3
