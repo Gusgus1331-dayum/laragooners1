@@ -65,7 +65,7 @@ Akun yang tersedia:
 3. Jika CHANGELOG meminta migrasi, cadangkan database dulu, baru jalankan migrasinya:
 
    ```bash
-   mysqldump -u root db_portal_kampus > writable/backup/cadangan.sql
+   mysqldump -u root --result-file=writable/backup/cadangan.sql db_portal_kampus
    php spark migrate --all
    ```
 

@@ -19,7 +19,7 @@ Login lebih aman dari orang yang mencoba menebak kata sandi. Dengan ini Fase 1 s
 Mahasiswa bisa membuat akun sendiri, dan setiap role punya hak akses masing-masing.
 
 **Yang perlu dilakukan tim, berurutan:**
-1. Cadangkan database: `mysqldump -u root db_portal_kampus > writable/backup/sebelum-v0.3.sql`
+1. Cadangkan database: `mysqldump -u root --result-file=writable/backup/sebelum-v0.3.sql db_portal_kampus`
 2. `composer install`
 3. Tambahkan `seed.superadmin.password` di `.env`.
 4. `php spark migrate --all` (harus pakai `--all`)

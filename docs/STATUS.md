@@ -3,7 +3,7 @@
 Diperbarui: 28 Desember 2026
 
 ## Selesai
-Semua ada di branch masing-masing dan bertumpuk berurutan. Belum ada yang masuk `main`. Menunggu jonjon mengecek.
+Semua ada di branch masing-masing dan bertumpuk berurutan. v0.1 sudah digabung jonjon ke `main`. v0.2 sampai v0.4 menunggu dicek.
 
 | Versi | Branch | Isi |
 |---|---|---|
@@ -18,7 +18,8 @@ Semua ada di branch masing-masing dan bertumpuk berurutan. Belum ada yang masuk 
 - Tidak ada. Fase 1 selesai dikerjakan.
 
 ## Pertanyaan atau tugas untuk jonjon
-- Tag belum ada di GitHub: push tag dari sesi cloud ditolak (403). Perlu di-push jonjon. `v0.0-awal` ada di commit `46cc63e`.
+- Tag `v0.1` sampai `v0.4` belum ada di GitHub: push tag dari sesi cloud ditolak (403), jadi perlu di-push jonjon. Commit-nya: `938c4b8`, `7c68235`, `33eb8e5`, `eaa2f80`.
+- v0.4 belum dicoba di Laragon/Windows.
 
 ## Langkah berikutnya
 - Jonjon mencoba v0.4 di Laragon, lalu "oke" untuk digabung ke `main`.
