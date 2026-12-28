@@ -21,10 +21,20 @@ class PengolahGambar
     ];
 
     /** Aturan validasi untuk satu kolom unggahan. Batas 5000 px menjaga memori, karena berkas kecil bisa sangat besar saat dibuka. */
-    public static function aturan(string $kolom): string
+    public static function aturan(string $kolom, int $maksMb = 2): string
     {
-        return "max_size[{$kolom},2048]|is_image[{$kolom}]|mime_in[{$kolom},image/jpeg,image/png,image/webp]"
+        return "max_size[{$kolom}," . $maksMb * 1024 . "]|is_image[{$kolom}]|mime_in[{$kolom},image/jpeg,image/png,image/webp]"
             . "|ext_in[{$kolom},jpg,jpeg,png,webp]|max_dims[{$kolom},5000,5000]";
+    }
+
+    /**
+     * Batas unggah foto kampus dalam MB: 5, atau lebih kecil jika php.ini membatasinya.
+     */
+    public static function maksKampus(): int
+    {
+        $server = array_filter(array_map(static fn (string $k): int => ini_parse_quantity(ini_get($k)), ['upload_max_filesize', 'post_max_size']));
+
+        return max(1, intdiv(min(5 * 1024 * 1024, ...array_values($server)), 1024 * 1024));
     }
 
     /**
@@ -54,7 +64,7 @@ class PengolahGambar
 
     public static function kampus(): self
     {
-        return new self(config('Portal')->folderKampus, ['foto' => [1400, 250 * 1024]]);
+        return new self(config('Portal')->folderKampus, ['foto' => [2560, 1024 * 1024]]);
     }
 
     public static function dokumentasi(): self

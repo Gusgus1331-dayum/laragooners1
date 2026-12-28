@@ -2,6 +2,7 @@
 <?php $this->section('judul') ?>Foto kampus<?php $this->endSection() ?>
 
 <?php $this->section('konten') ?>
+<?php $maks = \App\Libraries\PengolahGambar::maksKampus(); ?>
 <h1>Foto kampus</h1>
 <p>Jadi latar halaman masuk dan buat akun, dan tampil di dashboard.</p>
 <?= view('partials/pesan') ?>
@@ -10,8 +11,8 @@
     <?= csrf_field() ?>
     <div class="field">
         <label for="foto">Berkas foto</label>
-        <span class="petunjuk" id="h-foto">JPG, PNG, atau WebP. Maksimal 2 MB. Foto melebar paling pas. Ukurannya dikecilkan otomatis dan fotonya tampil utuh di dashboard. Di halaman masuk, tepinya bisa terpotong supaya memenuhi layar.</span>
-        <input id="foto" name="foto" type="file" accept="image/jpeg,image/png,image/webp" required aria-describedby="h-foto">
+        <span class="petunjuk" id="h-foto">JPG, PNG, atau WebP. Maksimal <?= $maks ?> MB. Supaya tidak buram, pakai foto melebar yang lebarnya minimal 1920 piksel. Fotonya tampil utuh di dashboard. Di halaman masuk, tepinya bisa terpotong supaya memenuhi layar.</span>
+        <input id="foto" name="foto" type="file" accept="image/jpeg,image/png,image/webp" required aria-describedby="h-foto" data-maks-satu="<?= $maks * 1024 * 1024 ?>">
     </div>
     <div class="baris">
         <button class="btn" type="submit"><?= ikon('unggah') ?>Unggah foto</button>
