@@ -88,4 +88,12 @@ trait BuatKegiatan
 
         return $this->db->insertID();
     }
+
+    /**
+     * Kegiatan yang selesai satu jam lalu.
+     */
+    protected function buatKegiatanSelesai(array $ganti = []): int
+    {
+        return $this->buatKegiatan($ganti + ['batas_daftar' => $this->jam(-9), 'tanggal_mulai' => $this->jam(-8), 'tanggal_selesai' => $this->jam(-1)]);
+    }
 }

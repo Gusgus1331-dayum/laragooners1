@@ -70,6 +70,35 @@ class PendaftaranModel extends Model
         });
     }
 
+    /**
+     * Menandai kehadiran (FR-P26). Sertifikat yang sudah terbit ikut dicabut atau diaktifkan lagi dengan nomor yang sama.
+     */
+    public function tandaiHadir(int $id, bool $hadir): ?string
+    {
+        $kegiatanId = (int) ($this->find($id)['kegiatan_id'] ?? 0);
+
+        return $this->sambilMengunci($kegiatanId, function (array $kegiatan) use ($id, $hadir): ?string {
+            if (! self::bisaTandaiHadir($kegiatan)) {
+                return 'Kehadiran baru bisa ditandai setelah kegiatan mulai.';
+            }
+
+            if ($this->find($id)['status'] !== 'terdaftar') {
+                return 'Peserta ini sudah membatalkan pendaftaran.';
+            }
+
+            $this->update($id, ['hadir' => (int) $hadir]);
+            $this->db->table('sertifikat')->where('pendaftaran_id', $id)
+                ->update(['dicabut_pada' => $hadir ? null : Time::now()->toDateTimeString()]);
+
+            return null;
+        });
+    }
+
+    public static function bisaTandaiHadir(array $kegiatan): bool
+    {
+        return $kegiatan['tanggal_mulai'] !== null && ! self::bisaBatal($kegiatan);
+    }
+
     public static function bisaBatal(array $kegiatan): bool
     {
         return Time::now()->toDateTimeString() < $kegiatan['tanggal_mulai'];

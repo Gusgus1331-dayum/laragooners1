@@ -47,6 +47,7 @@ final class HakAksesTest extends CIUnitTestCase
             ['get', 'mahasiswa'],
             ['post', 'mahasiswa/1/reset-password'],
             ['post', 'mahasiswa/1/status'],
+            ['post', 'pendaftaran/1/hadir'],
             ['post', 'kategori'],
             ['post', "kategori/{$this->idKategori()}/update"],
             ['post', "kategori/{$this->idKategori()}/hapus"],
@@ -81,7 +82,7 @@ final class HakAksesTest extends CIUnitTestCase
     // AC-P18.5, AC-P20.2, AC-P29.1
     public function testRuteMahasiswaDanRutePendaftar(): void
     {
-        $siswa = [['get', 'favorit'], ['get', 'kegiatan-saya'], ['post', "kegiatan/{$this->id}/daftar"], ['post', "kegiatan/{$this->id}/batal"], ['post', "kegiatan/{$this->id}/favorit"]];
+        $siswa = [['get', 'favorit'], ['get', 'kegiatan-saya'], ['get', 'sertifikat/1'], ['post', "kegiatan/{$this->id}/daftar"], ['post', "kegiatan/{$this->id}/batal"], ['post', "kegiatan/{$this->id}/favorit"]];
         $staf  = [['get', "kegiatan/{$this->id}/pendaftar"]];
 
         foreach ([...$siswa, ...$staf] as [$metode, $url]) {

@@ -107,3 +107,14 @@ function menu_staf(): array
         + (peran() === 'superadmin' ? ['akun-staf' => 'Akun staf'] : [])
         + ['kegiatan/statistik' => 'Statistik', 'profil' => 'Profil'];
 }
+
+/**
+ * Tanggal kegiatan tanpa jam. Kegiatan sehari ditulis satu kali.
+ */
+function rentang_tanggal(string $mulai, string $selesai): string
+{
+    $awal  = tanggal($mulai, 'd MMMM yyyy');
+    $akhir = tanggal($selesai, 'd MMMM yyyy');
+
+    return $awal === $akhir ? $awal : $awal . ' sampai ' . $akhir;
+}

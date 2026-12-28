@@ -6,6 +6,7 @@ use App\Libraries\AuditLogger;
 use App\Models\FavoritModel;
 use App\Models\KegiatanModel;
 use App\Models\PendaftaranModel;
+use App\Models\SertifikatModel;
 use CodeIgniter\Exceptions\PageNotFoundException;
 
 class Pendaftaran extends BaseController
@@ -37,6 +38,7 @@ class Pendaftaran extends BaseController
 
         return view('kegiatan/saya', [
             'favorit'    => model(FavoritModel::class)->jumlah(auth()->id()),
+            'sertifikat' => array_reverse(array_filter($semua, SertifikatModel::tersedia(...))),
             'akanDatang' => array_filter($semua, $datang),
             'riwayat'    => array_reverse(array_filter($semua, static fn (array $item): bool => ! $datang($item))),
         ]);
@@ -51,9 +53,32 @@ class Pendaftaran extends BaseController
 
         return view('kegiatan/pendaftar', [
             'item'      => $this->pastikanAda($id),
+            'hadir'     => $model->where(['kegiatan_id' => $id, 'status' => 'terdaftar', 'hadir' => 1])->countAllResults(),
             'pendaftar' => $model->pendaftar($id)->paginate(50),
             'pager'     => $model->pager,
         ]);
+    }
+
+    /**
+     * Menandai satu peserta hadir atau tidak hadir (FR-P26).
+     */
+    public function hadir(int $id)
+    {
+        $model = model(PendaftaranModel::class);
+
+        if ($model->find($id) === null) {
+            throw PageNotFoundException::forPageNotFound('Pendaftaran tidak ditemukan.');
+        }
+
+        $hadir = $this->request->getPost('hadir') === '1';
+        $galat = $model->tandaiHadir($id, $hadir);
+
+        if ($galat === null) {
+            AuditLogger::catat($hadir ? 'tandai hadir' : 'tandai tidak hadir', 'pendaftaran ' . $id);
+        }
+
+        return redirect()->to(strtok(previous_url(), '#') . '#pendaftar-' . $id)
+            ->with($galat === null ? 'success' : 'error', $galat ?? 'Kehadiran sudah disimpan.');
     }
 
     private function pastikanAda(int $id): array

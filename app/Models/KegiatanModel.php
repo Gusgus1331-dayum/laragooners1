@@ -47,7 +47,7 @@ class KegiatanModel extends Model
     public function diikuti(int $userId): array
     {
         return $this->lengkap(true)
-            ->select('pendaftaran.status AS status_daftar, pendaftaran.hadir')
+            ->select('pendaftaran.id AS pendaftaran_id, pendaftaran.status AS status_daftar, pendaftaran.hadir')
             ->join('pendaftaran', 'pendaftaran.kegiatan_id = kegiatan.id')
             ->where('pendaftaran.user_id', $userId)
             ->orderBy('tanggal_mulai')

@@ -42,4 +42,12 @@ abstract class BaseController extends Controller
         // Preload any models, libraries, etc, here.
         // $this->session = service('session');
     }
+
+    protected function kirimPdf(string $nama, string $isi)
+    {
+        return $this->response->setContentType('application/pdf')
+            ->setHeader('Content-Disposition', 'attachment; filename="' . $nama . '"')
+            ->setHeader('Cache-Control', 'private, no-store')
+            ->setBody($isi);
+    }
 }

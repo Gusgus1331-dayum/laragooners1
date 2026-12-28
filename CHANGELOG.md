@@ -1,5 +1,20 @@
 # Catatan Versi
 
+## v1.1 - 28 Desember 2026
+
+Peserta yang hadir bisa mengunduh sertifikat.
+
+**Yang perlu dilakukan tim:**
+1. Cadangkan database: `mysqldump -u root --result-file=writable/backup/sebelum-v1.1.sql db_portal_kampus`
+2. `composer install` (ada tambahan pembuat PDF, dompdf)
+3. `php spark migrate --all`
+
+### Ditambah
+- Tombol Hadir dan Tidak hadir di daftar pendaftar, terbuka setelah kegiatan mulai. Hanya untuk admin dan superadmin.
+- Sertifikat PDF di tab Sertifikat pada halaman Kegiatan Saya. Muncul setelah kegiatan selesai dan peserta ditandai hadir.
+- Setiap sertifikat punya nomor unik yang tidak berubah. Jika tanda hadir dibatalkan, sertifikat dicabut. Jika ditandai hadir lagi, nomor lamanya aktif kembali.
+- Kegiatan contoh sekarang memuat satu pendaftaran mahasiswa demo, supaya tanda hadir dan sertifikat bisa langsung dicoba.
+
 ## v1.0.1 - 28 Desember 2026
 
 **Yang perlu dilakukan tim:** cadangkan database, lalu `php spark migrate --all`.

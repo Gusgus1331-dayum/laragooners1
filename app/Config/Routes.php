@@ -47,6 +47,8 @@ $routes->post('kegiatan/(:num)/batal', 'Pendaftaran::batal/$1', $siswa);
 $routes->post('kegiatan/(:num)/favorit', 'Favorit::balik/$1', $siswa);
 $routes->get('favorit', 'Favorit::index', $siswa);
 $routes->get('kegiatan-saya', 'Pendaftaran::milikSaya', $siswa);
+$routes->get('sertifikat/(:num)', 'Sertifikat::unduh/$1', $siswa);
+$routes->post('pendaftaran/(:num)/hadir', 'Pendaftaran::hadir/$1', $kelola);
 $routes->get('kegiatan/(:num)/pendaftar', 'Pendaftaran::pendaftar/$1', $staf);
 
 $routes->get('kegiatan/tambah', 'Kegiatan::tambah', $kelola);
