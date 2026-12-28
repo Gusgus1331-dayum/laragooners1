@@ -80,8 +80,7 @@ v1.12 `claude/relaxed-carson-8hsomn`: laporan PDF disusun ulang (FR-P28). Digabu
 - Huruf PDF memakai Helvetica supaya ringan. Karakter yang tidak ada di sana memakai DejaVu Sans.
 - "Alur waktu" berasal dari tanggal pendaftaran dan acara. Belum ada isian khusus untuk susunan acara.
 
-## Sedang dikerjakan
-Calon v1.13 `claude/jolly-einstein-4f2yto` (FR-P01, P08, P09, P10, P30, P34). Menunggu "oke" jonjon. Perlu `php spark migrate` (kolom baru `akun.foto`).
+v1.13 `claude/jolly-einstein-4f2yto` (FR-P01, P08, P09, P10, P30, P34). Digabung ke `main` 28 Desember 2026 setelah "oke" jonjon. Perlu `php spark migrate` (kolom baru `akun.foto`).
 - Foto profil untuk semua role, boleh kosong, bisa diisi saat daftar atau di Profil. Setelah memilih foto, posisinya bisa digeser dan diperbesar supaya pas di lingkaran. Berkas di `writable/uploads/profil/`, hanya terlihat pemilik, admin, dan superadmin. Pemantau tidak.
 - Akun staf: superadmin mengetik kata sandinya. Staf tetap wajib menggantinya saat pertama masuk (AC-P08.6). Tombol Reset sandi tetap memakai kata sandi acak.
 - Foto kampus menjadi latar halaman masuk dan buat akun, dan punya menu sendiri. Tepinya boleh terpotong di sana saja.
@@ -90,12 +89,14 @@ Calon v1.13 `claude/jolly-einstein-4f2yto` (FR-P01, P08, P09, P10, P30, P34). Me
 - Tes tidak lagi menghapus `public/uploads` yang asli kalau database tes bermasalah.
 - Dicek di Chromium pada 360, 768, 1280 px dan dua mode. Belum dicek di Excel, Firefox, Safari, dan HP sungguhan.
 
+## Sedang dikerjakan
+Tidak ada.
+
 ## Pertanyaan atau tugas untuk jonjon
-- Apakah warna mode gelap yang baru sudah cocok?
 - CSV tidak bisa menyimpan warna atau lebar kolom. Kalau mau, rekap bisa dibuat juga sebagai berkas Excel (.xlsx).
 
 ## Langkah berikutnya
-- Menunggu laporan tim setelah mencoba v1.10 sampai v1.12. Saran: berhenti menambah fitur dan fokus tes sampai demo.
+- Menunggu laporan tim setelah mencoba v1.10 sampai v1.13. Saran: berhenti menambah fitur dan fokus tes sampai demo.
 - Tag v1.10 dan seterusnya dibuat dan didorong dari laptop jonjon, karena dari sesi cloud ditolak (403).
 
 ## Keputusan jonjon, 28 Desember 2026

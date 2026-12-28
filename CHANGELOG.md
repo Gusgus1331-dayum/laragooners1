@@ -1,5 +1,27 @@
 # Catatan Versi
 
+## v1.13 - 28 Desember 2026
+
+Akun punya foto profil, akun staf dibuat dengan kata sandi sendiri, dan halaman masuk bisa memakai foto kampus.
+
+Tim perlu menjalankan `php spark migrate` setelah `git pull`. Cadangkan database dulu, lalu tekan Ctrl+F5 sekali di browser. Tidak perlu `composer install`.
+
+### Ditambah
+- Foto profil untuk semua akun, boleh kosong. Bisa diisi saat daftar atau di halaman Profil. Hanya terlihat oleh pemiliknya, admin, dan superadmin.
+- Jendela "Atur foto" untuk menggeser dan memperbesar foto supaya pas di lingkaran. Foto HP yang lebih dari 2 MB otomatis dikecilkan.
+- Menu "Foto kampus" di samping kiri untuk admin dan superadmin.
+- Isian kata sandi di form "Buat akun staf".
+
+### Diubah
+- Superadmin menentukan sendiri kata sandi awal akun staf. Staf tetap wajib menggantinya saat pertama masuk.
+- Foto kampus menjadi latar halaman masuk dan buat akun. Di sana tepinya bisa terpotong.
+- CSV rekap dan peserta punya judul, nomor, dan tanggal berbahasa Indonesia. Rekap kegiatan juga berisi lokasi, persentase kehadiran, dan baris total.
+- Warna mode gelap menjadi biru malam.
+
+### Diperbaiki
+- NIM yang berupa angka panjang tidak lagi berubah saat CSV dibuka di Excel.
+- Menjalankan tes saat database tes bermasalah tidak lagi menghapus poster dan foto asli.
+
 ## v1.12 - 28 Desember 2026
 
 Laporan PDF kegiatan lebih rapi dan mudah dibaca.
