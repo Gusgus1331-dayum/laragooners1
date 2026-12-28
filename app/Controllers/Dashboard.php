@@ -16,6 +16,7 @@ class Dashboard extends BaseController
 
         return view('dashboard', [
             'angka'    => $model->ringkasan(),
+            'perlu'    => boleh_kelola() ? $model->perluDikerjakan() : null,
             'terdekat' => $model->lengkap(false)->berstatus('berjalan')->orderBy('tanggal_mulai')->findAll(5),
         ]);
     }

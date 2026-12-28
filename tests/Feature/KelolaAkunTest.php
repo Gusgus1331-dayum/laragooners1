@@ -208,6 +208,43 @@ final class KelolaAkunTest extends CIUnitTestCase
         $this->get('dashboard')->assertSee('Masih draft');
     }
 
+    // FR-P22
+    public function testPerluDikerjakanHanyaUntukAdmin(): void
+    {
+        $lalu  = ['batas_daftar' => $this->jam(-30), 'tanggal_mulai' => $this->jam(-20), 'tanggal_selesai' => $this->jam(-10)];
+        $hadir = $this->buatKegiatan(['judul' => 'Belum Ditandai'] + $lalu);
+        $this->buatKegiatan(['judul' => 'Tanpa Peserta'] + $lalu);
+        $polos = $this->buatKegiatan(['judul' => 'Tanpa Poster']);
+        $this->db->table('kegiatan')->where('id', $this->buatKegiatan(['judul' => 'Sudah Berposter']))->update(['poster_flyer' => 'a.webp']);
+        $draft = [];
+        foreach ([1, 2, 3, 4] as $nomor) {
+            $draft[] = $this->buatKegiatan(['judul' => "Draft {$nomor}", 'status' => 'draft']);
+        }
+        // Kegiatan lama yang belum dilengkapi tidak punya tanggal.
+        $this->db->table('kegiatan')->where('id', $draft[0])->update(['tanggal_mulai' => null]);
+        $siswa  = $this->buatAkun('mahasiswa')->id;
+        $daftar = ['kegiatan_id' => $hadir, 'user_id' => $siswa, 'status' => 'terdaftar'];
+        $this->db->table('pendaftaran')->insert($daftar + ['waktu_daftar' => $this->jam(-40)]);
+
+        $perlu = model(KegiatanModel::class)->perluDikerjakan();
+        $id    = static fn (string $jenis): array => array_map(intval(...), array_column($perlu[$jenis]['kegiatan'], 'id'));
+        $this->assertSame([1, 1, 4], array_column($perlu, 'total'));
+        $this->assertSame([[$hadir], [$polos], array_slice($draft, 0, 3)], [$id('hadir'), $id('poster'), $id('draft')]);
+
+        $this->db->table('pendaftaran')->where($daftar)->update(['hadir' => 0]);
+        $this->assertSame(0, model(KegiatanModel::class)->perluDikerjakan()['hadir']['total']);
+
+        $this->masukSebagai('admin');
+        $hasil = $this->get('dashboard');
+        $hasil->assertSee('Perlu dikerjakan');
+        $hasil->assertSee('Lihat semua draft');
+        $hasil->assertSee('Belum ada tanggal');
+        $this->assertStringContainsString(site_url("kegiatan/{$polos}/poster"), $hasil->response()->getBody());
+        auth()->logout();
+        $this->masukSebagai('pemantau');
+        $this->get('dashboard')->assertDontSee('Perlu dikerjakan');
+    }
+
     public function testHalamanPertamaSesuaiRole(): void
     {
         foreach (['mahasiswa' => 'kegiatan', 'admin' => 'dashboard', 'superadmin' => 'dashboard', 'pemantau' => 'dashboard'] as $role => $tujuan) {

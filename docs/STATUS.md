@@ -37,14 +37,14 @@ Fase 3 lengkap. v1.1 sampai v1.4 digabung ke `main` 28 Desember 2026 setelah "ok
 v1.5 `fitur/desain-baru`: tampilan baru, tempat poster 3:4, foto kampus, kotak statistik per hari (FR-P34, P33, P22, P15). Digabung ke `main` 28 Desember 2026 setelah "ok" jonjon. Dicek otomatis di Chromium pada 360, 768, 1280 px dan dua mode. Belum dicek di Firefox, Safari, dan HP sungguhan.
 
 ## Sedang dikerjakan
-Tidak ada.
+v1.6 di branch `fitur/perlu-dikerjakan`: bagian "Perlu dikerjakan" di dashboard admin (FR-P22). Isinya kegiatan yang belum ditandai hadir, belum ada poster, dan masih draft, tiga terlama per jenis. Pemantau tidak melihatnya karena tidak bisa mengubah. **Menunggu "oke" jonjon.**
 
 ## Pertanyaan atau tugas untuk jonjon
-- Usul: bagian "Perlu dikerjakan" di dashboard (belum ada poster, masih draft, belum ditandai hadir). Mau dibuat?
+- Dorong tag v1.5 dari laptop, karena dari sesi cloud ditolak (403).
 
 ## Langkah berikutnya
 - Menunggu laporan tim setelah mencoba v1.5.
-- Tag dari sesi cloud pernah ditolak (403). Jika terjadi lagi, jonjon mendorongnya dari laptop.
+- Setelah "oke": isi CHANGELOG, gabungkan ke `main`, tag v1.6 dari laptop.
 
 ## Keputusan jonjon, 28 Desember 2026
 - NIM: huruf dan angka, 8 sampai 20 karakter, otomatis huruf besar. Email bebas, labelnya "Email".

@@ -211,17 +211,41 @@ class KegiatanModel extends Model
      */
     public function ringkasan(): array
     {
-        $kini = Time::now()->toDateTimeString();
-
         return [
             'berjalan'    => $this->berstatus('berjalan')->countAllResults(),
             'draft'       => $this->berstatus('draft')->countAllResults(),
             'selesai'     => $this->berstatus('selesai')->countAllResults(),
             'pendaftar'   => $this->db->table('pendaftaran')->where('status', 'terdaftar')->countAllResults(),
-            'perlu_hadir' => $this->where('status', 'terbit')->where('tanggal_mulai <=', $kini)
-                ->where("EXISTS (SELECT 1 FROM pendaftaran p WHERE p.kegiatan_id = kegiatan.id AND p.status = 'terdaftar' AND p.hadir IS NULL)", null, false)
-                ->countAllResults(),
+            'perlu_hadir' => $this->belumDitandai()->countAllResults(),
         ];
+    }
+
+    /**
+     * Kegiatan yang menunggu admin: belum ditandai hadir, belum ada poster, dan masih draft. Tiap jenis paling banyak tiga, yang terlama dulu.
+     *
+     * @return array<string, array{total: int, kegiatan: list<array>}>
+     */
+    public function perluDikerjakan(): array
+    {
+        $ambil = fn (self $model): array => [
+            'total'    => $model->countAllResults(false),
+            'kegiatan' => $model->orderBy('tanggal_mulai')->orderBy('id')->findAll(3),
+        ];
+
+        return [
+            'hadir'  => $ambil($this->belumDitandai()),
+            'poster' => $ambil($this->berstatus('berjalan')->where("COALESCE(poster_flyer, '') = ''", null, false)),
+            'draft'  => $ambil($this->berstatus('draft')),
+        ];
+    }
+
+    /**
+     * Kegiatan yang sudah mulai dan masih punya peserta tanpa tanda hadir.
+     */
+    private function belumDitandai(): static
+    {
+        return $this->where('status', 'terbit')->where('tanggal_mulai <=', Time::now()->toDateTimeString())
+            ->where("EXISTS (SELECT 1 FROM pendaftaran p WHERE p.kegiatan_id = kegiatan.id AND p.status = 'terdaftar' AND p.hadir IS NULL)", null, false);
     }
 
     /**

@@ -30,6 +30,7 @@
     <div class="stat"><p class="stat-angka"><?= $angka['pendaftar'] ?></p><p class="stat-label">Pendaftar aktif</p></div>
     <div class="stat"><p class="stat-angka"><?= $angka['perlu_hadir'] ?></p><p class="stat-label">Perlu tanda hadir</p></div>
 </div>
+<?php if ($perlu !== null): ?><?= view('_perlu', ['perlu' => $perlu]) ?><?php endif; ?>
 <?php if ($terdekat === []): ?>
     <div class="kosong"><h2>Belum ada kegiatan berjalan</h2><p>Kegiatan yang sudah terbit akan muncul di sini.</p></div>
 <?php else: ?>

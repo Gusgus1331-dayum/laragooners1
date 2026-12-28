@@ -447,6 +447,20 @@ progress::-moz-progress-bar { background: var(--isi); }
 .sampul-slot { inline-size: auto; aspect-ratio: 16 / 8; margin: var(--s4); color: var(--terang); background: color-mix(in srgb, var(--terang) 8%, transparent); border-color: color-mix(in srgb, var(--terang) 40%, transparent); }
 a.sampul-slot:hover { color: var(--terang); background: color-mix(in srgb, var(--terang) 16%, transparent); }
 
+.perlu { display: grid; gap: 1px; margin-block-end: var(--s6); overflow: hidden; background: var(--garis); border: 1px solid var(--garis); border-radius: var(--radius-gambar); }
+.perlu-kolom { background: var(--muka); padding: var(--s4); min-inline-size: 0; }
+.perlu h3 { display: flex; align-items: center; justify-content: space-between; gap: var(--s2); font-size: 1.125rem; margin-block-end: var(--s2); }
+.perlu-jumlah { min-inline-size: 1.75rem; padding: .1875rem var(--s2); border-radius: 8px; background: var(--aksi); color: var(--di-aksi); font: 600 .9375rem/1.4 var(--font-isi); letter-spacing: 0; text-align: center; font-variant-numeric: tabular-nums; }
+.perlu ul { list-style: none; margin: 0; padding: 0; }
+.perlu li + li { border-block-start: 1px solid var(--garis); }
+.perlu li a { display: flex; align-items: center; justify-content: space-between; gap: var(--s3); min-block-size: var(--tap); padding-block: var(--s2); font-weight: 500; text-decoration: none; }
+.perlu li a:hover span { text-decoration: underline; }
+.perlu li span { min-inline-size: 0; overflow-wrap: anywhere; }
+.perlu small { flex: none; color: var(--redup); font-size: .875rem; font-weight: 400; }
+.perlu p { margin: var(--s2) 0 0; font-size: .9375rem; color: var(--redup); }
+.perlu .perlu-beres { display: flex; align-items: center; gap: var(--s2); color: var(--ok); font-weight: 500; }
+@media (min-width: 1000px) { .perlu { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+
 /* 5b. Beranda */
 .utama {
   display: grid; grid-template-columns: minmax(0, 1fr); align-items: center; margin-block-end: var(--s7);
