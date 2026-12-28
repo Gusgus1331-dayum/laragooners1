@@ -3,19 +3,25 @@
 Diperbarui: 28 Desember 2026
 
 ## Selesai
-- v0.1 Persiapan (FR-P35) di branch `persiapan-awal`. Menunggu "oke" jonjon.
-- AC-P35.1, AC-P35.2, dan AC-P35.3 terpenuhi dan dites. AC-P35.4 ditunda (lihat di bawah).
+Fase 1 lengkap. v0.1 sampai v0.4 sudah ada di `main` (v0.4 digabung 28 Desember 2026 setelah "oke" jonjon).
+
+| Versi | Branch | Isi |
+|---|---|---|
+| v0.1 | `persiapan-awal` | Persiapan (FR-P35: AC-P35.1 sampai AC-P35.3) |
+| v0.2 | `fitur/tampilan` | Tampilan baru (FR-P34) |
+| v0.3 | `fitur/akun` | Akun, login, hak akses, pencatat aktivitas (FR-P01, P02, P05, P06, P07) |
+| v0.4 | `fitur/pengaman-login` | Kunci bertahap, batas IP, "Ingat saya" (FR-P03, P04) |
+
+- AC-P34.3: daftar, detail, dan login sudah dicek di 360, 768, 1280 px pada dua mode. Profil dan dashboard di Fase 2.
 
 ## Sedang dikerjakan
 - Tidak ada.
 
 ## Pertanyaan atau tugas untuk jonjon
-- Tag `v0.0-awal` belum ada di GitHub: push tag dari sesi cloud ditolak (403). Perlu dibuat jonjon di commit `46cc63e` sebelum ada yang digabung ke `main`.
+- Tag `v0.1` sampai `v0.4` belum ada di GitHub: push tag dari sesi cloud ditolak (403), jadi perlu di-push jonjon. Commit-nya: `938c4b8`, `7c68235`, `33eb8e5`, `eaa2f80`.
 
 ## Langkah berikutnya
-1. v0.2 Tampilan baru (FR-P34)
-2. v0.3 Akun dan hak akses dengan Shield (FR-P01, P02, P05, P06, P07), termasuk `viewer` menjadi `mahasiswa` dan pencatat aktivitas
-3. v0.4 Pengaman login (FR-P03, P04)
+- Fase 2 setelah jonjon meminta, mulai dari data kegiatan dan kategori (FR-P11 sampai FR-P14).
 
 ## Keputusan jonjon, 28 Desember 2026
 - NIM: huruf dan angka, 8 sampai 20 karakter, otomatis huruf besar. Email bebas, labelnya "Email".
@@ -28,4 +34,7 @@ Diperbarui: 28 Desember 2026
 
 ## Pilihan teknis
 - Setelah daftar akun, mahasiswa diarahkan ke halaman login.
-- Shield memakai tabel dengan nama lain. Tabel `users` lama tetap utuh sebagai cadangan.
+- Shield memakai tabel `akun`. Tabel `users` lama tetap utuh sebagai cadangan.
+- `login_attempts` di PRD digantikan `auth_logins`, dan `remember_tokens` digantikan `auth_remember_tokens`, keduanya bawaan Shield.
+- Catatan percobaan login disimpan 8 hari, bukan 24 jam seperti PRD, karena kunci bertahap perlu melihat kegagalan beberapa hari ke belakang.
+- Role lama yang tidak dikenal menjadi `mahasiswa`, yaitu hak paling kecil.

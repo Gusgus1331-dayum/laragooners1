@@ -4,37 +4,31 @@ use CodeIgniter\Router\RouteCollection;
 
 /** @var RouteCollection $routes */
 
+// Setiap rute wajib memakai filter `role`. Tanpa itu, TertutupFilter menolaknya.
+// CSRF sudah aktif untuk semua POST di Config\Filters.
+$semua   = ['filter' => 'role:semua'];
+$tamu    = ['filter' => 'role:tamu'];
+$login   = ['filter' => 'role:login'];
+$kelola  = ['filter' => 'role:admin,superadmin'];
+
 $routes->addRedirect('/', 'kegiatan');
 
-// ==========================================
-// ROUTE AUTH (LOGIN/LOGOUT)
-// ==========================================
-$routes->get('login', 'Auth::login');
-$routes->post('login', 'Auth::proses', ['filter' => 'csrf']);
-$routes->post('logout', 'Auth::logout', ['filter' => ['auth', 'csrf']]);
+// Akun
+$routes->get('login', 'Auth::login', $tamu);
+$routes->post('login', 'Auth::proses', $tamu);
+$routes->get('daftar', 'Registrasi::form', $tamu);
+$routes->post('daftar', 'Registrasi::simpan', $tamu);
+$routes->post('logout', 'Auth::logout', $login);
 
-// ==========================================
-// ROUTE PUBLIK (Bisa diakses tanpa login)
-// ==========================================
-$routes->get('kegiatan', 'Kegiatan::index');
-$routes->get('kegiatan/statistik', 'Kegiatan::statistik');
-$routes->get('kegiatan/(:num)', 'Kegiatan::detail/$1');
+// Kegiatan
+$routes->get('kegiatan', 'Kegiatan::index', $semua);
+$routes->get('kegiatan/statistik', 'Kegiatan::statistik', $semua);
+$routes->get('kegiatan/(:num)', 'Kegiatan::detail/$1', $semua);
 
-// ==========================================
-// ROUTE KHUSUS ADMIN (Wajib Login + Role Admin)
-// ==========================================
-$admin = ['auth', 'admin'];
-$adminPost = ['auth', 'admin', 'csrf'];
-
-$routes->get('kegiatan/tambah', 'Kegiatan::tambah', ['filter' => $admin]);
-$routes->post('kegiatan/simpan', 'Kegiatan::simpan', ['filter' => $adminPost]);
-
-$routes->get('kegiatan/(:num)/edit', 'Kegiatan::edit/$1', ['filter' => $admin]);
-$routes->post('kegiatan/(:num)/update', 'Kegiatan::perbarui/$1', ['filter' => $adminPost]);
-$routes->post('kegiatan/(:num)/hapus', 'Kegiatan::hapus/$1', ['filter' => $adminPost]);
-
-// ==========================================
-// ROUTE UPLOAD FOTO KEGIATAN (Tahap 5)
-// ==========================================
-$routes->get('kegiatan/(:num)/foto', 'FotoKegiatan::form/$1', ['filter' => $admin]);
-$routes->post('kegiatan/(:num)/foto', 'FotoKegiatan::simpan/$1', ['filter' => $adminPost]);
+$routes->get('kegiatan/tambah', 'Kegiatan::tambah', $kelola);
+$routes->post('kegiatan/simpan', 'Kegiatan::simpan', $kelola);
+$routes->get('kegiatan/(:num)/edit', 'Kegiatan::edit/$1', $kelola);
+$routes->post('kegiatan/(:num)/update', 'Kegiatan::perbarui/$1', $kelola);
+$routes->post('kegiatan/(:num)/hapus', 'Kegiatan::hapus/$1', $kelola);
+$routes->get('kegiatan/(:num)/foto', 'FotoKegiatan::form/$1', $kelola);
+$routes->post('kegiatan/(:num)/foto', 'FotoKegiatan::simpan/$1', $kelola);

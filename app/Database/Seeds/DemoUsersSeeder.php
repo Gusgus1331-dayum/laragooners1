@@ -2,35 +2,42 @@
 
 namespace App\Database\Seeds;
 
+use App\Models\UserModel;
 use CodeIgniter\Database\Seeder;
+use RuntimeException;
 
 class DemoUsersSeeder extends Seeder
 {
     /**
-     * Membuat akun demo, atau mengganti password-nya jika akun sudah ada.
+     * Membuat satu akun per role, atau mengganti password-nya jika akun sudah ada.
      */
     public function run()
     {
-        $password = (string) env('seed.demo.password', '');
+        $demo       = (string) env('seed.demo.password', '');
+        $superadmin = (string) env('seed.superadmin.password', '');
 
-        if ($password === '') {
-            throw new \RuntimeException('Isi seed.demo.password di file .env dulu.');
+        if ($demo === '' || $superadmin === '') {
+            throw new RuntimeException('Isi seed.superadmin.password dan seed.demo.password di file .env dulu.');
         }
 
-        $hash  = password_hash($password, PASSWORD_BCRYPT);
-        $users = $this->db->table('users');
+        $this->akun('Superadmin', 'superadmin@kelas.test', 'superadmin', $superadmin);
+        $this->akun('Admin Lab', 'admin@kelas.test', 'admin', $demo);
+        $this->akun('Pemantau Demo', 'pemantau@kelas.test', 'pemantau', $demo);
+        $this->akun('Mahasiswa Demo', 'viewer@kelas.test', 'mahasiswa', $demo);
+    }
 
-        $demo = [
-            ['nama' => 'Admin Lab', 'email' => 'admin@kelas.test', 'role' => 'admin'],
-            ['nama' => 'Mahasiswa Demo', 'email' => 'viewer@kelas.test', 'role' => 'viewer'],
-        ];
+    private function akun(string $nama, string $email, string $role, string $password): void
+    {
+        $model = model(UserModel::class);
+        $user  = $model->findByCredentials(['email' => $email]);
 
-        foreach ($demo as $akun) {
-            if ($users->where('email', $akun['email'])->countAllResults() > 0) {
-                $users->where('email', $akun['email'])->update(['password' => $hash]);
-            } else {
-                $users->insert($akun + ['password' => $hash]);
-            }
+        if ($user === null) {
+            $model->buatAkun(compact('nama', 'email', 'password'), $role);
+
+            return;
         }
+
+        $user->password = $password;
+        $model->save($user);
     }
 }

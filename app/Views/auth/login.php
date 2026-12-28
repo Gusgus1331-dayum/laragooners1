@@ -1,31 +1,31 @@
-<!DOCTYPE html>
-<html lang="id">
+<?php $this->extend('layouts/publik') ?>
+<?php $this->section('judul') ?>Masuk<?php $this->endSection() ?>
 
-<head>
-    <meta charset="utf-8">
-    <title>Login Portal Kegiatan</title>
-</head>
+<?php $this->section('kelas') ?>auth wadah-sempit<?php $this->endSection() ?>
 
-<body>
-    <h1>Login Portal Kegiatan Kampus</h1>
-
-    <?php if (session('error')): ?>
-        <p role="alert" style="color:red">
-            <?= esc(session('error')) ?>
-        </p>
-    <?php endif; ?>
-
-    <form method="post" action="<?= site_url('login') ?>">
-        <?= csrf_field() ?>
-        <label>Email
-            <input type="email" name="email" value="<?= esc(old('email')) ?>" required>
-        </label><br>
-        <label>Password
-            <input type="password" name="password" required>
-        </label><br>
-        <button type="submit">Masuk</button>
-    </form>
-    <a href="<?= site_url('kegiatan') ?>">Lihat kegiatan publik</a>
-</body>
-
-</html>
+<?php $this->section('konten') ?>
+    <div class="kartu-umum">
+        <h1>Masuk</h1>
+        <?= view('partials/pesan') ?>
+        <form data-validasi method="post" action="<?= site_url('login') ?>">
+            <?= csrf_field() ?>
+            <div class="field">
+                <label for="email">Email</label>
+                <input id="email" name="email" type="email" autocomplete="username" spellcheck="false" required data-error="e-email"
+                    value="<?= esc(session('email') ?? '', 'attr') ?>">
+                <span id="e-email" class="galat">Isi email dengan format nama@contoh.com.</span>
+            </div>
+            <div class="field">
+                <label for="password">Kata sandi</label>
+                <input id="password" name="password" type="password" autocomplete="current-password" required data-error="e-password">
+                <span id="e-password" class="galat">Isi kata sandi.</span>
+            </div>
+            <div class="cek">
+                <input id="ingat" name="ingat" type="checkbox" value="1">
+                <label for="ingat">Ingat saya selama 7 hari (khusus mahasiswa)</label>
+            </div>
+            <button class="btn btn-penuh" type="submit">Masuk</button>
+        </form>
+        <p class="jarak-atas">Belum punya akun? <a href="<?= site_url('daftar') ?>">Daftar</a></p>
+    </div>
+<?php $this->endSection() ?>

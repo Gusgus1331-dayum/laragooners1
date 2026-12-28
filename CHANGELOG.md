@@ -1,6 +1,68 @@
 # Catatan Versi
 
-## Calon v0.1 (belum dirilis)
+## v0.4 - 28 Desember 2026
+
+Login lebih aman dari orang yang mencoba menebak kata sandi. Dengan ini Fase 1 selesai.
+
+**Yang perlu dilakukan tim:** kalau sudah memasang v0.3, tidak ada langkah tambahan. Kalau belum, ikuti langkah v0.3 di bawah.
+
+### Ditambah
+- Akun terkunci sementara jika kata sandi salah berkali-kali: 30 detik setelah gagal ke-5, 2 menit setelah ke-6, 5 menit setelah ke-7, dan 15 menit setelah ke-8 dan seterusnya. Hitungan kembali nol setelah berhasil masuk atau 24 jam tanpa gagal.
+- Batas 20 kali gagal masuk dan 10 kali daftar akun dari satu jaringan dalam 15 menit.
+- Pilihan "Ingat saya selama 7 hari", khusus mahasiswa.
+
+### Diubah
+- Pesan gagal masuk selalu sama, supaya orang lain tidak bisa menebak email mana yang terdaftar.
+
+## v0.3 - 28 Desember 2026
+
+Mahasiswa bisa membuat akun sendiri, dan setiap role punya hak akses masing-masing.
+
+**Yang perlu dilakukan tim, berurutan:**
+1. Cadangkan database: `mysqldump -u root --result-file=writable/backup/sebelum-v0.3.sql db_portal_kampus`
+2. `composer install`
+3. Tambahkan `seed.superadmin.password` di `.env`.
+4. `php spark migrate --all` (harus pakai `--all`)
+5. `php spark db:seed DemoUsersSeeder`
+
+Setelah itu semua orang perlu masuk ulang.
+
+### Ditambah
+- Halaman daftar akun untuk mahasiswa, dengan NIM, email, dan kata sandi minimal 8 karakter berisi huruf dan angka.
+- Empat role: mahasiswa, admin, superadmin, dan pemantau. Pemantau hanya bisa melihat.
+- Catatan aktivitas (masuk, keluar, dan perubahan kegiatan) mulai direkam. Halamannya menyusul di Fase 3.
+
+### Diubah
+- Login memakai CodeIgniter Shield. Akun lama ikut pindah dengan kata sandi yang sama, dan role `viewer` menjadi `mahasiswa`.
+- Halaman baru otomatis tertutup sampai role yang boleh membukanya didaftarkan.
+- CodeIgniter naik ke 4.7.7 karena versi lama punya celah keamanan.
+
+### Diperbaiki
+- Formulir yang terlalu lama terbuka sekarang menampilkan pesan, bukan halaman galat.
+
+## v0.2 - 28 Desember 2026
+
+Tampilan baru untuk seluruh portal.
+
+**Yang perlu dilakukan tim:** tidak ada langkah tambahan. Tidak perlu `composer install` atau `php spark migrate`.
+
+### Ditambah
+- Mode terang dan gelap. Awalnya mengikuti pengaturan perangkat, lalu bisa diganti lewat tombol bulan/matahari.
+- Menu laci di HP, untuk mahasiswa dan staf.
+- Halaman 403, 404, dan gangguan dalam bahasa Indonesia.
+- Konfirmasi sebelum menghapus kegiatan.
+
+### Diubah
+- Pengunjung dan mahasiswa melihat kegiatan sebagai poster di rak buku. Admin melihat tabel dengan menu di kiri.
+- Semua formulir menunjukkan cara memperbaiki isian yang salah.
+
+### Diperbaiki
+- Pesan kesalahan saat mengubah kegiatan sekarang berbahasa Indonesia.
+
+### Dihapus
+- AdminLTE dan Bootstrap.
+
+## v0.1 - 28 Desember 2026
 
 Persiapan proyek. Tampilan belum berubah.
 

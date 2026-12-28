@@ -1,23 +1,18 @@
-<?= view('partials/header', ['judulHalaman' => 'Statistik Kategori']) ?>
+<?php $this->extend(layout_portal()) ?>
+<?php $this->section('judul') ?>Statistik<?php $this->endSection() ?>
 
-<h2>Statistik Kegiatan per Kategori</h2>
-<table border="1" cellpadding="8" cellspacing="0">
-    <thead>
-        <tr>
-            <th>Kategori</th>
-            <th>Jumlah Kegiatan</th>
-        </tr>
-    </thead>
+<?php $this->section('konten') ?>
+<h1>Statistik kegiatan</h1>
+<div class="tabel-bungkus"><table>
+    <caption>Jumlah kegiatan per kategori</caption>
+    <thead><tr><th scope="col">Kategori</th><th scope="col" class="angka">Jumlah kegiatan</th></tr></thead>
     <tbody>
         <?php foreach ($ringkasan as $item): ?>
             <tr>
-                <td><?= esc($item['kategori']) ?></td>
-                <td><?= esc($item['total']) ?></td>
+                <th scope="row"><?= esc($item['kategori']) ?></th>
+                <td class="angka" data-label="Jumlah kegiatan"><?= (int) $item['total'] ?></td>
             </tr>
         <?php endforeach; ?>
     </tbody>
-</table>
-
-<p><a href="<?= site_url('kegiatan') ?>">Kembali ke Daftar</a></p>
-
-<?= view('partials/footer') ?>
+</table></div>
+<?php $this->endSection() ?>

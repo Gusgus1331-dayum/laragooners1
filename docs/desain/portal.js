@@ -90,6 +90,7 @@
       if (!d) return;
       const sasaran = d.querySelector('[data-sasaran]');
       if (sasaran && b.dataset.nama) sasaran.textContent = b.dataset.nama;
+      if (b.dataset.aksi) d.querySelector('form').action = b.dataset.aksi;
       d.showModal();
     });
   });

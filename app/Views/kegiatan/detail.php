@@ -1,39 +1,25 @@
-<?= view('partials/header', ['judulHalaman' => 'Detail Kegiatan']) ?>
+<?php $this->extend(layout_portal()) ?>
+<?php $this->section('judul') ?><?= esc($item['judul']) ?><?php $this->endSection() ?>
 
-<?php if (! empty($item['foto'])): ?>
-    <div class="mb-3">
-        <img src="<?= base_url('uploads/kegiatan/' . rawurlencode($item['foto'])) ?>"
-            alt="Foto <?= esc($item['judul']) ?>"
-            class="img-thumbnail"
-            style="max-width:320px;height:auto">
-    </div>
-<?php endif; ?>
-
-<?php if (session('role') === 'admin'): ?>
-    <p>
-        <a class="btn btn-outline-primary btn-sm" href="<?= site_url('kegiatan/' . (int) $item['id'] . '/foto') ?>">
-            Unggah / ganti foto
-        </a>
-    </p>
-<?php endif; ?>
-
-<div class="card shadow-sm">
-    <div class="card-header">
-        <h2 class="card-title mb-0">Detail Kegiatan</h2>
-    </div>
-    <div class="card-body">
-        <dl class="row mb-0">
-            <dt class="col-sm-3">Judul</dt>
-            <dd class="col-sm-9"><?= esc($item['judul']) ?></dd>
-            <dt class="col-sm-3">Kategori</dt>
-            <dd class="col-sm-9"><?= esc($item['kategori']) ?></dd>
-            <dt class="col-sm-3">Kuota</dt>
-            <dd class="col-sm-9"><?= (int) $item['kuota'] ?></dd>
+<?php $this->section('konten') ?>
+<?= view('kegiatan/_remah', ['halaman' => $item['judul']]) ?>
+<?= view('partials/pesan') ?>
+<div class="detail">
+    <div class="detail-poster"><div class="poster">
+        <img src="<?= url_poster($item['foto']) ?>" alt="Poster <?= esc($item['judul'], 'attr') ?>" width="300" height="400">
+    </div></div>
+    <div>
+        <h1><?= esc($item['judul']) ?></h1>
+        <dl class="fakta">
+            <dt>Kategori</dt><dd><?= esc($item['kategori']) ?></dd>
+            <dt>Kuota</dt><dd><?= (int) $item['kuota'] ?> orang</dd>
         </dl>
-    </div>
-    <div class="card-footer">
-        <a href="<?= site_url('kegiatan') ?>" class="btn btn-outline-secondary">Kembali</a>
+        <?php if (boleh_kelola()): ?>
+            <div class="baris">
+                <a class="btn" href="<?= site_url('kegiatan/' . (int) $item['id'] . '/edit') ?>">Ubah kegiatan</a>
+                <a class="btn btn-tenang" href="<?= site_url('kegiatan/' . (int) $item['id'] . '/foto') ?>">Ganti poster</a>
+            </div>
+        <?php endif; ?>
     </div>
 </div>
-
-<?= view('partials/footer') ?>
+<?php $this->endSection() ?>
