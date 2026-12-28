@@ -66,14 +66,16 @@ v1.10 `claude/relaxed-carson-8hsomn`: akun pengunjung luar dan statistik batang 
 - NIM tidak dicocokkan dengan data kampus, jadi orang luar masih bisa mengaku mahasiswa dengan NIM karangan. Admin bisa menonaktifkannya.
 - Dicek di Chromium pada 360, 768, 1280 px dan dua mode.
 
-## Sedang dikerjakan
-Calon v1.11 di branch `claude/relaxed-carson-8hsomn` (FR-P09, FR-P10, FR-P22). **Menunggu "oke" jonjon.** Perlu `php spark migrate` (tabel baru `pengajuan_data`).
+v1.11 `claude/relaxed-carson-8hsomn`: ubah data peserta lewat persetujuan admin (FR-P09, FR-P10, FR-P22). Digabung ke `main` 28 Desember 2026 setelah "oke" jonjon. Perlu `php spark migrate` (tabel baru `pengajuan_data`).
 - Nama, NIM, dan prodi peserta terkunci setelah akun dibuat. Perubahannya diajukan dengan alasan, lalu disetujui atau ditolak admin. Permintaan jonjon, mengubah FR-P10.
 - Peserta bebas mengubah telepon. Email bisa diganti sendiri dengan kata sandi. Pengunjung luar juga bebas mengubah asal, tetapi namanya terkunci. Staf tetap bisa mengubah namanya sendiri.
 - Pengajuan yang menunggu tidak bisa ditimpa, hanya dibatalkan. Yang tersimpan hanya pengajuan terakhir tiap akun. Keputusan admin masuk log aktivitas.
 - Akun lama tanpa NIM atau prodi mengisinya lewat pengajuan yang sama.
 - Email baru tidak diverifikasi, karena portal tidak mengirim email.
 - Dicek di Chromium pada 360, 768, 1280 px dan dua mode.
+
+## Sedang dikerjakan
+Tidak ada.
 
 ## Pertanyaan atau tugas untuk jonjon
 Tidak ada.
