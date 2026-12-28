@@ -62,7 +62,6 @@ class Kegiatan extends BaseController
 
     public function index()
     {
-        helper('url');
         $keyword = $this->request->getGet('cari');
 
         if ($keyword) {
@@ -71,7 +70,7 @@ class Kegiatan extends BaseController
             $kegiatan = $this->modelKegiatan()->semua();
         }
 
-        return view('kegiatan/index', [
+        return view(adalah_staf() ? 'kegiatan/kelola' : 'kegiatan/index', [
             'kegiatan' => $kegiatan,
             'keyword'  => $keyword
         ]);
@@ -79,13 +78,11 @@ class Kegiatan extends BaseController
 
     public function detail(int $id)
     {
-        helper('url');
         return view('kegiatan/detail', ['item' => $this->pastikanAda($id)]);
     }
 
     public function statistik()
     {
-        helper('url');
         return view('kegiatan/statistik', [
             'ringkasan' => $this->modelKegiatan()->ringkasanKategori(),
         ]);
@@ -93,7 +90,6 @@ class Kegiatan extends BaseController
 
     public function tambah()
     {
-        helper(['url', 'form']);
         return view('kegiatan/form', [
             'mode'   => 'tambah',
             'action' => site_url('kegiatan/simpan'),
@@ -115,7 +111,6 @@ class Kegiatan extends BaseController
 
     public function edit(int $id)
     {
-        helper(['url', 'form']);
         return view('kegiatan/form', [
             'mode'   => 'edit',
             'action' => site_url('kegiatan/' . $id . '/update'),
@@ -128,7 +123,7 @@ class Kegiatan extends BaseController
         $this->pastikanAda($id);
         $data = $this->inputKegiatan();
 
-        if (! $this->validateData($data, $this->aturanValidasi())) {
+        if (! $this->validateData($data, $this->aturanValidasi(), $this->pesanValidasi())) {
             return redirect()->back()->withInput()
                 ->with('errors', $this->validator->getErrors());
         }

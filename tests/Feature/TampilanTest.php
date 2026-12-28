@@ -1,0 +1,68 @@
+<?php
+
+namespace Tests\Feature;
+
+use App\Database\Seeds\KegiatanSeeder;
+use CodeIgniter\Test\CIUnitTestCase;
+use CodeIgniter\Test\DatabaseTestTrait;
+use CodeIgniter\Test\FeatureTestTrait;
+
+/**
+ * FR-P34: AC-P34.1, AC-P34.2, dan pemisahan tampilan mahasiswa dan staf.
+ *
+ * @internal
+ */
+final class TampilanTest extends CIUnitTestCase
+{
+    use DatabaseTestTrait;
+    use FeatureTestTrait;
+
+    protected $namespace = 'App';
+    protected $seed      = KegiatanSeeder::class;
+
+    public function testTokenWarnaSesuaiPrd(): void
+    {
+        $css = file_get_contents(FCPATH . 'assets/portal.css');
+
+        foreach (['--cream:       #EDE4D3', '--cream-card:  #F3EBDC', '--navy:        #1B2A49', '--rose:        #B83B5E'] as $token) {
+            $this->assertStringContainsString($token, $css);
+        }
+
+        // Putih murni hanya boleh untuk cetak.
+        $this->assertSame(1, preg_match_all('/#fff(fff)?\b/i', $css));
+        $this->assertStringNotContainsString('gradient', $css);
+    }
+
+    public function testTamuMelihatRakTanpaTombolStaf(): void
+    {
+        $hasil = $this->get('kegiatan');
+
+        $hasil->assertOK();
+        $hasil->assertSee('Workshop Web');
+        $this->assertStringContainsString('class="rak', $hasil->response()->getBody());
+        $this->assertStringNotContainsString('class="sidebar', $hasil->response()->getBody());
+        $hasil->assertDontSee('Hapus');
+    }
+
+    public function testAdminMelihatTabelDanSidebar(): void
+    {
+        $hasil = $this->withSession(['logged_in' => true, 'role' => 'admin', 'nama' => 'Admin'])->get('kegiatan');
+
+        $hasil->assertOK();
+        $this->assertStringContainsString('class="sidebar', $hasil->response()->getBody());
+        $hasil->assertSeeElement('table');
+        $this->assertStringNotContainsString('class="rak', $hasil->response()->getBody());
+    }
+
+    public function testJudulKegiatanDiEscape(): void
+    {
+        $this->db->table('kegiatan')->insert(['judul' => '<script>alert(1)</script>', 'kategori' => '"><b>x', 'kuota' => 1]);
+        $id = $this->db->insertID();
+
+        foreach (['kegiatan', 'kegiatan/' . $id] as $url) {
+            $isi = $this->get($url)->response()->getBody();
+            $this->assertStringNotContainsString('<script>alert(1)', $isi);
+            $this->assertStringNotContainsString('"><b>x', $isi);
+        }
+    }
+}

@@ -12,7 +12,7 @@ class AdminFilter implements FilterInterface
     {
         if (session('role') != 'admin') {
             return service('response')->setStatusCode(403)
-                ->setBody('403 - Akses ditolak.');
+                ->setBody(view('errors/html/error_403'));
         }
     }
 

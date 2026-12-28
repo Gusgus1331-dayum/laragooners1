@@ -3,19 +3,23 @@
 Diperbarui: 28 Desember 2026
 
 ## Selesai
-- v0.1 Persiapan (FR-P35) di branch `persiapan-awal`. Menunggu "oke" jonjon.
-- AC-P35.1, AC-P35.2, dan AC-P35.3 terpenuhi dan dites. AC-P35.4 ditunda (lihat di bawah).
+Semua ada di branch masing-masing dan bertumpuk berurutan. Belum ada yang masuk `main`. Menunggu jonjon mengecek.
+
+| Versi | Branch | Isi |
+|---|---|---|
+| v0.1 | `persiapan-awal` | Persiapan (FR-P35: AC-P35.1 sampai AC-P35.3) |
+| v0.2 | `fitur/tampilan` | Tampilan baru (FR-P34) |
+
+- AC-P34.3: daftar, detail, dan login sudah dicek di 360, 768, 1280 px pada dua mode. Profil dan dashboard di Fase 2.
 
 ## Sedang dikerjakan
-- Tidak ada.
+- v0.3 Akun dan hak akses dengan Shield (FR-P01, P02, P05, P06, P07)
 
 ## Pertanyaan atau tugas untuk jonjon
-- Tag `v0.0-awal` belum ada di GitHub: push tag dari sesi cloud ditolak (403). Perlu dibuat jonjon di commit `46cc63e` sebelum ada yang digabung ke `main`.
+- Tag belum ada di GitHub: push tag dari sesi cloud ditolak (403). Perlu di-push jonjon. `v0.0-awal` ada di commit `46cc63e`.
 
 ## Langkah berikutnya
-1. v0.2 Tampilan baru (FR-P34)
-2. v0.3 Akun dan hak akses dengan Shield (FR-P01, P02, P05, P06, P07), termasuk `viewer` menjadi `mahasiswa` dan pencatat aktivitas
-3. v0.4 Pengaman login (FR-P03, P04)
+- v0.4 Pengaman login (FR-P03, P04), lalu Fase 1 selesai.
 
 ## Keputusan jonjon, 28 Desember 2026
 - NIM: huruf dan angka, 8 sampai 20 karakter, otomatis huruf besar. Email bebas, labelnya "Email".

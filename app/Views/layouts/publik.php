@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="id">
+<head>
+<?= view('partials/head', ['judul' => $this->renderSection('judul')]) ?>
+</head>
+<body class="layar-penuh">
+<a class="lewati" href="#isi">Lewati ke konten</a>
+<header class="nav-top on-navy">
+    <div class="wadah">
+        <a class="merek" href="<?= site_url('kegiatan') ?>"><?= view('partials/merek') ?></a>
+        <nav aria-label="Menu utama" data-nav>
+            <ul class="nav-links">
+                <li><a href="<?= site_url('kegiatan') ?>"<?= menu_aktif('kegiatan') ?>>Beranda</a></li>
+                <li><a href="<?= site_url('kegiatan/statistik') ?>"<?= menu_aktif('kegiatan/statistik') ?>>Statistik</a></li>
+                <?php if (peran() === null): ?>
+                    <li><a href="<?= site_url('login') ?>"<?= menu_aktif('login') ?>>Masuk</a></li>
+                <?php else: ?>
+                    <li><?= view('partials/keluar') ?></li>
+                <?php endif; ?>
+            </ul>
+        </nav>
+        <?php if (peran() !== null): ?>
+            <div class="nav-aksi"><span class="teks-kecil"><?= esc(session('nama')) ?></span></div>
+        <?php endif; ?>
+        <?= view('partials/tombol_tema') ?>
+        <?= view('partials/tombol_menu') ?>
+    </div>
+</header>
+<main id="isi" class="<?= $this->renderSection('kelas') ?: 'wadah halaman' ?>">
+<?= $this->renderSection('konten') ?>
+</main>
+<footer class="footer">
+    <div class="wadah"><p>Portal Kegiatan Kampus. Tugas Pemrograman Framework, STMIK Palangka Raya.</p></div>
+</footer>
+<script src="<?= aset('portal.js') ?>" defer></script>
+</body>
+</html>

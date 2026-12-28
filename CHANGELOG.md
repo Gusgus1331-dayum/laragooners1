@@ -1,5 +1,27 @@
 # Catatan Versi
 
+## v0.2 - 28 Desember 2026
+
+Tampilan baru untuk seluruh portal.
+
+**Yang perlu dilakukan tim:** tidak ada langkah tambahan. Tidak perlu `composer install` atau `php spark migrate`.
+
+### Ditambah
+- Mode terang dan gelap. Awalnya mengikuti pengaturan perangkat, lalu bisa diganti lewat tombol bulan/matahari.
+- Menu laci di HP, untuk mahasiswa dan staf.
+- Halaman 403, 404, dan gangguan dalam bahasa Indonesia.
+- Konfirmasi sebelum menghapus kegiatan.
+
+### Diubah
+- Pengunjung dan mahasiswa melihat kegiatan sebagai poster di rak buku. Admin melihat tabel dengan menu di kiri.
+- Semua formulir menunjukkan cara memperbaiki isian yang salah.
+
+### Diperbaiki
+- Pesan kesalahan saat mengubah kegiatan sekarang berbahasa Indonesia.
+
+### Dihapus
+- AdminLTE dan Bootstrap.
+
 ## v0.1 - 28 Desember 2026
 
 Persiapan proyek. Tampilan belum berubah.
