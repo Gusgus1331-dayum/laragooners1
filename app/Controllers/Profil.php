@@ -3,6 +3,7 @@
 namespace App\Controllers;
 
 use App\Libraries\AuditLogger;
+use App\Models\PengajuanDataModel;
 use App\Models\UserModel;
 
 class Profil extends BaseController
@@ -11,16 +12,20 @@ class Profil extends BaseController
 
     public function index()
     {
-        return view('akun/profil', ['user' => auth()->user(), 'wajibGanti' => auth()->user()->requiresPasswordReset()]);
+        return view('akun/profil', [
+            'user'       => auth()->user(),
+            'wajibGanti' => auth()->user()->requiresPasswordReset(),
+            'ajuan'      => adalah_peserta() ? model(PengajuanDataModel::class)->milik(auth()->id()) : null,
+        ]);
     }
 
     public function simpan()
     {
-        // Isian mengikuti jenis akun. NIM dan email tidak pernah dibaca, jadi tidak bisa diubah lewat kiriman form (AC-P10.2).
-        $aturan = ['nama' => 'required|max_length[100]'] + match (peran()) {
-            'mahasiswa'  => ['prodi' => 'required|in_list[' . implode(',', array_keys(UserModel::PRODI)) . ']', 'telepon' => self::TELEPON],
+        // Nama, NIM, dan prodi peserta tidak dibaca di sini. Perubahannya lewat PengajuanData, dan email lewat email() (AC-P10.2).
+        $aturan = match (peran()) {
+            'mahasiswa'  => ['telepon' => self::TELEPON],
             'pengunjung' => ['asal' => 'required|max_length[100]', 'telepon' => self::TELEPON],
-            default      => [],
+            default      => ['nama' => UserModel::ATURAN_DATA['nama']],
         };
         $data = [];
 
@@ -33,8 +38,7 @@ class Profil extends BaseController
         }
 
         if (! $this->validateData($data, $aturan, [
-            'nama'    => ['required' => 'Isi nama lengkap.', 'max_length' => 'Nama maksimal 100 karakter.'],
-            'prodi'   => array_fill_keys(['required', 'in_list'], 'Pilih program studi.'),
+            'nama'    => UserModel::PESAN_DATA['nama'],
             'asal'    => ['required' => 'Isi asal sekolah, kampus, atau instansi.', 'max_length' => 'Asal maksimal 100 karakter.'],
             'telepon' => ['regex_match' => 'Nomor telepon berisi 8 sampai 15 angka.'],
         ])) {
@@ -47,6 +51,34 @@ class Profil extends BaseController
         AuditLogger::catat('ubah profil');
 
         return $this->kembali('success', 'Profil sudah disimpan.');
+    }
+
+    /**
+     * Email dipakai untuk masuk, jadi menggantinya butuh kata sandi.
+     */
+    public function email()
+    {
+        $data = [
+            'email' => strtolower(trim((string) $this->request->getPost('email'))),
+            'sandi' => (string) $this->request->getPost('sandi'),
+        ];
+        $user = auth()->user();
+
+        // Kata sandi diperiksa dulu, supaya email yang sudah terdaftar tidak bisa ditebak dari sini.
+        if (! service('passwords')->verify($data['sandi'], (string) $user->getPasswordHash())) {
+            return $this->kembali('errors', ['Kata sandi salah. Email belum diganti.']);
+        }
+
+        if (! $this->validateData($data, ['email' => UserModel::ATURAN_EMAIL], ['email' => UserModel::PESAN_EMAIL])) {
+            return $this->kembali('errors', $this->validator->getErrors());
+        }
+
+        $user->email = $data['email'];
+        model(UserModel::class)->save($user);
+        session()->regenerate(true);
+        AuditLogger::catat('ganti email');
+
+        return $this->kembali('success', 'Email sudah diganti. Pakai email baru waktu masuk berikutnya.');
     }
 
     public function password()

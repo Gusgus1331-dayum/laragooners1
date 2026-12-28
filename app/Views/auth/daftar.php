@@ -68,6 +68,7 @@
                 <input id="konfirmasi" name="konfirmasi" type="password" autocomplete="new-password" required data-error="e-konfirmasi">
                 <span id="e-konfirmasi" class="galat">Ulangi kata sandi yang sama.</span>
             </div>
+            <p class="muted">Periksa lagi <?= $pengunjung ? 'namamu' : 'nama, NIM, dan prodimu' ?>. Setelah akun jadi, mengubahnya perlu persetujuan admin.</p>
             <button class="btn btn-penuh" type="submit">Buat akun</button>
         </form>
         <p class="jarak-atas">Sudah punya akun? <a href="<?= site_url('login') ?>">Masuk</a></p>

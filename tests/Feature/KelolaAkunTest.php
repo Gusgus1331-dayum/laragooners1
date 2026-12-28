@@ -3,6 +3,7 @@
 namespace Tests\Feature;
 
 use App\Models\KegiatanModel;
+use App\Models\PengajuanDataModel;
 use App\Models\UserModel;
 use CodeIgniter\Exceptions\PageNotFoundException;
 use CodeIgniter\I18n\Time;
@@ -173,14 +174,15 @@ final class KelolaAkunTest extends CIUnitTestCase
     }
 
     // AC-P10.2
-    public function testProfilTidakMengubahNimDanEmail(): void
+    public function testProfilPesertaTidakMengubahDataTerkunci(): void
     {
         $user = $this->masukSebagai('mahasiswa');
-        $this->db->table('akun')->where('id', $user->id)->update(['nim' => 'C2024000001']);
+        $this->db->table('akun')->where('id', $user->id)->update(['nim' => 'C2024000001', 'prodi' => 'TI']);
 
+        $this->kirim('profil', ['telepon' => 'abc'])->assertSessionHas('errors');
         $this->kirim('profil', ['nama' => 'Nama Baru', 'prodi' => 'MI', 'telepon' => '0812-3456 7890', 'asal' => 'X', 'nim' => 'X9999999999', 'email' => 'x@uji.test', 'active' => 0, 'id' => 99])->assertSessionHas('success');
 
-        $this->seeInDatabase('akun', ['id' => $user->id, 'nama' => 'Nama Baru', 'nim' => 'C2024000001', 'prodi' => 'MI', 'telepon' => '081234567890', 'asal' => null, 'active' => 1]);
+        $this->seeInDatabase('akun', ['id' => $user->id, 'nama' => 'Mahasiswa Uji', 'nim' => 'C2024000001', 'prodi' => 'TI', 'telepon' => '081234567890', 'asal' => null, 'active' => 1]);
         $this->seeInDatabase('auth_identities', ['user_id' => $user->id, 'secret' => 'mahasiswa@uji.test']);
     }
 
@@ -189,12 +191,125 @@ final class KelolaAkunTest extends CIUnitTestCase
         $user = $this->masukSebagai('pengunjung');
 
         foreach ([['asal' => ''], ['asal' => 'SMA Uji', 'telepon' => 'abc'], ['asal' => 'SMA Uji', 'telepon' => '123']] as $salah) {
-            $this->kirim('profil', $salah + ['nama' => 'Tamu'])->assertSessionHas('errors');
+            $this->kirim('profil', $salah)->assertSessionHas('errors');
         }
 
         $this->kirim('profil', ['nama' => 'Tamu', 'asal' => 'SMA Uji', 'telepon' => '', 'prodi' => 'TI'])->assertSessionHas('success');
-        $this->seeInDatabase('akun', ['id' => $user->id, 'nama' => 'Tamu', 'asal' => 'SMA Uji', 'telepon' => null, 'prodi' => null]);
+        $this->seeInDatabase('akun', ['id' => $user->id, 'nama' => 'Pengunjung Uji', 'asal' => 'SMA Uji', 'telepon' => null, 'prodi' => null]);
         $this->assertStringNotContainsString('name="prodi"', $this->get('profil')->response()->getBody());
+    }
+
+    public function testStafTetapBisaMengubahNamanya(): void
+    {
+        $user = $this->masukSebagai('admin');
+        $this->kirim('profil', ['nama' => 'Admin Baru'])->assertSessionHas('success');
+        $this->seeInDatabase('akun', ['id' => $user->id, 'nama' => 'Admin Baru']);
+    }
+
+    public function testGantiEmailButuhKataSandi(): void
+    {
+        $this->buatAkun('pengunjung', 'lain@uji.test');
+        $user = $this->masukSebagai('mahasiswa');
+
+        foreach ([['baru@uji.test', 'Salah12345'], ['lain@uji.test', 'Rahasia123'], ['bukan-email', 'Rahasia123']] as [$email, $sandi]) {
+            $this->kirim('profil/email', ['email' => $email, 'sandi' => $sandi])->assertSessionHas('errors');
+        }
+        $this->seeInDatabase('auth_identities', ['user_id' => $user->id, 'secret' => 'mahasiswa@uji.test']);
+
+        $this->kirim('profil/email', ['email' => ' Baru@Uji.test ', 'sandi' => 'Rahasia123'])->assertSessionHas('success');
+        $this->seeInDatabase('log_aktivitas', ['user_id' => $user->id, 'aksi' => 'ganti email']);
+        $this->assertFalse($this->cobaMasuk('mahasiswa@uji.test', 'Rahasia123'));
+        $this->assertTrue($this->cobaMasuk('baru@uji.test', 'Rahasia123'));
+    }
+
+    private function ajuan(int $userId): array
+    {
+        return $this->db->table('pengajuan_data')->where('user_id', $userId)->get()->getRowArray() ?? [];
+    }
+
+    public function testUbahDataBaruBerlakuSetelahDisetujui(): void
+    {
+        $siswa = $this->masukSebagai('mahasiswa');
+        $this->db->table('akun')->where('id', $siswa->id)->update(['nim' => 'C2024000001', 'prodi' => 'TI']);
+        $lama = ['nama' => 'Mahasiswa Uji', 'nim' => 'C2024000001', 'prodi' => 'TI', 'alasan' => 'Salah ketik'];
+        $baru = ['nama' => '<b>Budi</b>', 'nim' => 'c2024000009', 'prodi' => 'SI'] + $lama;
+
+        foreach ([$lama, ['alasan' => ''] + $baru, ['nim' => '12'] + $baru, ['prodi' => 'XX'] + $baru, ['nama' => ' '] + $baru] as $salah) {
+            $this->kirim('profil/pengajuan', $salah)->assertSessionHas('errors');
+        }
+        $this->seeNumRecords(0, 'pengajuan_data', []);
+
+        $this->kirim('profil/pengajuan', $baru + ['status' => 'disetujui', 'user_id' => 99])->assertSessionHas('success');
+        $id = $this->ajuan($siswa->id)['id'];
+        $this->seeInDatabase('akun', ['id' => $siswa->id, 'nama' => 'Mahasiswa Uji', 'nim' => 'C2024000001', 'prodi' => 'TI']);
+
+        // Isi yang sedang diperiksa admin tidak bisa ditimpa, dan peserta tidak bisa menyetujui sendiri.
+        $this->kirim('profil/pengajuan', ['nama' => 'Lain'] + $baru)->assertSessionHas('errors');
+        $this->kirim("pengajuan-data/{$id}/setujui")->assertStatus(403);
+        $this->seeInDatabase('pengajuan_data', ['id' => $id, 'status' => 'menunggu', 'nama' => '<b>Budi</b>', 'nim' => 'C2024000009']);
+        auth()->logout();
+
+        $admin = $this->masukSebagai('admin');
+        foreach (['dashboard', 'mahasiswa'] as $url) {
+            $this->assertStringContainsString(site_url("mahasiswa/{$siswa->id}"), $this->get($url)->response()->getBody());
+        }
+        $isi = $this->get("mahasiswa/{$siswa->id}")->response()->getBody();
+        $this->assertStringContainsString('&lt;b&gt;Budi', $isi);
+        $this->assertStringNotContainsString('<b>Budi', $isi);
+
+        $this->kirim("pengajuan-data/{$id}/setujui")->assertSessionHas('success');
+        $this->seeInDatabase('akun', ['id' => $siswa->id, 'nama' => '<b>Budi</b>', 'nim' => 'C2024000009', 'prodi' => 'SI', 'active' => 1]);
+        $this->seeInDatabase('log_aktivitas', ['user_id' => $admin->id, 'aksi' => 'setujui ubah data', 'target' => 'akun ' . $siswa->id]);
+        $this->kirim("pengajuan-data/{$id}/tolak", ['catatan' => 'x'])->assertSessionHas('error');
+        $this->assertTrue($this->cobaMasuk('C2024000009', 'Rahasia123'));
+    }
+
+    public function testUbahDataDitolakAtauDibatalkanTidakMengubahAkun(): void
+    {
+        $tamu = $this->masukSebagai('pengunjung');
+        $isi  = ['nama' => 'Tamu Baru', 'nim' => 'C2024000001', 'prodi' => 'TI', 'alasan' => 'Salah ketik'];
+        $this->kirim('profil/pengajuan', $isi)->assertSessionHas('success');
+        $satu = $this->ajuan($tamu->id);
+        $this->assertSame([null, null], [$satu['nim'], $satu['prodi']]);
+
+        // Pengajuan baru mendapat nomor lain, jadi persetujuan untuk nomor lama tidak berlaku.
+        $this->kirim('profil/pengajuan/batal')->assertSessionHas('success');
+        $this->kirim('profil/pengajuan', ['nama' => 'Tamu Kedua'] + $isi)->assertSessionHas('success');
+        $dua = $this->ajuan($tamu->id);
+        $this->assertNotSame($satu['id'], $dua['id']);
+        $this->assertNotNull(model(PengajuanDataModel::class)->setujui((int) $satu['id']));
+        auth()->logout();
+
+        $this->masukSebagai('admin');
+        $this->kirim("pengajuan-data/{$dua['id']}/tolak", ['catatan' => ' '])->assertSessionHas('errors');
+        $this->kirim("pengajuan-data/{$dua['id']}/tolak", ['catatan' => 'Nama tidak cocok'])->assertSessionHas('success');
+        $this->kirim("pengajuan-data/{$dua['id']}/setujui")->assertSessionHas('error');
+        $this->seeInDatabase('akun', ['id' => $tamu->id, 'nama' => 'Pengunjung Uji', 'nim' => null]);
+        auth()->logout();
+
+        $this->actingAs($tamu);
+        $this->get('profil')->assertSee('Nama tidak cocok');
+        $this->kirim('profil/pengajuan', $isi)->assertSessionHas('success');
+        $this->seeNumRecords(1, 'pengajuan_data', ['user_id' => $tamu->id]);
+    }
+
+    public function testNimYangSudahDipakaiTidakBisaDiajukanAtauDisetujui(): void
+    {
+        $lain  = $this->buatAkun('mahasiswa', 'lain@uji.test')->id;
+        $siswa = $this->masukSebagai('mahasiswa');
+        $isi   = ['nama' => 'Mahasiswa Uji', 'nim' => 'C2024000002', 'prodi' => 'TI', 'alasan' => 'Belum diisi'];
+
+        $this->db->table('akun')->where('id', $lain)->update(['nim' => 'C2024000002']);
+        $this->kirim('profil/pengajuan', $isi)->assertSessionHas('errors');
+
+        // NIM baru dipakai akun lain setelah pengajuan dikirim.
+        $this->kirim('profil/pengajuan', ['nim' => 'C2024000003'] + $isi)->assertSessionHas('success');
+        $this->db->table('akun')->where('id', $lain)->update(['nim' => 'C2024000003']);
+        auth()->logout();
+        $this->masukSebagai('admin');
+        $this->kirim('pengajuan-data/' . $this->ajuan($siswa->id)['id'] . '/setujui')->assertSessionHas('error');
+        $this->seeInDatabase('akun', ['id' => $siswa->id, 'nim' => null]);
+        $this->seeInDatabase('pengajuan_data', ['user_id' => $siswa->id, 'status' => 'menunggu']);
     }
 
     public function testAdminMengelolaPengunjungDanMencariLewatEmail(): void

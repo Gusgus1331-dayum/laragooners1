@@ -51,6 +51,8 @@ final class HakAksesTest extends CIUnitTestCase
             ['get', 'mahasiswa/1'],
             ['post', 'mahasiswa/1/reset-password'],
             ['post', 'mahasiswa/1/status'],
+            ['post', 'pengajuan-data/1/setujui'],
+            ['post', 'pengajuan-data/1/tolak'],
             ['post', 'pendaftaran/1/hadir'],
             ['post', "kegiatan/{$this->id}/hadir-semua"],
             ['post', "kegiatan/{$this->id}/catatan"],
@@ -94,7 +96,7 @@ final class HakAksesTest extends CIUnitTestCase
     // AC-P18.5, AC-P20.2, AC-P29.1
     public function testRuteMahasiswaDanRutePendaftar(): void
     {
-        $siswa = [['get', 'favorit'], ['get', 'kegiatan-saya'], ['get', 'sertifikat/1'], ['post', "kegiatan/{$this->id}/daftar"], ['post', "kegiatan/{$this->id}/batal"], ['post', "kegiatan/{$this->id}/favorit"]];
+        $siswa = [['get', 'favorit'], ['get', 'kegiatan-saya'], ['get', 'sertifikat/1'], ['post', "kegiatan/{$this->id}/daftar"], ['post', "kegiatan/{$this->id}/batal"], ['post', "kegiatan/{$this->id}/favorit"], ['post', 'profil/email'], ['post', 'profil/pengajuan'], ['post', 'profil/pengajuan/batal']];
         $staf  = [['get', "kegiatan/{$this->id}/pendaftar"], ['get', 'rekap'], ['get', 'rekap/kegiatan.csv'], ['get', "kegiatan/{$this->id}/laporan"]];
 
         foreach ([...$siswa, ...$staf] as [$metode, $url]) {
