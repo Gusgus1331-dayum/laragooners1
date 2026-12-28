@@ -36,15 +36,21 @@ Fase 3 lengkap. v1.1 sampai v1.4 digabung ke `main` 28 Desember 2026 setelah "ok
 
 v1.5 `fitur/desain-baru`: tampilan baru, tempat poster 3:4, foto kampus, kotak statistik per hari (FR-P34, P33, P22, P15). Digabung ke `main` 28 Desember 2026 setelah "ok" jonjon. Dicek otomatis di Chromium pada 360, 768, 1280 px dan dua mode. Belum dicek di Firefox, Safari, dan HP sungguhan.
 
+v1.6 `fitur/perlu-dikerjakan`: bagian "Perlu dikerjakan" di dashboard admin (FR-P22). Disetujui jonjon 28 Desember 2026, dan **jonjon menggabungkannya sendiri ke `main`**. Di awal sesi, pastikan `origin/main` sudah memuatnya sebelum membuat branch baru.
+
 ## Sedang dikerjakan
-v1.6 di branch `fitur/perlu-dikerjakan`: bagian "Perlu dikerjakan" di dashboard admin (FR-P22). Isinya kegiatan yang belum ditandai hadir, belum ada poster, dan masih draft, tiga terlama per jenis. Pemantau tidak melihatnya karena tidak bisa mengubah. **Menunggu "oke" jonjon.**
+Tidak ada.
 
 ## Pertanyaan atau tugas untuk jonjon
-- Dorong tag v1.5 dari laptop, karena dari sesi cloud ditolak (403).
+- Gabungkan v1.6 ke `main`, lalu dorong tag v1.5 dan v1.6 dari laptop, karena push tag dari sesi cloud ditolak (403).
 
 ## Langkah berikutnya
-- Menunggu laporan tim setelah mencoba v1.5.
-- Setelah "oke": isi CHANGELOG, gabungkan ke `main`, tag v1.6 dari laptop.
+**Tugas dari jonjon: cek apakah foto yang dihapus di kegiatan benar-benar hilang.** Maunya: foto yang dihapus hilang dari halaman dan berkasnya hilang dari folder. Belum dikerjakan. Yang terlihat dari membaca kode, belum dicoba langsung:
+- Hapus foto dokumentasi, narasumber, foto kampus, dan hapus kegiatan sudah memanggil `PengolahGambar::hapus()`. Ganti poster juga menghapus berkas lama. Sebagian besar sudah ada tesnya (`IsiAcaraTest`, `PosterTest`, `TampilanTest`).
+- **Belum ada tombol hapus poster.** Poster hanya bisa diganti, atau ikut hilang saat kegiatannya dihapus. Kemungkinan perlu ditambah.
+- Poster lama di `public/uploads/kegiatan/` tidak ikut terhapus, karena `PengolahGambar::poster()` hanya melihat `uploads/poster/`. Tiga berkasnya ada di Git, jadi tanya jonjon sebelum menghapusnya.
+- `public/.htaccess` menyuruh browser menyimpan gambar setahun. Alamat poster, foto narasumber, atau foto kampus yang sudah dihapus bisa masih terbuka di browser yang pernah melihatnya, walau berkasnya sudah tidak ada.
+- Kegiatan yang punya pendaftar memang tidak bisa dihapus, jadi fotonya tetap ada.
 
 ## Keputusan jonjon, 28 Desember 2026
 - NIM: huruf dan angka, 8 sampai 20 karakter, otomatis huruf besar. Email bebas, labelnya "Email".
