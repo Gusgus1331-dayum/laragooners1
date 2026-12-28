@@ -6,9 +6,10 @@ Halaman contoh lain di folder ini (`index.html`, `kegiatan.html`, `portal.css`, 
 
 ## Prinsip
 
-1. Halaman tenang: abu dingin, teks gelap, garis tipis. Tidak ada kotak kartu, bayangan, atau gradasi.
-2. Warna datang dari gambar kegiatan. Warna lain hanya untuk status dan kotak statistik.
-3. Judul besar dengan Funnel Display, isi dengan Funnel Sans. Hanya huruf latin, lisensi OFL ada di folder font.
+1. Latar abu dingin dan teks gelap. Tidak ada bayangan atau gradasi.
+2. Warna kuat dipakai di tempat yang berarti: tombol, kategori kegiatan, sidebar staf, status, dan kotak statistik.
+3. Satu kategori satu warna. `warna_kategori()` memberi kelas `.warna-*` yang berisi `--pekat` (bidang), `--terang` (teks), dan `--sorot` (tombol). Nilainya dari palet `seni.js`, jadi keduanya harus diubah bersama.
+4. Judul besar dengan Funnel Display, isi dengan Funnel Sans. Hanya huruf latin, lisensi OFL ada di folder font.
 
 ## Token
 
@@ -16,8 +17,11 @@ Halaman contoh lain di folder ini (`index.html`, `kegiatan.html`, `portal.css`, 
 |---|---|---|---|
 | `--latar` | `#EEF0F3` | `#1A1D24` | Halaman |
 | `--muka` | `#F9FAFB` | `#242831` | Input, dialog, menu geser |
-| `--tinta` | `#15181F` | `#ECEEF3` | Teks, tombol utama, garis aktif |
+| `--tinta` | `#15181F` | `#ECEEF3` | Teks |
 | `--redup` | `#565D6B` | `#A9B0BE` | Teks sekunder |
+| `--aksi` | `#2A45D0` | `#9DB2FF` | Tombol utama, pilihan aktif, angka penting |
+| `--sisi` | `#17256B` | `#131C4D` | Sidebar staf |
+| `--di-aksi` | `#F9FAFB` | `#15181F` | Teks di atas tombol berisi |
 | `--garis` | tinta 12% | tinta 15% | Garis pemisah |
 | `--batas` | `#7A808D` | `#868D9B` | Tepi input dan tombol, minimal 3:1 |
 | `--ok`, `--warn`, `--bad` | | | Lencana, pesan, tombol hapus |
@@ -37,9 +41,11 @@ Nilai gelap ditulis dua kali di `portal.css` (ikut sistem dan dipaksa tombol). K
 
 | Komponen | Kelas | Catatan |
 |---|---|---|
-| Baris kegiatan | `.jalur` di `kegiatan/_kartu.php` | Tanggal, isi, gambar. Seluruh baris bisa diklik, tombol di dalamnya tetap terpisah |
+| Kegiatan utama | `.utama` | Bidang warna kategori, satu tombol besar |
+| Panel pendaftaran | `.panel` di `kegiatan/detail.php` | Angka kursi, batang terisi, batas daftar, tombol |
+| Baris kegiatan | `.jalur` di `kegiatan/_kartu.php` | Blok tanggal berwarna kategori, isi, gambar. Seluruh baris bisa diklik, tombol di dalamnya tetap terpisah |
 | Pencarian | `.alat` | Kategori berupa tautan yang membawa saringan lain |
-| Tombol | `.btn`, `.btn-tenang`, `.btn-bahaya`, `.btn-kecil` | Hapus selalu lewat dialog |
+| Tombol | `.btn`, `.btn-tenang`, `.btn-bahaya`, `.btn-kecil` | Satu tombol utama per bagian. Tombol kedua memakai warna muda. Hapus, batal, dan nonaktif merah, selalu lewat dialog. Ikon dari `ikon()`, selalu dengan tulisan |
 | Status | `.badge-*` | Titik berbeda bentuk dan teks, bukan warna saja |
 | Tabel staf | `.tabel-bungkus > table` | Setiap `td` wajib punya `data-label`, karena di layar sempit berubah jadi baris bertumpuk |
 | Angka | `.statistik > .stat` | |

@@ -17,7 +17,7 @@
         </div>
     </div>
     <div class="baris">
-        <button class="btn" type="submit">Unggah</button>
+        <button class="btn" type="submit"><?= ikon('unggah') ?>Unggah</button>
         <a class="btn btn-tenang" href="<?= site_url('kegiatan/' . (int) $item['id']) ?>">Batal</a>
     </div>
 </form>

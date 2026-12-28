@@ -50,6 +50,6 @@
             </select>
         </div>
     </div>
-    <button class="btn" type="submit">Buat akun</button>
+    <button class="btn" type="submit"><?= ikon('tambah') ?>Buat akun</button>
 </form>
 <?php $this->endSection() ?>

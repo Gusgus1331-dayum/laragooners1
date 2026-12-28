@@ -35,10 +35,12 @@ Jika sumber bertentangan, urutannya: perintah terbaru jonjon, file ini, PRD, lal
 |---|---|---|---|
 | `--latar` | `#EEF0F3` | `#1A1D24` | Halaman |
 | `--muka` | `#F9FAFB` | `#242831` | Input, dialog, menu geser |
-| `--tinta` | `#15181F` | `#ECEEF3` | Teks dan tombol utama |
+| `--tinta` | `#15181F` | `#ECEEF3` | Teks |
 | `--redup` | `#565D6B` | `#A9B0BE` | Teks sekunder |
+| `--aksi` | `#2A45D0` | `#9DB2FF` | Tombol utama, pilihan aktif, angka penting |
+| `--sisi` | `#17256B` | `#131C4D` | Sidebar staf |
 
-- Halaman tenang, warna datang dari gambar kegiatan. Hijau dan jingga hanya untuk kotak Statistik. Hijau, kuning, dan merah status hanya untuk pesan dan lencana.
+- Latar halaman tetap abu. Tombol utama biru dan selalu berisi penuh. Tiap kategori punya warna sendiri (`warna_kategori()`), diambil dari palet gambarnya, dipakai di blok tanggal, kegiatan utama, dan panel pendaftaran. Hijau dan jingga hanya untuk kotak Statistik. Hijau, kuning, dan merah status hanya untuk pesan dan lencana.
 - Kegiatan tanpa poster memakai gambar dari `public/assets/seni.js`. Judul dan kategori sama harus selalu menghasilkan gambar sama, jadi jangan mengubah algoritmanya. Poster unggahan selalu didahulukan.
 - Selalu pakai token, bukan hex langsung. Judul memakai Funnel Display, isi memakai Funnel Sans, keduanya file lokal.
 - Mahasiswa: menu atas dan daftar kegiatan per bulan. Staf: sidebar kiri dan tabel.

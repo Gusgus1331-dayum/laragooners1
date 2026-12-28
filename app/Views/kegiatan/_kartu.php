@@ -4,7 +4,7 @@ $url   = site_url('kegiatan/' . (int) $item['id']);
 $saya  = isset($item['status_daftar']);
 $draft = $item['status_turunan'] === 'draft';
 ?>
-<li class="jalur" id="kegiatan-<?= (int) $item['id'] ?>">
+<li class="jalur <?= warna_kategori($item['kategori']) ?>" id="kegiatan-<?= (int) $item['id'] ?>">
     <p class="jalur-tanggal"><b><?= tanggal($item['tanggal_mulai'], 'd') ?></b> <small><?= tanggal($item['tanggal_mulai'], ($berbulan ?? false) ? 'EEEE' : 'MMM yyyy') ?></small></p>
     <div class="jalur-isi">
         <?php if ($draft): ?>
@@ -18,12 +18,15 @@ $draft = $item['status_turunan'] === 'draft';
             <div class="baris">
                 <?= lencana_daftar($item['status_daftar'], $item['hadir']) ?>
                 <?php if ($item['status_daftar'] === 'terdaftar' && App\Models\PendaftaranModel::bisaBatal($item)): ?>
-                    <button type="button" class="btn btn-tenang btn-kecil" data-dialog="batal" data-nama="<?= esc($item['judul'], 'attr') ?>"
+                    <button type="button" class="btn btn-bahaya btn-kecil" data-dialog="batal" data-nama="<?= esc($item['judul'], 'attr') ?>"
                         data-aksi="<?= $url ?>/batal" aria-label="Batalkan <?= esc($item['judul'], 'attr') ?>">Batalkan</button>
                 <?php endif; ?>
             </div>
         <?php else: ?>
-            <?= view('kegiatan/_favorit', ['item' => $item]) ?>
+            <div class="baris">
+                <span class="btn btn-kecil <?= $item['status_turunan'] === 'dibuka' ? '' : 'btn-tenang' ?>" aria-hidden="true"><?= $item['status_turunan'] === 'dibuka' ? 'Lihat dan daftar' : 'Lihat detail' ?></span>
+                <?= view('kegiatan/_favorit', ['item' => $item]) ?>
+            </div>
         <?php endif; ?>
     </div>
     <div class="jalur-gambar"><?= gambar_kegiatan($item, '15/4', kecil: true) ?></div>

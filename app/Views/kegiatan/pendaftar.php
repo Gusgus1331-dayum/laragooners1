@@ -6,8 +6,8 @@
 <div class="baris-sebar">
     <h1>Pendaftar: <?= esc($item['judul']) ?></h1>
     <div class="baris">
-        <a class="btn btn-tenang" href="<?= site_url('rekap/peserta.csv?kegiatan=' . (int) $item['id']) ?>">Ekspor CSV</a>
-        <a class="btn btn-tenang" href="<?= site_url('kegiatan/' . (int) $item['id'] . '/laporan') ?>">Laporan PDF</a>
+        <a class="btn btn-tenang" href="<?= site_url('rekap/peserta.csv?kegiatan=' . (int) $item['id']) ?>"><?= ikon('unduh') ?>Ekspor CSV</a>
+        <a class="btn btn-tenang" href="<?= site_url('kegiatan/' . (int) $item['id'] . '/laporan') ?>"><?= ikon('unduh') ?>Laporan PDF</a>
     </div>
 </div>
 <p class="muted"><?= (int) $item['terisi'] ?> dari <?= (int) $item['kuota'] ?> kursi terisi. <?= $hadir ?> sudah ditandai hadir.</p>
@@ -41,10 +41,10 @@
                                 <form method="post" class="aksi-sel" action="<?= site_url('pendaftaran/' . (int) $orang['id'] . '/hadir') ?>">
                                     <?= csrf_field() ?>
                                     <?php if ($orang['hadir'] !== '1'): ?>
-                                        <button class="btn btn-kecil" name="hadir" value="1" aria-label="Tandai <?= esc($orang['nama'], 'attr') ?> hadir">Hadir</button>
+                                        <button class="btn btn-ok btn-kecil" name="hadir" value="1" aria-label="Tandai <?= esc($orang['nama'], 'attr') ?> hadir"><?= ikon('centang') ?>Hadir</button>
                                     <?php endif; ?>
                                     <?php if ($orang['hadir'] !== '0'): ?>
-                                        <button class="btn btn-tenang btn-kecil" name="hadir" value="0" aria-label="Tandai <?= esc($orang['nama'], 'attr') ?> tidak hadir">Tidak hadir</button>
+                                        <button class="btn btn-bahaya btn-kecil" name="hadir" value="0" aria-label="Tandai <?= esc($orang['nama'], 'attr') ?> tidak hadir"><?= ikon('silang') ?>Tidak hadir</button>
                                     <?php endif; ?>
                                 </form>
                             <?php endif; ?>

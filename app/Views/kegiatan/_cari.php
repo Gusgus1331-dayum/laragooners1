@@ -12,7 +12,7 @@ $tab    = array_column($kategori, 'nama', 'id');
     <nav class="alat-kategori" aria-label="Kategori">
         <a href="<?= $alamat('') ?>"<?= isset($tab[$saring['kategori']]) ? '' : ' aria-current="true"' ?>>Semua</a>
         <?php foreach ($tab as $id => $nama): ?>
-            <a href="<?= $alamat((string) $id) ?>"<?= $saring['kategori'] === (string) $id ? ' aria-current="true"' : '' ?>><?= esc($nama) ?></a>
+            <a class="<?= warna_kategori($nama) ?>" href="<?= $alamat((string) $id) ?>"<?= $saring['kategori'] === (string) $id ? ' aria-current="true"' : '' ?>><?= esc($nama) ?></a>
         <?php endforeach; ?>
     </nav>
     <div class="alat-lain">

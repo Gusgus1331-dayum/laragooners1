@@ -15,7 +15,7 @@
 </div>
 <div class="baris-sebar">
     <h2>Kegiatan terdekat</h2>
-    <?php if (boleh_kelola()): ?><a class="btn btn-kecil" href="<?= site_url('kegiatan/tambah') ?>">Kegiatan baru</a><?php endif; ?>
+    <?php if (boleh_kelola()): ?><a class="btn btn-kecil" href="<?= site_url('kegiatan/tambah') ?>"><?= ikon('tambah') ?>Kegiatan baru</a><?php endif; ?>
 </div>
 <?php if ($terdekat === []): ?>
     <div class="kosong"><h2>Belum ada kegiatan berjalan</h2><p>Kegiatan yang sudah terbit akan muncul di sini.</p></div>

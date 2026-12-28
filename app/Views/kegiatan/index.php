@@ -4,9 +4,9 @@
 <?php $this->section('konten') ?>
     <?= view('partials/pesan') ?>
     <?php if ($utama): ?>
-        <section class="utama" aria-labelledby="judul-utama">
+        <section class="utama <?= warna_kategori($utama['kategori']) ?>" aria-labelledby="judul-utama">
             <div class="utama-gambar"><?= gambar_kegiatan($utama, '4/3') ?></div>
-            <div>
+            <div class="utama-isi">
                 <p>Berikutnya, masih dibuka</p>
                 <h1 id="judul-utama"><?= esc($utama['judul']) ?></h1>
                 <p class="kapan"><?= tanggal($utama['tanggal_mulai'], 'EEEE, d MMMM yyyy, HH.mm') ?></p>

@@ -40,7 +40,7 @@
                         <h2><?= esc($item['judul']) ?></h2>
                         <p class="muted"><?= rentang_tanggal($item['tanggal_mulai'], $item['tanggal_selesai']) ?></p>
                     </div>
-                    <a class="btn btn-kecil" href="<?= site_url('sertifikat/' . (int) $item['pendaftaran_id']) ?>" aria-label="Unduh sertifikat <?= esc($item['judul'], 'attr') ?>">Unduh PDF</a>
+                    <a class="btn btn-kecil" href="<?= site_url('sertifikat/' . (int) $item['pendaftaran_id']) ?>" aria-label="Unduh sertifikat <?= esc($item['judul'], 'attr') ?>"><?= ikon('unduh') ?>Unduh PDF</a>
                 </article>
             <?php endforeach; ?>
             <?php if ($sertifikat === []): ?>

@@ -40,6 +40,7 @@ v1.5 tampilan baru di branch `fitur/desain-baru`. **Selesai dikerjakan, menunggu
 - Grafik kotak per hari ada di halaman Statistik: 21 minggu ke belakang sampai 8 minggu ke depan. Kegiatan beberapa hari dihitung di hari mulainya. Draft tidak dihitung.
 - Beranda menampilkan besar kegiatan terdekat yang masih dibuka, hanya jika tidak sedang menyaring.
 - Perbaikan dari jonjon: poster dan foto unggahan tidak lagi dipotong di halaman mana pun. Rasionya mengikuti berkas asli, 3:4 paling pas.
+- Tampilan dipertegas atas permintaan jonjon: tombol berwarna dan berikon, warna per kategori, panel pendaftaran di detail, sidebar staf gelap.
 - Form kegiatan menampilkan gambar yang berubah saat judul diketik.
 - Kategori buatan admin memakai salah satu dari empat algoritma dengan palet lain, dipilih dari nama kategorinya. Mengganti judul atau nama kategori mengganti gambarnya.
 - Dicek otomatis di Chromium: 30 halaman, 360, 768, 1280 px, dua mode. Tidak ada geser samping, galat skrip, atau teks berkontras di bawah 4,5:1. Belum dicek di Firefox, Safari, dan HP sungguhan.

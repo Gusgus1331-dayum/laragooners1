@@ -36,6 +36,25 @@ final class TampilanTest extends CIUnitTestCase
         $this->assertStringNotContainsString('gradient', $css);
     }
 
+    public function testWarnaKategoriSamaDenganGambarnya(): void
+    {
+        $css  = file_get_contents(FCPATH . 'assets/portal.css');
+        $seni = file_get_contents(FCPATH . 'assets/seni.js');
+
+        preg_match_all('/^\.warna-[\w-]+ +\{ --pekat: (#\w{6})/m', $css, $warna);
+        $this->assertCount(8, $warna[1]);
+
+        foreach ($warna[1] as $hex) {
+            $this->assertStringContainsStringIgnoringCase($hex, $seni);
+        }
+
+        // Nomor palet kategori buatan admin dihitung dari hash() di seni.js.
+        $this->assertSame('warna-seminar', warna_kategori(' Seminar '));
+        $this->assertSame('warna-lain-3', warna_kategori('Bakti Sosial'));
+        $this->assertSame('warna-lain-2', warna_kategori('Olahraga'));
+        $this->assertSame('warna-lain-1', warna_kategori('café 😀'));
+    }
+
     public function testTamuMelihatJalurTanpaTombolStaf(): void
     {
         $this->buatKegiatan();

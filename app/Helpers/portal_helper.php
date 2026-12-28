@@ -86,6 +86,45 @@ function gambar_kegiatan(array $item, string $rasio, string $alt = '', bool $kec
 }
 
 /**
+ * Kelas CSS warna kategori. Pilihannya harus sama dengan palet di seni.js, termasuk hitungan untuk kategori buatan admin.
+ */
+function warna_kategori(string $nama): string
+{
+    $nama = mb_strtolower(trim($nama));
+
+    if (in_array($nama, ['seminar', 'lomba', 'pelatihan', 'kunjungan'], true)) {
+        return 'warna-' . $nama;
+    }
+
+    $hash = 2166136261;
+
+    foreach (unpack('n*', mb_convert_encoding($nama, 'UTF-16BE', 'UTF-8')) as $huruf) {
+        $hash = (($hash ^ $huruf) * 16777619) & 0xFFFFFFFF;
+    }
+
+    return 'warna-lain-' . (($hash >> 8) % 4);
+}
+
+/**
+ * Ikon garis untuk tombol, dari Lucide (lisensi ISC). Selalu didampingi tulisan.
+ */
+function ikon(string $nama): string
+{
+    $garis = [
+        'tambah'  => '<path d="M5 12h14M12 5v14"/>',
+        'ubah'    => '<path d="M21.2 6.8a2.8 2.8 0 0 0-4-4L3.8 16.2 2 22l5.8-1.8zM15 5l4 4"/>',
+        'hapus'   => '<path d="M3 6h18M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M10 11v6M14 11v6"/>',
+        'orang'   => '<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M22 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/><circle cx="9" cy="7" r="4"/>',
+        'unduh'   => '<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/>',
+        'unggah'  => '<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12"/>',
+        'centang' => '<path d="M20 6 9 17l-5-5"/>',
+        'silang'  => '<path d="M18 6 6 18M6 6l12 12"/>',
+    ][$nama];
+
+    return '<svg class="ikon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' . $garis . '</svg>';
+}
+
+/**
  * Keterangan kursi untuk calon peserta.
  */
 function sisa_kursi(array $item): string
