@@ -11,10 +11,11 @@
         <form data-validasi method="post" action="<?= site_url('login') ?>">
             <?= csrf_field() ?>
             <div class="field">
-                <label for="email">Email</label>
-                <input id="email" name="email" type="email" autocomplete="username" spellcheck="false" required data-error="e-email"
+                <label for="email">NIM atau email</label>
+                <span class="petunjuk" id="h-email">Mahasiswa bisa memakai NIM atau email. Staf memakai email.</span>
+                <input id="email" name="email" autocomplete="username" autocapitalize="none" aria-describedby="h-email" spellcheck="false" required data-error="e-email"
                     value="<?= esc(session('email') ?? '', 'attr') ?>">
-                <span id="e-email" class="galat">Isi email dengan format nama@contoh.com.</span>
+                <span id="e-email" class="galat">Isi NIM atau email.</span>
             </div>
             <div class="field">
                 <label for="password">Kata sandi</label>

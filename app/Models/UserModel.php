@@ -121,6 +121,15 @@ class UserModel extends ShieldUserModel
         return null;
     }
 
+    public function emailDariNim(string $nim): ?string
+    {
+        return $this->asArray()
+            ->select('i.secret AS email')
+            ->join('auth_identities i', "i.user_id = akun.id AND i.type = 'email_password'")
+            ->where('akun.nim', strtoupper($nim))
+            ->first()['email'] ?? null;
+    }
+
     /**
      * Akun dengan role tertentu sebagai larik, beserta email dan role-nya.
      */

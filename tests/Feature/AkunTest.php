@@ -102,6 +102,23 @@ final class AkunTest extends CIUnitTestCase
         $this->seeInDatabase('log_aktivitas', ['aksi' => 'masuk', 'user_id' => $user->id]);
     }
 
+    public function testMahasiswaMasukDenganNim(): void
+    {
+        $this->kirim('daftar', self::DAFTAR);
+        $id = model(UserModel::class)->findByCredentials(['email' => 'peserta@uji.test'])->id;
+
+        foreach (['C2024000001', ' c2024000001 ', 'peserta@uji.test'] as $isian) {
+            $this->kirim('login', ['email' => $isian, 'password' => 'Rahasia123'])->assertRedirectTo(site_url('kegiatan'));
+            $this->assertSame($id, auth()->id());
+            auth()->logout();
+        }
+
+        foreach (['C2024000001' => 'Salah12345', 'C2024000002' => 'Rahasia123'] as $nim => $sandi) {
+            $this->kirim('login', ['email' => $nim, 'password' => $sandi])->assertSessionHas('error');
+            $this->assertFalse(auth()->loggedIn());
+        }
+    }
+
     // AC-P02.2, AC-P02.3
     public function testPesanGagalSelaluSama(): void
     {
@@ -112,7 +129,7 @@ final class AkunTest extends CIUnitTestCase
 
         $pesan = [];
 
-        foreach (['mahasiswa@uji.test' => 'Salah12345', 'tidakada@uji.test' => 'Rahasia123', 'nonaktif@uji.test' => 'Rahasia123', 'x' => ''] as $email => $sandi) {
+        foreach (['mahasiswa@uji.test' => 'Salah12345', 'tidakada@uji.test' => 'Rahasia123', 'nonaktif@uji.test' => 'Rahasia123', 'C2099000001' => 'Rahasia123', 'x' => ''] as $email => $sandi) {
             $this->kirim('login', ['email' => $email, 'password' => $sandi])->assertRedirectTo(site_url('login'));
             $pesan[] = session('error');
             $this->assertFalse(auth()->loggedIn());
