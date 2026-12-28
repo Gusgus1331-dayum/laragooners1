@@ -142,7 +142,7 @@ td.patah { min-inline-size: 11rem; }
 :is(.nav-links, .sidebar, .drawer) li :is(a, button):hover, .sidebar .tema-btn:hover,
 :is(.nav-links, .sidebar, .drawer) [aria-current="page"] { color: var(--tinta); }
 .nav-links [aria-current="page"] { box-shadow: inset 0 -3px 0 var(--aksi); }
-:is(.nav-links, .drawer) li .btn, :is(.nav-links, .drawer) li .btn:hover { min-block-size: 2.5rem; padding-inline: 1.125rem; color: var(--di-aksi); background: var(--aksi); box-shadow: none; }
+:is(.nav-links, .drawer) li .btn:not(.keluar), :is(.nav-links, .drawer) li .btn:not(.keluar):hover { min-block-size: 2.5rem; padding-inline: 1.125rem; color: var(--di-aksi); background: var(--aksi); box-shadow: none; }
 .nav-links li { display: flex; align-items: center; }
 :is(.sidebar, .drawer) li :is(a, button), .sidebar .tema-btn { inline-size: 100%; padding-inline: var(--s3); border-radius: var(--radius); text-align: start; }
 /* Sidebar dan bilah atas staf selalu gelap di dua mode */
@@ -150,6 +150,19 @@ td.patah { min-inline-size: 11rem; }
 .sidebar li a:hover, .sidebar li button:hover, .sidebar .tema-btn:hover { background: var(--garis); }
 .sidebar li [aria-current="page"] { background: var(--pilih); color: var(--di-pilih); font-weight: 650; }
 .drawer [aria-current="page"] { background: var(--latar); }
+/* Keluar selalu berupa tombol, supaya beda dari menu biasa. Di menu staf ia menempel di bawah, jadi terlihat tanpa menggulir. */
+nav .btn.keluar { padding-inline: 1.125rem; font-weight: 650; color: var(--nada); background: color-mix(in srgb, var(--nada) 12%, var(--latar)); }
+nav .btn.keluar:hover { background: color-mix(in srgb, var(--nada) 22%, var(--latar)); }
+.nav-links .btn.keluar { min-block-size: 2.5rem; }
+.drawer li .btn.keluar { margin-block-start: var(--s3); }
+:is(.sidebar-akun, .drawer li) .btn.keluar { inline-size: 100%; justify-content: center; }
+.sidebar .btn.keluar { background: var(--garis); }
+.sidebar .btn.keluar:hover { color: var(--di-pilih); background: var(--pilih); }
+.sidebar-akun { position: sticky; inset-block-end: 0; padding-block: var(--s2); margin-block-start: var(--s3); border-block-start: 1px solid var(--garis); background: var(--sisi); }
+.sidebar-akun .sidebar-judul { margin-block: var(--s2) var(--s3); }
+.drawer .sidebar-akun { background: var(--muka); }
+.drawer .btn.keluar { background: color-mix(in srgb, var(--nada) 20%, var(--muka)); }
+@media (min-width: 900px) { .baris-sebar .keluar { display: none; } } /* sudah terlihat di menu */
 .hamburger, .ikon-btn {
   display: inline-grid; place-items: center; flex: none; inline-size: var(--tap); block-size: var(--tap); padding: 0;
   color: var(--tinta); background: none; border: 0; border-radius: var(--radius); cursor: pointer;

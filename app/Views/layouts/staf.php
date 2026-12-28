@@ -20,8 +20,10 @@
             <?php endforeach; ?>
         </ul>
         <?php $aku = auth()->user(); ?>
-        <p class="sidebar-judul orang"><?= foto_profil($aku->id, $aku->nama, $aku->foto) ?><span><?= esc($aku->nama) ?> (<?= esc(peran()) ?>)</span></p>
-        <ul><li><?= view('partials/keluar') ?></li></ul>
+        <div class="sidebar-akun">
+            <p class="sidebar-judul orang"><?= foto_profil($aku->id, $aku->nama, $aku->foto) ?><span><?= esc($aku->nama) ?> (<?= esc(peran()) ?>)</span></p>
+            <?= view('partials/keluar') ?>
+        </div>
     </nav>
     <?= view('partials/tombol_tema', ['teks' => true]) ?>
 </aside>

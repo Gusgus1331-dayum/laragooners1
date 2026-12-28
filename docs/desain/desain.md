@@ -44,6 +44,7 @@ Nilai gelap ditulis dua kali di `portal.css` (ikut sistem dan dipaksa tombol). K
 
 | Komponen | Kelas | Catatan |
 |---|---|---|
+| Keluar | `partials/keluar`, `.keluar` | Selalu tombol berikon, bukan teks menu. Menempel di bawah menu staf. Di HP juga ada di halaman Profil |
 | Kegiatan utama | `.utama` | Bidang warna kategori, satu tombol besar |
 | Panel pendaftaran | `.panel` di `kegiatan/detail.php` | Angka kursi, batang terisi, batas daftar, tombol |
 | Baris kegiatan | `.jalur` di `kegiatan/_kartu.php` | Blok tanggal berwarna kategori, isi, gambar. Seluruh baris bisa diklik, tombol di dalamnya tetap terpisah |
