@@ -24,7 +24,8 @@
             </ul>
         </nav>
         <?php if (peran() !== null): ?>
-            <div class="nav-aksi"><span class="teks-kecil"><?= esc(auth()->user()->nama) ?></span></div>
+            <?php $aku = auth()->user(); ?>
+            <a class="nav-aksi" href="<?= site_url('profil') ?>" aria-label="Profil <?= esc($aku->nama, 'attr') ?>"><?= foto_profil($aku->id, $aku->nama, $aku->foto) ?><span class="teks-kecil"><?= esc($aku->nama) ?></span></a>
         <?php endif; ?>
         <?= view('partials/tombol_tema') ?>
         <?= view('partials/tombol_menu') ?>

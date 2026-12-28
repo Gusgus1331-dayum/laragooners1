@@ -76,7 +76,7 @@ final class LogAktivitasTest extends CIUnitTestCase
     public function testPemantauTidakPunyaRuteUbah(): void
     {
         $rute    = service('routes')->loadRoutes();
-        $sendiri = ['logout', 'profil', 'profil/password', '/'];
+        $sendiri = ['logout', 'profil', 'profil/password', 'profil/foto', 'profil/foto/hapus', '/'];
         $dicek   = 0;
 
         foreach (['POST', 'PUT', 'PATCH', 'DELETE'] as $metode) {

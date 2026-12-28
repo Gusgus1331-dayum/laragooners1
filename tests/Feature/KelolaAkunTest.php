@@ -50,11 +50,11 @@ final class KelolaAkunTest extends CIUnitTestCase
     {
         foreach (['admin', 'pemantau'] as $role) {
             $this->setUpBuatAkun();
+            $sandi = 'Sementara1';
             $super = $this->buatAkun('superadmin', "super-{$role}@uji.test");
             $this->actingAs($super);
-            $this->kirim('akun-staf', ['nama' => 'Staf Baru', 'email' => "BARU-{$role}@uji.test", 'role' => $role]);
-            $sandi = session('sandi')['sandi'];
-            $this->assertStringContainsString($sandi, $this->withSession()->get('akun-staf')->response()->getBody());
+            $this->kirim('akun-staf', ['nama' => 'Staf Baru', 'email' => "BARU-{$role}@uji.test", 'role' => $role, 'password' => $sandi, 'konfirmasi' => $sandi])->assertSessionHas('success');
+            $this->assertStringNotContainsString($sandi, serialize($_SESSION));
 
             $this->assertTrue($this->cobaMasuk("baru-{$role}@uji.test", $sandi));
             $this->assertSame($role, peran());
@@ -74,8 +74,9 @@ final class KelolaAkunTest extends CIUnitTestCase
     {
         $this->masukSebagai('superadmin');
 
-        foreach ([['role' => 'superadmin'], ['role' => 'mahasiswa'], ['email' => 'superadmin@uji.test'], ['email' => 'bukan-email'], ['nama' => ' ']] as $ubah) {
-            $this->kirim('akun-staf', $ubah + ['nama' => 'Staf', 'email' => 'staf@uji.test', 'role' => 'admin'])->assertSessionHas('errors');
+        foreach ([['role' => 'superadmin'], ['role' => 'mahasiswa'], ['email' => 'superadmin@uji.test'], ['email' => 'bukan-email'], ['nama' => ' '], ['password' => ''], ['password' => 'pendek1', 'konfirmasi' => 'pendek1'], ['password' => 'hanyahuruf', 'konfirmasi' => 'hanyahuruf'], ['konfirmasi' => 'Berbeda123']] as $ubah) {
+            $this->kirim('akun-staf', $ubah + ['nama' => 'Staf', 'email' => 'staf@uji.test', 'role' => 'admin', 'password' => 'Rahasia123', 'konfirmasi' => 'Rahasia123'])->assertSessionHas('errors');
+            $this->assertStringNotContainsString('Rahasia123', serialize($_SESSION));
         }
         $this->seeNumRecords(1, 'akun', []);
     }

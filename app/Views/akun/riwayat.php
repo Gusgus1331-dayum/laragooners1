@@ -8,6 +8,8 @@
 </ol></nav>
 <h1>Riwayat: <?= esc($user->nama) ?></h1>
 <?= view('partials/pesan') ?>
+<div class="kenalan">
+<?= foto_profil($user->id, $user->nama, $user->foto, besar: true) ?>
 <dl class="fakta">
     <dt>Jenis akun</dt><dd><?= $user->inGroup('pengunjung') ? 'Pengunjung luar' : 'Mahasiswa' ?></dd>
     <?php if ($user->nim): ?><dt>NIM</dt><dd><?= esc($user->nim) ?></dd><?php endif; ?>
@@ -15,6 +17,7 @@
     <dt>Email</dt><dd class="patah"><?= esc($user->email) ?></dd>
     <dt>Telepon</dt><dd><?= esc($user->telepon ?? '-') ?></dd>
 </dl>
+</div>
 <?php if ($ajuan !== null): ?><?= view('akun/_pengajuan', ['user' => $user, 'ajuan' => $ajuan]) ?><?php endif; ?>
 <?php if ($riwayat === []): ?>
     <div class="kosong"><h2>Belum ada riwayat</h2><p>Kegiatan yang diikuti peserta ini akan muncul di sini.</p></div>

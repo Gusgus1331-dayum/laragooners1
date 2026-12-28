@@ -20,4 +20,7 @@ class Portal extends BaseConfig
      * Di luar folder publik. Foto hanya bisa dibuka lewat controller Dokumentasi setelah login.
      */
     public string $folderDokumentasi = WRITEPATH . 'uploads/dokumentasi/';
+
+    /** Di luar folder publik. Hanya dibuka lewat controller FotoProfil. */
+    public string $folderProfil = WRITEPATH . 'uploads/profil/';
 }

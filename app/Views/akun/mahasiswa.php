@@ -40,7 +40,7 @@
         <tbody>
             <?php foreach ($akun as $orang): ?>
                 <tr>
-                    <th scope="row"><a href="<?= site_url('mahasiswa/' . (int) $orang['id']) ?>"><?= esc($orang['nama']) ?></a></th>
+                    <th scope="row"><span class="orang"><?= foto_profil($orang['id'], $orang['nama'], $orang['foto']) ?><a href="<?= site_url('mahasiswa/' . (int) $orang['id']) ?>"><?= esc($orang['nama']) ?></a></span></th>
                     <td data-label="NIM"><?= esc($orang['nim'] ?? '-') ?></td>
                     <td data-label="Prodi atau asal"><?= esc(asal_peserta($orang)) ?></td>
                     <td data-label="Email" class="patah"><?= esc($orang['email']) ?></td>

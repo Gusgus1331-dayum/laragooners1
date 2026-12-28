@@ -13,7 +13,7 @@
             <a href="<?= site_url('daftar') ?>"<?= $pengunjung ? '' : ' aria-current="true"' ?>>Mahasiswa</a>
             <a href="<?= site_url('daftar') ?>?jenis=pengunjung"<?= $pengunjung ? ' aria-current="true"' : '' ?>>Pengunjung luar</a>
         </nav>
-        <form data-validasi method="post" action="<?= site_url('daftar') ?>">
+        <form data-validasi method="post" enctype="multipart/form-data" action="<?= site_url('daftar') ?>">
             <?= csrf_field() ?>
             <input type="hidden" name="jenis" value="<?= $pengunjung ? 'pengunjung' : 'mahasiswa' ?>">
             <div class="field">
@@ -67,6 +67,12 @@
                 <label for="konfirmasi">Ulangi kata sandi</label>
                 <input id="konfirmasi" name="konfirmasi" type="password" autocomplete="new-password" required data-error="e-konfirmasi">
                 <span id="e-konfirmasi" class="galat">Ulangi kata sandi yang sama.</span>
+            </div>
+            <div class="field">
+                <label for="foto">Foto profil <span class="wajib">(boleh kosong)</span></label>
+                <span class="petunjuk" id="h-foto">JPG, PNG, atau WebP. Setelah memilih, kamu bisa menggeser dan memperbesarnya. Hanya terlihat olehmu dan admin.</span>
+                <input id="foto" name="foto" type="file" accept="image/jpeg,image/png,image/webp" data-error="e-foto" aria-describedby="h-foto" data-potong="Pakai foto" data-maks-satu="<?= 2 * 1024 * 1024 ?>">
+                <span id="e-foto" class="galat">Pilih foto paling besar 2 MB.</span>
             </div>
             <p class="muted">Periksa lagi <?= $pengunjung ? 'namamu' : 'nama, NIM, dan prodimu' ?>. Setelah akun jadi, mengubahnya perlu persetujuan admin.</p>
             <button class="btn btn-penuh" type="submit">Buat akun</button>
