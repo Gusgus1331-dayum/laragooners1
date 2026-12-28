@@ -64,6 +64,7 @@ final class DataKegiatanTest extends CIUnitTestCase
         $this->kirim('kegiatan/simpan', $this->isiForm());
         $this->kirim('kegiatan/simpan', $this->isiForm(['untuk_umum' => '1']));
         $this->kirim('kegiatan/simpan', $this->isiForm(['untuk_umum' => '2']))->assertSessionHas('errors');
+        $this->kirim('kegiatan/simpan', $this->isiForm(['untuk_umum' => '']))->assertSessionHas('errors');
         $this->seeNumRecords(1, 'kegiatan', ['untuk_umum' => 0]);
         $this->seeNumRecords(1, 'kegiatan', ['untuk_umum' => 1]);
     }

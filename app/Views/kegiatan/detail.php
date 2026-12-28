@@ -19,7 +19,7 @@
             <dt>Acara selesai</dt><dd><?= tanggal($item['tanggal_selesai'], 'EEEE, d MMMM yyyy, HH.mm') ?></dd>
             <dt>Tempat</dt><dd><?= esc($item['lokasi'] ?: 'Belum ditentukan') ?></dd>
             <dt>Kategori</dt><dd><?= esc($item['kategori']) ?></dd>
-            <dt>Peserta</dt><dd><?= $item['untuk_umum'] ? 'Mahasiswa dan umum' : 'Khusus mahasiswa' ?></dd>
+            <dt>Peserta</dt><dd><?= $item['untuk_umum'] ? 'Mahasiswa dan pengunjung luar' : 'Khusus mahasiswa' ?></dd>
         </dl>
         <?php $kuota = (int) $item['kuota']; $terisi = (int) $item['terisi']; ?>
         <section class="panel <?= warna_kategori($item['kategori']) ?>" id="kegiatan-<?= (int) $item['id'] ?>" aria-label="Pendaftaran">

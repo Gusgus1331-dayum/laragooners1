@@ -3,6 +3,7 @@
 namespace Tests\Feature;
 
 use App\Models\KegiatanModel;
+use CodeIgniter\I18n\Time;
 use CodeIgniter\Test\CIUnitTestCase;
 use CodeIgniter\Test\DatabaseTestTrait;
 use CodeIgniter\Test\FeatureTestTrait;
@@ -127,30 +128,43 @@ final class TampilanTest extends CIUnitTestCase
         return $this->kirim('foto-kampus');
     }
 
-    // AC-P33.1
-    public function testKotakStatistikMenghitungHadirPerHari(): void
+    public function testStatistikMenghitungKegiatanDanHadirPerBulan(): void
     {
-        $lalu = ['batas_daftar' => $this->jam(-60), 'tanggal_mulai' => $this->jam(-49), 'tanggal_selesai' => $this->jam(-48)];
-        $satu = $this->buatKegiatan(['judul' => 'Acara Satu'] + $lalu);
-        $dua  = $this->buatKegiatan(['judul' => 'Acara Dua'] + $lalu);
-        $this->buatKegiatan(['judul' => 'Acara Rahasia', 'status' => 'draft'] + $lalu);
-        $this->buatKegiatan(['judul' => 'Acara Nanti']);
-        $user = $this->buatAkun('mahasiswa')->id;
-        $this->daftarkan($user, $satu);
-        $this->daftarkan($user, $dua);
-        $this->db->table('pendaftaran')->where('kegiatan_id', $satu)->update(['hadir' => 1]);
+        $bulan = static fn (string $tanggal): array => ['tanggal_mulai' => $tanggal . ' 09:00:00', 'tanggal_selesai' => $tanggal . ' 12:00:00', 'batas_daftar' => $tanggal . ' 08:00:00'];
+        $satu  = $this->buatKegiatan(['judul' => 'Acara Satu'] + $bulan('2026-11-30'));
+        $dua   = $this->buatKegiatan($bulan('2026-11-01'));
+        $this->buatKegiatan(['status' => 'draft'] + $bulan('2026-11-15'));
+        $this->buatKegiatan($bulan('2027-01-01'));
+        $this->buatKegiatan($bulan('2027-02-01'));
+        $a = $this->buatAkun('mahasiswa')->id;
+        $b = $this->buatAkun('pengunjung')->id;
 
-        $hari = model(KegiatanModel::class)->perHari(substr($this->jam(-72), 0, 10), substr($this->jam(240), 0, 10));
+        foreach ([[$a, $satu, 1], [$b, $satu, 1], [$a, $dua, 1], [$b, $dua, 0]] as [$user, $id, $hadir]) {
+            $this->db->table('pendaftaran')->where('id', $this->daftarkan($user, $id))->update(['hadir' => $hadir]);
+        }
+
         $this->assertSame([
-            substr($lalu['tanggal_mulai'], 0, 10) => ['judul' => ['Acara Satu', 'Acara Dua'], 'hadir' => 1, 'akan' => false],
-            substr($this->jam(168), 0, 10)        => ['judul' => ['Acara Nanti'], 'hadir' => 0, 'akan' => true],
-        ], $hari);
+            ['awal' => '2026-11-01', 'kegiatan' => 2, 'hadir' => 3],
+            ['awal' => '2026-12-01', 'kegiatan' => 0, 'hadir' => 0],
+            ['awal' => '2027-01-01', 'kegiatan' => 1, 'hadir' => 0],
+        ], model(KegiatanModel::class)->perBulan(Time::parse('2026-11-20'), 3));
+    }
+
+    // AC-P33.1: tamu hanya melihat angka.
+    public function testStatistikPublikTanpaDataPribadi(): void
+    {
+        $this->get('kegiatan/statistik')->assertOK();
+
+        $id = $this->buatKegiatanSelesai(['judul' => 'Acara Satu']);
+        $this->buatKegiatanSelesai(['status' => 'draft', 'kategori_id' => $this->idKategori('Kategori Rahasia')]);
+        $this->db->table('pendaftaran')->where('id', $this->daftarkan($this->buatAkun('mahasiswa')->id, $id))->update(['hadir' => 1]);
 
         $isi = $this->get('kegiatan/statistik')->response()->getBody();
-        $this->assertSame(210, preg_match_all('/<i class="[^"]*" title=/', $isi));
-        $this->assertStringContainsString('Acara Satu, Acara Dua</td>', $isi);
-        $this->assertStringNotContainsString('Acara Rahasia', $isi);
-        $this->assertStringNotContainsString('Mahasiswa Uji', $isi);
+        $this->assertStringContainsString(': 1 peserta hadir', $isi);
+
+        foreach (['Kategori Rahasia', 'Mahasiswa Uji', 'mahasiswa@uji.test'] as $rahasia) {
+            $this->assertStringNotContainsString($rahasia, $isi);
+        }
     }
 
     public function testJudulKegiatanDiEscape(): void

@@ -59,9 +59,10 @@ v1.9 `claude/relaxed-carson-8hsomn`: masuk dengan NIM (FR-P02, FR-P03). Digabung
 ## Sedang dikerjakan
 Calon v1.10 di branch `claude/relaxed-carson-8hsomn` (FR-P01, P09, P10, P18, P26, P29). **Menunggu "oke" jonjon.** Perlu `php spark migrate`.
 - Dua jenis akun peserta. Mahasiswa: NIM dan prodi (TI, SI, MI). Pengunjung luar: asal, tanpa NIM. Nomor telepon diisi di profil dan boleh kosong.
-- Role baru `pengunjung`, permintaan jonjon. Ini mengubah AC-P18.5: pengunjung boleh mendaftar, tetapi hanya di kegiatan yang dicentang "Terbuka untuk umum". Bawaannya khusus mahasiswa, termasuk semua kegiatan lama.
+- Role baru `pengunjung`, permintaan jonjon. Ini mengubah AC-P18.5: pengunjung boleh mendaftar, tetapi hanya di kegiatan untuk "Mahasiswa dan pengunjung luar". Admin wajib memilih peserta di form kegiatan. Semua kegiatan lama khusus mahasiswa sampai diubah.
 - Menu "Mahasiswa" untuk admin menjadi "Peserta", berisi kedua jenis akun. Nomor telepon hanya terlihat admin dan pemiliknya.
 - Tombol "Tandai semua hadir", cari pendaftar, dan petunjuk lupa kata sandi. Yang sudah ditandai tidak hadir tidak ikut berubah.
+- Statistik memakai grafik batang per bulan dan per kategori, mengganti kotak hijau dan jingga (permintaan jonjon, mengubah tampilan AC-P33.1). Tamu hanya melihat angka dan nama kategori.
 - NIM tidak dicocokkan dengan data kampus, jadi orang luar masih bisa mengaku mahasiswa dengan NIM karangan. Admin bisa menonaktifkannya.
 - Dicek di Chromium pada 360, 768, 1280 px dan dua mode.
 

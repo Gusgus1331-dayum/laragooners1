@@ -82,13 +82,9 @@ class Kegiatan extends BaseController
 
     public function statistik()
     {
-        // 30 minggu penuh mulai hari Minggu: 21 minggu ke belakang, minggu ini, dan 8 minggu ke depan.
-        $awal  = Time::today()->subDays((int) date('w') + 21 * 7);
-        $akhir = $awal->addDays(30 * 7 - 1);
-
         return view('kegiatan/statistik', [
-            'awal'      => $awal,
-            'hari'      => $this->kegiatan->perHari($awal->toDateString(), $akhir->toDateString()),
+            // 5 bulan ke belakang, bulan ini, dan 2 bulan ke depan.
+            'bulan'     => $this->kegiatan->perBulan(Time::today()->setDay(1)->subMonths(5), 8),
             'ringkasan' => $this->kegiatan->ringkasanKategori(),
         ]);
     }
@@ -224,7 +220,7 @@ class Kegiatan extends BaseController
             'buka_daftar'     => str_replace('required', 'permit_empty', $tanggal),
             'batas_daftar'    => $tanggal,
             'status'          => 'in_list[draft,terbit]',
-            'untuk_umum'      => 'permit_empty|in_list[0,1]',
+            'untuk_umum'      => 'required|in_list[0,1]',
         ];
         $isiTanggal = static fn (string $nama): array => array_fill_keys(['required', 'valid_date'], "Isi {$nama} dengan tanggal dan jam.");
         $pesan      = [
@@ -241,6 +237,7 @@ class Kegiatan extends BaseController
             'tanggal_selesai' => $isiTanggal('acara selesai'),
             'buka_daftar'     => $isiTanggal('pendaftaran dibuka'),
             'batas_daftar'    => $isiTanggal('pendaftaran ditutup'),
+            'untuk_umum'      => array_fill_keys(['required', 'in_list'], 'Pilih siapa yang boleh mendaftar.'),
             'status'          => ['in_list' => 'Pilih status draft atau terbit.'],
         ];
 

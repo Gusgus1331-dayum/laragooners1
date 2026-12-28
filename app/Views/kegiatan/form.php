@@ -66,6 +66,15 @@ $tanggal = static fn (string $kolom): string => esc(old($kolom, isset($item[$kol
         </div>
     </div>
     <div class="field">
+        <label for="untuk_umum">Siapa yang boleh mendaftar <span class="wajib">(wajib)</span></label>
+        <select id="untuk_umum" name="untuk_umum" required data-error="e-umum">
+            <?php foreach (['' => 'Pilih peserta', '1' => 'Mahasiswa dan pengunjung luar', '0' => 'Khusus mahasiswa'] as $kunci => $label): ?>
+                <option value="<?= $kunci ?>"<?= $nilai('untuk_umum') === (string) $kunci ? ' selected' : '' ?>><?= $label ?></option>
+            <?php endforeach; ?>
+        </select>
+        <span id="e-umum" class="galat">Pilih siapa yang boleh mendaftar.</span>
+    </div>
+    <div class="field">
         <label for="status">Status</label>
         <span class="petunjuk" id="h-status">Draft hanya terlihat oleh admin. Terbit terlihat oleh semua orang.</span>
         <select id="status" name="status" aria-describedby="h-status">
@@ -73,11 +82,6 @@ $tanggal = static fn (string $kolom): string => esc(old($kolom, isset($item[$kol
                 <option value="<?= $kunci ?>"<?= $nilai('status', 'draft') === $kunci ? ' selected' : '' ?>><?= $label ?></option>
             <?php endforeach; ?>
         </select>
-    </div>
-    <input type="hidden" name="untuk_umum" value="0">
-    <div class="cek">
-        <input id="untuk_umum" name="untuk_umum" type="checkbox" value="1"<?= $nilai('untuk_umum', '0') === '1' ? ' checked' : '' ?>>
-        <label for="untuk_umum">Terbuka untuk umum, jadi pengunjung luar juga bisa mendaftar</label>
     </div>
     <div class="baris">
         <button class="btn" type="submit">Simpan</button>

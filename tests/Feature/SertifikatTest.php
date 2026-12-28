@@ -71,6 +71,25 @@ final class SertifikatTest extends CIUnitTestCase
         }
     }
 
+    public function testPengunjungLuarDitandaiHadirDanMendapatSertifikat(): void
+    {
+        $tamu  = $this->buatAkun('pengunjung');
+        $id    = $this->buatKegiatanSelesai(['untuk_umum' => 1]);
+        $satu  = $this->daftarkan($tamu->id, $id);
+        $semua = $this->daftarkan($tamu->id, $lain = $this->buatKegiatanSelesai(['untuk_umum' => 1]));
+
+        $this->actingAs($this->buatAkun('admin'));
+        $this->kirim("pendaftaran/{$satu}/hadir", ['hadir' => '1'])->assertSessionHas('success');
+        $this->kirim("kegiatan/{$lain}/hadir-semua")->assertSessionHas('success');
+        auth()->logout();
+        $this->actingAs($tamu);
+
+        foreach ([$satu, $semua] as $pendaftaran) {
+            $this->seeInDatabase('pendaftaran', ['id' => $pendaftaran, 'hadir' => 1]);
+            $this->assertStringStartsWith('%PDF', (string) $this->get("sertifikat/{$pendaftaran}")->response()->getBody());
+        }
+    }
+
     public function testCariPendaftar(): void
     {
         $id = $this->buatKegiatan();

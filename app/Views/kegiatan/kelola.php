@@ -31,7 +31,7 @@
             <?php foreach ($kegiatan as $item): ?>
                 <?php $url = site_url('kegiatan/' . (int) $item['id']); ?>
                 <tr>
-                    <th scope="row"><a href="<?= $url ?>"><?= esc($item['judul']) ?></a></th>
+                    <th scope="row"><a href="<?= $url ?>"><?= esc($item['judul']) ?></a><br><small class="muted"><?= $item['untuk_umum'] ? 'Mahasiswa dan pengunjung luar' : 'Khusus mahasiswa' ?></small></th>
                     <td data-label="Kategori"><span class="kategori <?= warna_kategori($item['kategori']) ?>"><?= esc($item['kategori']) ?></span></td>
                     <td data-label="Mulai"><?= tanggal($item['tanggal_mulai'], 'd MMM yyyy') ?></td>
                     <td data-label="Terisi"><?= terisi($item) ?></td>

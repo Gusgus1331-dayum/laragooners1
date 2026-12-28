@@ -7,7 +7,7 @@ Halaman contoh lain di folder ini (`index.html`, `kegiatan.html`, `portal.css`, 
 ## Prinsip
 
 1. Latar abu dingin dan teks gelap. Tidak ada bayangan atau gradasi.
-2. Warna kuat dipakai di tempat yang berarti: tombol, kategori kegiatan, sidebar staf, status, dan kotak statistik.
+2. Warna kuat dipakai di tempat yang berarti: tombol, kategori kegiatan, sidebar staf, status, dan grafik statistik.
 3. Satu kategori satu warna. `warna_kategori()` memberi kelas `.warna-*` yang berisi `--pekat` (bidang), `--terang` (teks), dan `--sorot` (tombol).
 4. Judul besar dengan Funnel Display, isi dengan Funnel Sans. Hanya huruf latin, lisensi OFL ada di folder font.
 
@@ -26,7 +26,7 @@ Halaman contoh lain di folder ini (`index.html`, `kegiatan.html`, `portal.css`, 
 | `--garis` | tinta 12% | tinta 15% | Garis pemisah |
 | `--batas` | `#6F7684` | `#868D9B` | Tepi input dan tombol, minimal 3:1 |
 | `--ok`, `--warn`, `--bad` | | | Lencana, pesan, tombol hapus |
-| `--k0` sampai `--k4`, `--akan` | | | Kotak statistik saja |
+| `--grafik` | `#257A49` | `#3F9665` | Batang di halaman Statistik saja |
 
 Nilai gelap ditulis dua kali di `portal.css` (ikut sistem dan dipaksa tombol). Keduanya harus sama. Warna PDF ada di `app/Views/pdf/_warna.php`.
 
@@ -51,7 +51,7 @@ Nilai gelap ditulis dua kali di `portal.css` (ikut sistem dan dipaksa tombol). K
 | Tabel staf | `.tabel-bungkus > table` | Kepala biru tua, baris berselang warna. Setiap `td` wajib punya `data-label`, karena di layar sempit berubah jadi baris bertumpuk |
 | Angka | `.statistik > .stat` | Rata tengah, kotak sama lebar |
 | Form | `.field`, `.galat`, `data-validasi` | Label selalu terlihat, galat menyebut cara memperbaiki |
-| Kotak per hari | `.graf` | Selalu ditemani tabel berisi data yang sama |
+| Grafik batang | `.batang`, `.batang-datar` | Angka selalu tertulis di setiap batang |
 
 ## Cek sebelum selesai
 
