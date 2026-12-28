@@ -2,3 +2,10 @@
 <FilesMatch "(?i)\.(php[0-9]?|phtml|phar|cgi|pl|py|sh)(\.|$)">
     Require all denied
 </FilesMatch>
+
+# Browser harus bertanya dulu sebelum memakai simpanannya, supaya gambar yang sudah dihapus tidak bisa dibuka lagi.
+<IfModule mod_headers.c>
+    <FilesMatch "(?i)\.(webp|jpe?g|png)$">
+        Header set Cache-Control "no-cache"
+    </FilesMatch>
+</IfModule>

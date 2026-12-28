@@ -76,6 +76,7 @@ $routes->post('kegiatan/(:num)/update', 'Kegiatan::perbarui/$1', $kelola);
 $routes->post('kegiatan/(:num)/hapus', 'Kegiatan::hapus/$1', $kelola);
 $routes->get('kegiatan/(:num)/poster', 'PosterKegiatan::form/$1', $kelola);
 $routes->post('kegiatan/(:num)/poster', 'PosterKegiatan::simpan/$1', $kelola);
+$routes->post('kegiatan/(:num)/poster/hapus', 'PosterKegiatan::hapus/$1', $kelola);
 
 $routes->get('kategori', 'Kategori::index', $kelola);
 $routes->post('kategori', 'Kategori::simpan', $kelola);

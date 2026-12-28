@@ -46,6 +46,16 @@ class PosterKegiatan extends BaseController
         return redirect()->to(site_url('kegiatan/' . $id))->with('success', 'Poster sudah diganti.');
     }
 
+    public function hapus(int $id)
+    {
+        $item = $this->temukan($id);
+        model(KegiatanModel::class)->update($id, ['poster_kartu' => null, 'poster_flyer' => null]);
+        PengolahGambar::poster()->hapus([$item['poster_kartu'], $item['poster_flyer']]);
+        AuditLogger::catat('hapus poster', 'kegiatan ' . $id);
+
+        return redirect()->to(site_url('kegiatan/' . $id))->with('success', 'Poster sudah dihapus.');
+    }
+
     private function temukan(int $id): array
     {
         return model(KegiatanModel::class)->lengkap(true)->find($id)

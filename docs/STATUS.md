@@ -36,15 +36,22 @@ Fase 3 lengkap. v1.1 sampai v1.4 digabung ke `main` 28 Desember 2026 setelah "ok
 
 v1.5 `fitur/desain-baru`: tampilan baru, tempat poster 3:4, foto kampus, kotak statistik per hari (FR-P34, P33, P22, P15). Digabung ke `main` 28 Desember 2026 setelah "ok" jonjon. Dicek otomatis di Chromium pada 360, 768, 1280 px dan dua mode. Belum dicek di Firefox, Safari, dan HP sungguhan.
 
+v1.6 `fitur/perlu-dikerjakan`: bagian "Perlu dikerjakan" di dashboard admin (FR-P22). Digabung jonjon ke `main` 28 Desember 2026.
+
+v1.7 `claude/relaxed-carson-8hsomn`: hapus foto dan poster (FR-P15). Digabung ke `main` 28 Desember 2026 setelah "oke" jonjon. Belum dicek di Firefox, Safari, dan HP sungguhan.
+- Tombol "Hapus poster" di halaman Ganti poster, untuk admin dan superadmin.
+- Browser tidak lagi menyimpan gambar unggahan setahun, jadi gambar yang dihapus tidak bisa dibuka lagi dari alamat lamanya (`public/uploads/.htaccess`). Salinan yang terlanjur tersimpan sebelum versi ini hilang setelah riwayat browser dibersihkan.
+- Dicoba di Apache dan Chromium: poster, foto narasumber, dokumentasi, dan foto kampus hilang dari halaman, folder, dan alamat lamanya. Halaman poster dicek di 360, 768, 1280 px dan dua mode.
+
 ## Sedang dikerjakan
-v1.6 di branch `fitur/perlu-dikerjakan`: bagian "Perlu dikerjakan" di dashboard admin (FR-P22). Isinya kegiatan yang belum ditandai hadir, belum ada poster, dan masih draft, tiga terlama per jenis. Pemantau tidak melihatnya karena tidak bisa mengubah. **Menunggu "oke" jonjon.**
+Tidak ada.
 
 ## Pertanyaan atau tugas untuk jonjon
-- Dorong tag v1.5 dari laptop, karena dari sesi cloud ditolak (403).
+- Bolehkah 3 poster lama di `public/uploads/kegiatan/` dihapus? Berkasnya ada di Git. Sekarang tombol hapus menghilangkannya dari halaman, tetapi berkasnya tetap di folder.
+- Dorong tag dari laptop, karena push tag dari sesi cloud ditolak (403). Tag v1.6 terdorong dengan nama `1.6`, tanpa huruf v.
 
 ## Langkah berikutnya
-- Menunggu laporan tim setelah mencoba v1.5.
-- Setelah "oke": isi CHANGELOG, gabungkan ke `main`, tag v1.6 dari laptop.
+- Menunggu jawaban jonjon soal 3 poster lama dan laporan tim setelah mencoba v1.7.
 
 ## Keputusan jonjon, 28 Desember 2026
 - NIM: huruf dan angka, 8 sampai 20 karakter, otomatis huruf besar. Email bebas, labelnya "Email".
