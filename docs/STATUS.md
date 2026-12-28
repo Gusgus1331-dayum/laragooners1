@@ -39,7 +39,6 @@ Fase 3 lengkap di branch bertumpuk, **belum digabung ke `main`**. Branch terakhi
 
 ## Pertanyaan atau tugas untuk jonjon
 - Cek di Laragon: unggah foto dan unduh PDF, karena keduanya belum pernah dicoba di Windows.
-- Tag v0.5, v0.6, v0.7, v1.0, dan v1.0.1 perlu di-push jonjon, karena push tag dari sesi cloud ditolak (403).
 
 ## Langkah berikutnya
 - Setelah "oke": gabungkan `fitur/log-aktivitas` ke `main`, lalu jonjon mem-push tag v1.1 sampai v1.4.
