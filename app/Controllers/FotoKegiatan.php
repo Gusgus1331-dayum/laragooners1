@@ -2,6 +2,7 @@
 
 namespace App\Controllers;
 
+use App\Libraries\AuditLogger;
 use App\Models\KegiatanModel;
 use CodeIgniter\Exceptions\PageNotFoundException;
 
@@ -68,6 +69,8 @@ class FotoKegiatan extends BaseController
                 'foto' => 'Upload gagal; coba kembali.',
             ]);
         }
+
+        AuditLogger::catat('ganti poster', 'kegiatan ' . $id);
 
         return redirect()->to('kegiatan/' . $id)
             ->with('success', 'Foto berhasil diunggah.');

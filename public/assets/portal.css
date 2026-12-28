@@ -563,3 +563,6 @@ td[data-label="Tanggal"], td[data-label="Terisi"] { white-space: nowrap; }
 /* ---------- 12. CARI SATU KOLOM ---------- */
 .filter-cari { grid-template-columns: minmax(0, 24rem) auto; align-items: end; justify-content: start; }
 .filter-cari .field { margin: 0; }
+
+/* ---------- 13. JARAK ---------- */
+.jarak-atas { margin-block-start: var(--s4); }

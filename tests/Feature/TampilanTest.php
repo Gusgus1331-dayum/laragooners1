@@ -6,6 +6,7 @@ use App\Database\Seeds\KegiatanSeeder;
 use CodeIgniter\Test\CIUnitTestCase;
 use CodeIgniter\Test\DatabaseTestTrait;
 use CodeIgniter\Test\FeatureTestTrait;
+use Tests\Support\Traits\BuatAkun;
 
 /**
  * FR-P34: AC-P34.1, AC-P34.2, dan pemisahan tampilan mahasiswa dan staf.
@@ -14,10 +15,11 @@ use CodeIgniter\Test\FeatureTestTrait;
  */
 final class TampilanTest extends CIUnitTestCase
 {
+    use BuatAkun;
     use DatabaseTestTrait;
     use FeatureTestTrait;
 
-    protected $namespace = 'App';
+    protected $namespace;
     protected $seed      = KegiatanSeeder::class;
 
     public function testTokenWarnaSesuaiPrd(): void
@@ -46,7 +48,7 @@ final class TampilanTest extends CIUnitTestCase
 
     public function testAdminMelihatTabelDanSidebar(): void
     {
-        $hasil = $this->withSession(['logged_in' => true, 'role' => 'admin', 'nama' => 'Admin'])->get('kegiatan');
+        $hasil = $this->actingAs($this->buatAkun('admin'))->get('kegiatan');
 
         $hasil->assertOK();
         $this->assertStringContainsString('class="sidebar', $hasil->response()->getBody());

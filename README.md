@@ -25,13 +25,13 @@ Semua perintah di bawah diketik di **Terminal Laragon**, di dalam folder proyek.
 4. Buka `.env` dengan Notepad, lalu isi:
    - `database.default.username` dan `database.tests.username`: di Laragon biasanya `root`.
    - Kedua `password` database: di Laragon biasanya dikosongkan.
-   - `seed.demo.password`: pilih sendiri kata sandi untuk akun demo.
+   - `seed.superadmin.password` dan `seed.demo.password`: pilih sendiri kata sandinya.
 5. Siapkan database dan akun demo:
 
    ```bash
    php spark db:create db_portal_kampus
    php spark db:create db_portal_test
-   php spark migrate
+   php spark migrate --all
    php spark db:seed DemoUsersSeeder
    php spark db:seed KegiatanSeeder
    ```
@@ -43,7 +43,14 @@ Semua perintah di bawah diketik di **Terminal Laragon**, di dalam folder proyek.
    php spark serve
    ```
 
-Akun demo: `admin@kelas.test` (admin) dan `viewer@kelas.test` (mahasiswa). Kata sandinya yang kamu isi di `.env`.
+Akun yang tersedia:
+
+| Email | Role | Kata sandi di `.env` |
+|---|---|---|
+| `superadmin@kelas.test` | Superadmin | `seed.superadmin.password` |
+| `admin@kelas.test` | Admin | `seed.demo.password` |
+| `pemantau@kelas.test` | Pemantau | `seed.demo.password` |
+| `viewer@kelas.test` | Mahasiswa | `seed.demo.password` |
 
 ## Memperbarui ke versi terbaru
 
@@ -55,7 +62,12 @@ Akun demo: `admin@kelas.test` (admin) dan `viewer@kelas.test` (mahasiswa). Kata 
    composer install
    ```
 
-3. Jalankan `php spark migrate` hanya jika CHANGELOG memintanya. Cadangkan database dulu.
+3. Jika CHANGELOG meminta migrasi, cadangkan database dulu, baru jalankan migrasinya:
+
+   ```bash
+   mysqldump -u root db_portal_kampus > writable/backup/cadangan.sql
+   php spark migrate --all
+   ```
 
 ## Mengetes otomatis
 
@@ -71,7 +83,7 @@ Kirim ke jonjon dengan isi berikut:
 
 - **Versi**: angka paling atas di `CHANGELOG.md`.
 - **Halaman**: alamat yang dibuka.
-- **Akun**: admin, mahasiswa, atau tanpa login.
+- **Akun**: superadmin, admin, pemantau, mahasiswa, atau tanpa login.
 - **Langkah**: apa yang diklik, berurutan.
 - **Yang terjadi** dan **yang seharusnya terjadi**.
 - **Tangkapan layar**, plus ukuran layar (HP atau laptop) dan mode terang atau gelap.

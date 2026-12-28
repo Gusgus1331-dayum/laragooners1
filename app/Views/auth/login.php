@@ -11,8 +11,8 @@
             <?= csrf_field() ?>
             <div class="field">
                 <label for="email">Email</label>
-                <input id="email" name="email" type="email" autocomplete="username" required data-error="e-email"
-                    value="<?= esc(old('email', '', false), 'attr') ?>">
+                <input id="email" name="email" type="email" autocomplete="username" spellcheck="false" required data-error="e-email"
+                    value="<?= esc(session('email') ?? '', 'attr') ?>">
                 <span id="e-email" class="galat">Isi email dengan format nama@contoh.com.</span>
             </div>
             <div class="field">
@@ -22,5 +22,6 @@
             </div>
             <button class="btn btn-penuh" type="submit">Masuk</button>
         </form>
+        <p class="jarak-atas">Belum punya akun? <a href="<?= site_url('daftar') ?>">Daftar</a></p>
     </div>
 <?php $this->endSection() ?>

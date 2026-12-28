@@ -2,6 +2,7 @@
 
 namespace App\Controllers;
 
+use App\Libraries\AuditLogger;
 use App\Models\KegiatanModel;
 use CodeIgniter\Exceptions\PageNotFoundException;
 
@@ -104,7 +105,8 @@ class Kegiatan extends BaseController
             return redirect()->back()->withInput()
                 ->with('errors', $this->validator->getErrors());
         }
-        $this->modelKegiatan()->insert($data);
+        $id = $this->modelKegiatan()->insert($data);
+        AuditLogger::catat('tambah kegiatan', 'kegiatan ' . $id);
         return redirect()->to(site_url('kegiatan'))
             ->with('success', 'Kegiatan berhasil ditambahkan.');
     }
@@ -129,6 +131,7 @@ class Kegiatan extends BaseController
         }
 
         $this->modelKegiatan()->update($id, $data);
+        AuditLogger::catat('ubah kegiatan', 'kegiatan ' . $id);
         return redirect()->to(site_url('kegiatan'))
             ->with('success', 'Kegiatan berhasil diubah.');
     }
@@ -137,6 +140,7 @@ class Kegiatan extends BaseController
     {
         $this->pastikanAda($id);
         $this->modelKegiatan()->delete($id);
+        AuditLogger::catat('hapus kegiatan', 'kegiatan ' . $id);
         return redirect()->to(site_url('kegiatan'))
             ->with('success', 'Kegiatan berhasil dihapus.');
     }

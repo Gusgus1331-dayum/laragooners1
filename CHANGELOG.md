@@ -1,5 +1,31 @@
 # Catatan Versi
 
+## v0.3 - 28 Desember 2026
+
+Mahasiswa bisa membuat akun sendiri, dan setiap role punya hak akses masing-masing.
+
+**Yang perlu dilakukan tim, berurutan:**
+1. Cadangkan database: `mysqldump -u root db_portal_kampus > writable/backup/sebelum-v0.3.sql`
+2. `composer install`
+3. Tambahkan `seed.superadmin.password` di `.env`.
+4. `php spark migrate --all` (harus pakai `--all`)
+5. `php spark db:seed DemoUsersSeeder`
+
+Setelah itu semua orang perlu masuk ulang.
+
+### Ditambah
+- Halaman daftar akun untuk mahasiswa, dengan NIM, email, dan kata sandi minimal 8 karakter berisi huruf dan angka.
+- Empat role: mahasiswa, admin, superadmin, dan pemantau. Pemantau hanya bisa melihat.
+- Catatan aktivitas (masuk, keluar, dan perubahan kegiatan) mulai direkam. Halamannya menyusul di Fase 3.
+
+### Diubah
+- Login memakai CodeIgniter Shield. Akun lama ikut pindah dengan kata sandi yang sama, dan role `viewer` menjadi `mahasiswa`.
+- Halaman baru otomatis tertutup sampai role yang boleh membukanya didaftarkan.
+- CodeIgniter naik ke 4.7.7 karena versi lama punya celah keamanan.
+
+### Diperbaiki
+- Formulir yang terlalu lama terbuka sekarang menampilkan pesan, bukan halaman galat.
+
 ## v0.2 - 28 Desember 2026
 
 Tampilan baru untuk seluruh portal.

@@ -5,12 +5,20 @@
  */
 function peran(): ?string
 {
-    return session('logged_in') ? session('role') : null;
+    return auth()->user()?->getGroups()[0] ?? null;
 }
 
 function adalah_staf(): bool
 {
-    return peran() === 'admin';
+    return in_array(peran(), ['admin', 'superadmin', 'pemantau'], true);
+}
+
+/**
+ * Hanya untuk menampilkan tombol. Pengamanannya ada di filter role pada Routes.php.
+ */
+function boleh_kelola(): bool
+{
+    return in_array(peran(), ['admin', 'superadmin'], true);
 }
 
 function layout_portal(): string

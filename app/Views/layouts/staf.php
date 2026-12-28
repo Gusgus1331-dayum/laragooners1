@@ -18,7 +18,7 @@
             <li><a href="<?= site_url('kegiatan') ?>"<?= menu_aktif('kegiatan') ?>>Kegiatan</a></li>
             <li><a href="<?= site_url('kegiatan/statistik') ?>"<?= menu_aktif('kegiatan/statistik') ?>>Statistik</a></li>
         </ul>
-        <p class="sidebar-judul"><?= esc(session('nama')) ?> (<?= esc(peran()) ?>)</p>
+        <p class="sidebar-judul"><?= esc(auth()->user()->nama) ?> (<?= esc(peran()) ?>)</p>
         <ul><li><?= view('partials/keluar') ?></li></ul>
     </nav>
     <?= view('partials/tombol_tema', ['teks' => true]) ?>

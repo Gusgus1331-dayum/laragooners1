@@ -3,6 +3,7 @@
 namespace Tests\Feature;
 
 use App\Database\Seeds\DemoUsersSeeder;
+use App\Models\UserModel;
 use CodeIgniter\Test\CIUnitTestCase;
 use CodeIgniter\Test\DatabaseTestTrait;
 use CodeIgniter\Test\FeatureTestTrait;
@@ -18,19 +19,21 @@ final class FondasiTest extends CIUnitTestCase
     use DatabaseTestTrait;
     use FeatureTestTrait;
 
-    protected $namespace = 'App';
+    protected $namespace;
 
     protected function tearDown(): void
     {
-        $this->setPasswordDemo(null);
+        $this->setPassword('', '');
         parent::tearDown();
     }
 
-    private function setPasswordDemo(?string $password): void
+    private function setPassword(string $superadmin, string $demo): void
     {
-        unset($_SERVER['seed.demo.password']);
-        $_ENV['seed.demo.password'] = $password ?? '';
-        putenv('seed.demo.password=' . ($password ?? ''));
+        foreach (['superadmin' => $superadmin, 'demo' => $demo] as $kunci => $nilai) {
+            unset($_SERVER["seed.{$kunci}.password"]);
+            $_ENV["seed.{$kunci}.password"] = $nilai;
+            putenv("seed.{$kunci}.password={$nilai}");
+        }
     }
 
     public function testBerandaMengarahKeKegiatan(): void
@@ -60,24 +63,24 @@ final class FondasiTest extends CIUnitTestCase
 
     public function testSeederMenolakPasswordKosong(): void
     {
-        $this->setPasswordDemo(null);
+        $this->setPassword('', 'Demo12345');
         $this->expectException(\RuntimeException::class);
         $this->seed(DemoUsersSeeder::class);
     }
 
-    public function testSeederMembuatLaluMenggantiPassword(): void
+    public function testSeederMembuatSatuAkunPerRoleLaluMenggantiPassword(): void
     {
-        $this->setPasswordDemo('PertamaKali1');
+        $this->setPassword('SuperLama1', 'DemoLama1');
         $this->seed(DemoUsersSeeder::class);
-        $this->setPasswordDemo('GantiBaru2');
+        $this->setPassword('SuperBaru2', 'DemoBaru2');
         $this->seed(DemoUsersSeeder::class);
 
-        $akun = $this->db->table('users')->get()->getResultArray();
+        $this->seeNumRecords(4, 'akun', []);
 
-        $this->assertCount(2, $akun);
-
-        foreach ($akun as $baris) {
-            $this->assertTrue(password_verify('GantiBaru2', $baris['password']));
+        foreach (['superadmin' => 'SuperBaru2', 'admin' => 'DemoBaru2', 'pemantau' => 'DemoBaru2', 'viewer' => 'DemoBaru2'] as $nama => $password) {
+            $user = model(UserModel::class)->findByCredentials(['email' => $nama . '@kelas.test']);
+            $this->assertTrue(password_verify($password, $user->password_hash));
+            $this->assertSame([$nama === 'viewer' ? 'mahasiswa' : $nama], $user->getGroups());
         }
     }
 }

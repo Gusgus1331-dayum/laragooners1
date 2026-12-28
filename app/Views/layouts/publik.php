@@ -14,13 +14,14 @@
                 <li><a href="<?= site_url('kegiatan/statistik') ?>"<?= menu_aktif('kegiatan/statistik') ?>>Statistik</a></li>
                 <?php if (peran() === null): ?>
                     <li><a href="<?= site_url('login') ?>"<?= menu_aktif('login') ?>>Masuk</a></li>
+                    <li><a href="<?= site_url('daftar') ?>"<?= menu_aktif('daftar') ?>>Daftar</a></li>
                 <?php else: ?>
                     <li><?= view('partials/keluar') ?></li>
                 <?php endif; ?>
             </ul>
         </nav>
         <?php if (peran() !== null): ?>
-            <div class="nav-aksi"><span class="teks-kecil"><?= esc(session('nama')) ?></span></div>
+            <div class="nav-aksi"><span class="teks-kecil"><?= esc(auth()->user()->nama) ?></span></div>
         <?php endif; ?>
         <?= view('partials/tombol_tema') ?>
         <?= view('partials/tombol_menu') ?>
