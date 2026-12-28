@@ -50,6 +50,7 @@ class KegiatanSeeder extends Seeder
                 'tanggal_selesai' => $mulai->addHours(3)->toDateTimeString(),
                 'batas_daftar'    => $mulai->subDays(2)->toDateTimeString(),
                 'status'          => $status,
+                'untuk_umum'      => (int) ($namaKategori === 'Seminar'),
             ] + ($poster ? PengolahGambar::poster()->buat(__DIR__ . "/poster/{$poster}.webp") : []));
         }
 

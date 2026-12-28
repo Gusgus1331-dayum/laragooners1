@@ -86,7 +86,7 @@ final class LogAktivitasTest extends CIUnitTestCase
                 if (in_array($jalur, $sendiri, true) || $filter === 'role:tamu') {
                     continue;
                 }
-                $this->assertMatchesRegularExpression('/^role:(mahasiswa|admin|superadmin|,)+$/', $filter, "{$metode} {$jalur}");
+                $this->assertMatchesRegularExpression('/^role:(mahasiswa|pengunjung|admin|superadmin|,)+$/', $filter, "{$metode} {$jalur}");
                 $dicek++;
             }
         }

@@ -3,6 +3,7 @@
 $url   = site_url('kegiatan/' . (int) $item['id']);
 $saya  = isset($item['status_daftar']);
 $draft = $item['status_turunan'] === 'draft';
+$bisa  = $item['status_turunan'] === 'dibuka' && ! khusus_mahasiswa($item);
 ?>
 <li class="jalur <?= warna_kategori($item['kategori']) ?>" id="kegiatan-<?= (int) $item['id'] ?>">
     <p class="jalur-tanggal"><b><?= tanggal($item['tanggal_mulai'], 'd') ?></b> <small><?= tanggal($item['tanggal_mulai'], ($berbulan ?? false) ? 'EEEE' : 'MMM yyyy') ?></small></p>
@@ -24,7 +25,7 @@ $draft = $item['status_turunan'] === 'draft';
             </div>
         <?php else: ?>
             <div class="baris">
-                <span class="btn btn-kecil <?= $item['status_turunan'] === 'dibuka' ? '' : 'btn-tenang' ?>" aria-hidden="true"><?= $item['status_turunan'] === 'dibuka' ? 'Lihat dan daftar' : 'Lihat detail' ?></span>
+                <span class="btn btn-kecil <?= $bisa ? '' : 'btn-tenang' ?>" aria-hidden="true"><?= $bisa ? 'Lihat dan daftar' : 'Lihat detail' ?></span>
                 <?= view('kegiatan/_favorit', ['item' => $item]) ?>
             </div>
         <?php endif; ?>

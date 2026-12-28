@@ -11,7 +11,7 @@ class KegiatanModel extends Model
     protected $returnType    = 'array';
     protected $allowedFields = [
         'judul', 'kategori_id', 'kuota', 'poster_kartu', 'poster_flyer', 'deskripsi', 'lokasi',
-        'tanggal_mulai', 'tanggal_selesai', 'buka_daftar', 'batas_daftar', 'status', 'catatan_acara',
+        'tanggal_mulai', 'tanggal_selesai', 'buka_daftar', 'batas_daftar', 'status', 'untuk_umum', 'catatan_acara',
     ];
     protected $useTimestamps = true;
     protected $afterFind     = ['isiStatusTurunan'];
@@ -102,7 +102,7 @@ class KegiatanModel extends Model
     /**
      * Menerapkan pencarian, saringan, dan urutan dari alamat halaman. Nilai yang tidak dikenal diabaikan.
      *
-     * @param array{cari: string, kategori: string, status: string, urut: string} $saring
+     * @param array{cari: string, kategori: string, status: string, urut: string, umum: string} $saring
      */
     public function saring(array $saring): static
     {
@@ -117,6 +117,10 @@ class KegiatanModel extends Model
 
         if (in_array($saring['status'], ['berjalan', 'segera', 'dibuka', 'penuh', 'ditutup', 'selesai', 'draft'], true)) {
             $this->berstatus($saring['status']);
+        }
+
+        if ($saring['umum'] === '1') {
+            $this->where('untuk_umum', 1);
         }
 
         return match ($saring['urut']) {
@@ -265,32 +269,32 @@ class KegiatanModel extends Model
     }
 
     /**
-     * Kegiatan terbit per tanggal mulai, untuk kotak di halaman Statistik. Hanya judul dan jumlah hadir, tanpa data pribadi (AC-P33.1).
+     * Jumlah kegiatan terbit dan peserta hadir per bulan, untuk grafik di halaman Statistik. Hanya angka, tanpa data pribadi (AC-P33.1).
      *
-     * @return array<string, array{judul: list<string>, hadir: int, akan: bool}>
+     * @return list<array{awal: string, kegiatan: int, hadir: int}> Bulan yang kosong tetap ada dengan angka 0.
      */
-    public function perHari(string $awal, string $akhir): array
+    public function perBulan(Time $awal, int $jumlahBulan): array
     {
-        $kini  = Time::now()->toDateTimeString();
+        $awal  = $awal->setDay(1)->setTime(0, 0, 0);
+        $ada   = [];
         $hasil = [];
         $semua = $this->builder()
-            ->select('judul, tanggal_mulai')
-            ->select("(SELECT COUNT(*) FROM pendaftaran p WHERE p.kegiatan_id = kegiatan.id AND p.status = 'terdaftar' AND p.hadir = 1) AS hadir", false)
+            ->select("DATE_FORMAT(tanggal_mulai, '%Y-%m-01') AS awal, COUNT(*) AS kegiatan", false)
+            ->select("SUM((SELECT COUNT(*) FROM pendaftaran p WHERE p.kegiatan_id = kegiatan.id AND p.status = 'terdaftar' AND p.hadir = 1)) AS hadir", false)
             ->where('status', 'terbit')
-            ->where('tanggal_mulai >=', $awal . ' 00:00:00')
-            ->where('tanggal_mulai <=', $akhir . ' 23:59:59')
-            ->orderBy('tanggal_mulai')
+            ->where('tanggal_mulai >=', $awal->toDateTimeString())
+            ->where('tanggal_mulai <', $awal->addMonths($jumlahBulan)->toDateTimeString())
+            ->groupBy('awal')
             ->get()
             ->getResultArray();
 
-        foreach ($semua as $item) {
-            $hari = &$hasil[substr($item['tanggal_mulai'], 0, 10)];
-            $hari ??= ['judul' => [], 'hadir' => 0, 'akan' => false];
+        foreach ($semua as $baris) {
+            $ada[$baris['awal']] = $baris;
+        }
 
-            $hari['judul'][] = $item['judul'];
-            $hari['hadir'] += (int) $item['hadir'];
-            $hari['akan'] = $hari['akan'] || $item['tanggal_mulai'] > $kini;
-            unset($hari);
+        for ($i = 0; $i < $jumlahBulan; $i++) {
+            $kunci   = $awal->addMonths($i)->toDateString();
+            $hasil[] = ['awal' => $kunci, 'kegiatan' => (int) ($ada[$kunci]['kegiatan'] ?? 0), 'hadir' => (int) ($ada[$kunci]['hadir'] ?? 0)];
         }
 
         return $hasil;

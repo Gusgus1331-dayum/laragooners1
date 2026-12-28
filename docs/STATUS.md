@@ -54,8 +54,17 @@ v1.9 `claude/relaxed-carson-8hsomn`: masuk dengan NIM (FR-P02, FR-P03). Digabung
 - Mahasiswa bisa masuk dengan NIM atau email. Staf tetap memakai email. Tidak perlu migrasi.
 - NIM dan email dari akun yang sama berbagi hitungan gagal login, jadi kunci bertahap tidak bisa diakali.
 - Akun lama tanpa NIM, termasuk Mahasiswa Demo, hanya bisa masuk dengan email.
-- Pengunjung luar tidak punya akun. Mereka melihat kegiatan tanpa login (PRD, role Tamu).
 - 3 poster lama di `public/uploads/kegiatan/` dihapus dari Git setelah disetujui jonjon.
+
+v1.10 `claude/relaxed-carson-8hsomn`: akun pengunjung luar dan statistik batang (FR-P01, P09, P10, P16, P18, P26, P29, P33). Digabung ke `main` 28 Desember 2026 setelah "oke" jonjon. Perlu `php spark migrate`.
+- Dua jenis akun peserta. Mahasiswa: NIM dan prodi (TI, SI, MI). Pengunjung luar: asal, tanpa NIM. Nomor telepon diisi di profil dan boleh kosong.
+- Role baru `pengunjung`, permintaan jonjon. Ini mengubah AC-P18.5: pengunjung boleh mendaftar, tetapi hanya di kegiatan untuk "Mahasiswa dan pengunjung luar". Admin wajib memilih peserta di form kegiatan. Semua kegiatan lama khusus mahasiswa sampai diubah.
+- Saringan "Terbuka untuk umum" di daftar kegiatan, untuk semua orang termasuk yang belum login (FR-P16).
+- Menu "Mahasiswa" untuk admin menjadi "Peserta", berisi kedua jenis akun. Nomor telepon hanya terlihat admin dan pemiliknya.
+- Tombol "Tandai semua hadir", cari pendaftar, dan petunjuk lupa kata sandi. Yang sudah ditandai tidak hadir tidak ikut berubah.
+- Statistik memakai grafik batang per bulan dan per kategori, mengganti kotak hijau dan jingga (permintaan jonjon, mengubah tampilan AC-P33.1). Tamu hanya melihat angka dan nama kategori.
+- NIM tidak dicocokkan dengan data kampus, jadi orang luar masih bisa mengaku mahasiswa dengan NIM karangan. Admin bisa menonaktifkannya.
+- Dicek di Chromium pada 360, 768, 1280 px dan dua mode.
 
 ## Sedang dikerjakan
 Tidak ada.
@@ -64,8 +73,8 @@ Tidak ada.
 Tidak ada.
 
 ## Langkah berikutnya
-- Menunggu laporan tim setelah mencoba v1.9.
-- Tag v1.9 dan seterusnya dibuat dan didorong dari laptop jonjon, karena dari sesi cloud ditolak (403).
+- Menunggu laporan tim setelah mencoba v1.10. Saran: berhenti menambah fitur dan fokus tes sampai demo.
+- Tag v1.10 dan seterusnya dibuat dan didorong dari laptop jonjon, karena dari sesi cloud ditolak (403).
 
 ## Keputusan jonjon, 28 Desember 2026
 - NIM: huruf dan angka, 8 sampai 20 karakter, otomatis huruf besar. Email bebas, labelnya "Email".
@@ -86,7 +95,7 @@ Tidak ada.
 - Laporan boleh diunduh sebelum selesai dengan tanda DRAF. CSV peserta tanpa email.
 
 ## Pilihan teknis
-- Nomor sertifikat (`PKK/tahun/kegiatan/urut`) dibuat saat unduhan pertama. Kehadiran ditandai satu per satu.
+- Nomor sertifikat (`PKK/tahun/kegiatan/urut`) dibuat saat unduhan pertama. Kehadiran ditandai satu per satu atau sekaligus.
 - CSV dipisah titik koma supaya rapi di Excel berbahasa Indonesia.
 - Catatan acara terlihat oleh semua yang sudah masuk. Kolom `urutan` narasumber tidak dibuat, urutannya menurut waktu ditambah.
 - Ringkasan mahasiswa ada di Kegiatan Saya. Alamat `/dashboard` untuk mahasiswa diarahkan ke sana.

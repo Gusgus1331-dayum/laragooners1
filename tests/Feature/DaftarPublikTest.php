@@ -87,6 +87,28 @@ final class DaftarPublikTest extends CIUnitTestCase
         $this->assertSame(['Bbbbb'], $this->judul(['kategori' => (string) $this->idKategori('Lomba')]));
     }
 
+    public function testSaringTerbukaUntukUmum(): void
+    {
+        $lomba = (string) $this->idKategori('Lomba');
+        $this->buatKegiatan(['judul' => 'Khusus Kampus']);
+        $this->buatKegiatan(['judul' => 'Umum Lomba', 'untuk_umum' => 1, 'kategori_id' => $lomba, 'tanggal_mulai' => $this->jam(200)]);
+        $this->buatKegiatan(['judul' => 'Umum Lain', 'untuk_umum' => 1, 'tanggal_mulai' => $this->jam(201)]);
+        $this->buatKegiatan(['judul' => 'Umum Draft', 'untuk_umum' => 1, 'status' => 'draft']);
+
+        foreach ([null, 'pengunjung', 'mahasiswa'] as $role) {
+            if ($role !== null) {
+                $this->actingAs($this->buatAkun($role));
+            }
+            $this->assertCount(3, $this->judul());
+            $this->assertSame(['Umum Lomba', 'Umum Lain'], $this->judul(['umum' => '1']));
+            $this->assertSame(['Umum Lomba'], $this->judul(['umum' => '1', 'kategori' => $lomba]));
+            $this->assertCount(3, $this->judul(['umum' => 'x']));
+        }
+
+        // Pindah kategori tidak melepas saringan ini.
+        $this->assertStringContainsString("kategori={$lomba}&favorit=&cari=&status=berjalan&urut=terdekat&umum=1", html_entity_decode($this->get('kegiatan', ['umum' => '1'])->response()->getBody()));
+    }
+
     // AC-P16.5 dan anggaran flyer AP-12
     public function testAnggaranGambarPadaDataContoh(): void
     {

@@ -12,14 +12,43 @@
         <dl class="fakta">
             <dt>Email</dt><dd class="patah"><?= esc($user->email) ?></dd>
             <?php if ($user->nim): ?><dt>NIM</dt><dd><?= esc($user->nim) ?></dd><?php endif; ?>
-            <dt>Role</dt><dd><?= esc(ucfirst(peran())) ?></dd>
+            <dt>Role</dt><dd><?= peran() === 'pengunjung' ? 'Pengunjung luar' : esc(ucfirst(peran())) ?></dd>
         </dl>
         <div class="field">
             <label for="nama">Nama lengkap</label>
             <input id="nama" name="nama" autocomplete="name" maxlength="100" required data-error="e-nama" value="<?= esc($user->nama, 'attr') ?>">
             <span id="e-nama" class="galat">Isi nama lengkap.</span>
         </div>
-        <button class="btn" type="submit">Simpan nama</button>
+        <?php if (peran() === 'mahasiswa'): ?>
+            <div class="field">
+                <label for="prodi">Program studi</label>
+                <select id="prodi" name="prodi" required data-error="e-prodi">
+                    <option value="">Pilih program studi</option>
+                    <?php foreach (App\Models\UserModel::PRODI as $kode => $namaProdi): ?>
+                        <option value="<?= $kode ?>"<?= $user->prodi === $kode ? ' selected' : '' ?>><?= $namaProdi ?></option>
+                    <?php endforeach; ?>
+                </select>
+                <span id="e-prodi" class="galat">Pilih program studi.</span>
+            </div>
+        <?php elseif (peran() === 'pengunjung'): ?>
+            <div class="field">
+                <label for="asal">Asal</label>
+                <span class="petunjuk" id="h-asal">Sekolah, kampus, atau instansi. Tulis Umum kalau tidak ada.</span>
+                <input id="asal" name="asal" autocomplete="organization" maxlength="100" required data-error="e-asal" aria-describedby="h-asal"
+                    value="<?= esc($user->asal ?? '', 'attr') ?>">
+                <span id="e-asal" class="galat">Isi asalmu, atau tulis Umum.</span>
+            </div>
+        <?php endif; ?>
+        <?php if (adalah_peserta()): ?>
+            <div class="field">
+                <label for="telepon">Nomor telepon <span class="wajib">(boleh kosong)</span></label>
+                <span class="petunjuk" id="h-telepon">Hanya terlihat olehmu dan admin.</span>
+                <input id="telepon" name="telepon" type="tel" autocomplete="tel" maxlength="20" pattern="\+?[0-9 \-]{8,20}" data-error="e-telepon" aria-describedby="h-telepon"
+                    value="<?= esc($user->telepon ?? '', 'attr') ?>">
+                <span id="e-telepon" class="galat">Nomor telepon berisi 8 sampai 15 angka.</span>
+            </div>
+        <?php endif; ?>
+        <button class="btn" type="submit">Simpan profil</button>
     </form>
 <?php endif; ?>
 

@@ -1,5 +1,27 @@
 # Catatan Versi
 
+## v1.10 - 28 Desember 2026
+
+Orang luar kampus bisa punya akun dan ikut kegiatan, dan statistik lebih mudah dibaca.
+
+Tim perlu menjalankan `php spark migrate` setelah `git pull`. Cadangkan database dulu, lalu tekan Ctrl+F5 sekali di browser. Tidak perlu `composer install`.
+
+Semua kegiatan lama khusus untuk mahasiswa sampai admin mengubahnya lewat tombol Ubah.
+
+### Ditambah
+- Akun pengunjung luar. Mereka mendaftar dengan nama, asal, email, dan kata sandi, tanpa NIM.
+- Program studi (TI, SI, MI) untuk mahasiswa. Nomor telepon bisa diisi di profil dan boleh kosong.
+- Pilihan wajib "Siapa yang boleh mendaftar" di form kegiatan: mahasiswa dan pengunjung luar, atau khusus mahasiswa.
+- Saringan "Terbuka untuk umum" di daftar kegiatan. Bisa dipakai tanpa masuk.
+- Tombol "Tandai semua hadir". Peserta yang sudah ditandai tidak hadir tidak ikut berubah.
+- Pencarian nama atau NIM di daftar pendaftar.
+- Petunjuk lupa kata sandi di halaman masuk.
+
+### Diubah
+- Halaman Statistik memakai grafik batang: kegiatan per bulan, peserta hadir per bulan, dan kegiatan per kategori.
+- Menu "Mahasiswa" untuk admin menjadi "Peserta", berisi mahasiswa dan pengunjung luar.
+- Ekspor CSV peserta punya kolom "Prodi atau asal".
+
 ## v1.9 - 28 Desember 2026
 
 Mahasiswa bisa masuk memakai NIM.

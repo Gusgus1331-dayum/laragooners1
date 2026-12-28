@@ -5,6 +5,6 @@
     <form method="post" class="dialog-aksi">
         <?= csrf_field() ?>
         <button class="btn btn-tenang" formmethod="dialog" autofocus>Tidak jadi</button>
-        <button class="btn btn-bahaya" type="submit"><?= esc($tombol) ?></button>
+        <button class="btn <?= $kelas ?? 'btn-bahaya' ?>" type="submit"><?= esc($tombol) ?></button>
     </form>
 </dialog>

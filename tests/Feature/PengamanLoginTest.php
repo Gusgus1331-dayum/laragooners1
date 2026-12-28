@@ -149,7 +149,7 @@ final class PengamanLoginTest extends CIUnitTestCase
 
     public function testNimDanEmailBerbagiHitunganGagal(): void
     {
-        $this->kirim('daftar', ['nama' => 'Uji', 'nim' => 'C2024000001', 'email' => self::EMAIL, 'password' => 'Rahasia123', 'konfirmasi' => 'Rahasia123']);
+        $this->kirim('daftar', ['nama' => 'Uji', 'prodi' => 'TI', 'nim' => 'C2024000001', 'email' => self::EMAIL, 'password' => 'Rahasia123', 'konfirmasi' => 'Rahasia123']);
 
         foreach ([self::EMAIL, 'C2024000001', self::EMAIL, 'c2024000001', 'C2024000001'] as $isian) {
             $this->kirim('login', ['email' => $isian, 'password' => 'Salah12345']);
@@ -167,7 +167,7 @@ final class PengamanLoginTest extends CIUnitTestCase
     // AC-P03.4
     public function testRegistrasiKesebelasDitolak(): void
     {
-        $data = ['nama' => 'Uji', 'email' => 'baru@uji.test', 'password' => 'Rahasia123', 'konfirmasi' => 'Rahasia123'];
+        $data = ['nama' => 'Uji', 'prodi' => 'TI', 'email' => 'baru@uji.test', 'password' => 'Rahasia123', 'konfirmasi' => 'Rahasia123'];
 
         for ($i = 0; $i < 10; $i++) {
             $this->kirim('daftar', ['nim' => 'pendek'] + $data);

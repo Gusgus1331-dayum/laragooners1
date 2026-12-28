@@ -8,7 +8,7 @@ class Dashboard extends BaseController
 {
     public function index()
     {
-        if (peran() === 'mahasiswa') {
+        if (adalah_peserta()) {
             return redirect()->to(site_url('kegiatan-saya'));
         }
 

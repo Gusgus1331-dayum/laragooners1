@@ -50,6 +50,64 @@ final class SertifikatTest extends CIUnitTestCase
         }
     }
 
+    public function testTandaiSemuaHadirHanyaYangBelumDitandai(): void
+    {
+        $this->actingAs($this->buatAkun('admin'));
+        $nanti = $this->buatKegiatan();
+        $this->daftarkan($this->siswa->id, $nanti);
+        $this->kirim("kegiatan/{$nanti}/hadir-semua")->assertSessionHas('error');
+
+        $id    = $this->buatKegiatanSelesai();
+        $belum = $this->daftarkan($this->siswa->id, $id);
+        $tidak = $this->daftarkan($this->buatAkun('mahasiswa', 'b@uji.test')->id, $id);
+        $batal = $this->daftarkan($this->buatAkun('mahasiswa', 'c@uji.test')->id, $id, 'batal');
+        $lain  = $this->daftarkan($this->siswa->id, $this->buatKegiatanSelesai());
+        $this->hadir($tidak, false);
+
+        $this->kirim("kegiatan/{$id}/hadir-semua")->assertSessionHas('success');
+
+        foreach ([$belum => 1, $tidak => 0, $batal => null, $lain => null] as $pendaftaran => $hadir) {
+            $this->seeInDatabase('pendaftaran', ['id' => $pendaftaran, 'hadir' => $hadir]);
+        }
+    }
+
+    public function testPengunjungLuarDitandaiHadirDanMendapatSertifikat(): void
+    {
+        $tamu  = $this->buatAkun('pengunjung');
+        $id    = $this->buatKegiatanSelesai(['untuk_umum' => 1]);
+        $satu  = $this->daftarkan($tamu->id, $id);
+        $semua = $this->daftarkan($tamu->id, $lain = $this->buatKegiatanSelesai(['untuk_umum' => 1]));
+
+        $this->actingAs($this->buatAkun('admin'));
+        $this->kirim("pendaftaran/{$satu}/hadir", ['hadir' => '1'])->assertSessionHas('success');
+        $this->kirim("kegiatan/{$lain}/hadir-semua")->assertSessionHas('success');
+        auth()->logout();
+        $this->actingAs($tamu);
+
+        foreach ([$satu, $semua] as $pendaftaran) {
+            $this->seeInDatabase('pendaftaran', ['id' => $pendaftaran, 'hadir' => 1]);
+            $this->assertStringStartsWith('%PDF', (string) $this->get("sertifikat/{$pendaftaran}")->response()->getBody());
+        }
+    }
+
+    public function testCariPendaftar(): void
+    {
+        $id = $this->buatKegiatan();
+        $this->db->table('akun')->where('id', $this->siswa->id)->update(['nama' => 'Budi', 'nim' => 'C2024000001']);
+        $this->daftarkan($this->siswa->id, $id);
+        $lain = $this->buatAkun('mahasiswa', 'lain@uji.test')->id;
+        $this->db->table('akun')->where('id', $lain)->update(['nama' => 'Citra', 'nim' => 'C2024000002']);
+        $this->daftarkan($lain, $id);
+        $this->actingAs($this->buatAkun('admin'));
+
+        foreach (['bud', '000001'] as $cari) {
+            $isi = $this->get("kegiatan/{$id}/pendaftar", ['cari' => $cari])->response()->getBody();
+            $this->assertStringContainsString('Budi', $isi);
+            $this->assertStringNotContainsString('Citra', $isi);
+        }
+        $this->get("kegiatan/{$id}/pendaftar", ['cari' => '%'])->assertSee('Pendaftar tidak ditemukan');
+    }
+
     // AC-P26.1, AC-P26.3
     public function testKehadiranHanyaSetelahMulai(): void
     {

@@ -49,12 +49,17 @@ class Pendaftaran extends BaseController
      */
     public function pendaftar(int $id)
     {
-        $model = model(PendaftaranModel::class);
+        $model  = model(PendaftaranModel::class);
+        $cari   = $this->request->getGet('cari');
+        $cari   = is_string($cari) ? trim($cari) : '';
+        $jumlah = static fn (?int $hadir): int => $model->where(['kegiatan_id' => $id, 'status' => 'terdaftar', 'hadir' => $hadir])->countAllResults();
 
         return view('kegiatan/pendaftar', [
             'item'      => $this->kegiatanTerlihat($id),
-            'hadir'     => $model->where(['kegiatan_id' => $id, 'status' => 'terdaftar', 'hadir' => 1])->countAllResults(),
-            'pendaftar' => $model->pendaftar($id)->paginate(50),
+            'hadir'     => $jumlah(1),
+            'belum'     => $jumlah(null),
+            'cari'      => $cari,
+            'pendaftar' => $model->pendaftar($id, $cari)->paginate(50),
             'pager'     => $model->pager,
         ]);
     }
@@ -79,6 +84,19 @@ class Pendaftaran extends BaseController
 
         return redirect()->to(strtok(previous_url(), '#') . '#pendaftar-' . $id)
             ->with($galat === null ? 'success' : 'error', $galat ?? 'Kehadiran sudah disimpan.');
+    }
+
+    public function hadirSemua(int $id)
+    {
+        $this->kegiatanTerlihat($id);
+        $galat = model(PendaftaranModel::class)->tandaiSemuaHadir($id);
+
+        if ($galat === null) {
+            AuditLogger::catat('tandai semua hadir', 'kegiatan ' . $id);
+        }
+
+        return redirect()->to(site_url("kegiatan/{$id}/pendaftar"))
+            ->with($galat === null ? 'success' : 'error', $galat ?? 'Semua peserta yang belum ditandai sekarang tercatat hadir.');
     }
 
     private function kembali(int $id, ?string $galat, string $aksi, string $sukses)

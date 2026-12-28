@@ -80,6 +80,7 @@ trait BuatKegiatan
             'tanggal_selesai' => '2027-02-10T12:00',
             'batas_daftar'    => '2027-02-08T23:59',
             'status'          => 'terbit',
+            'untuk_umum'      => '0',
         ];
     }
 

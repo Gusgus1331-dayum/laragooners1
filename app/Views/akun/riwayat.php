@@ -1,18 +1,21 @@
 <?php $this->extend('layouts/staf') ?>
-<?php $this->section('judul') ?>Riwayat mahasiswa<?php $this->endSection() ?>
+<?php $this->section('judul') ?>Riwayat peserta<?php $this->endSection() ?>
 
 <?php $this->section('konten') ?>
 <nav aria-label="Jejak halaman"><ol class="remah">
-    <li><a href="<?= site_url('mahasiswa') ?>">Mahasiswa</a></li>
+    <li><a href="<?= site_url('mahasiswa') ?>">Peserta</a></li>
     <li aria-current="page">Riwayat</li>
 </ol></nav>
 <h1>Riwayat: <?= esc($user->nama) ?></h1>
 <dl class="fakta">
-    <dt>NIM</dt><dd><?= esc($user->nim ?? '-') ?></dd>
+    <dt>Jenis akun</dt><dd><?= $user->inGroup('pengunjung') ? 'Pengunjung luar' : 'Mahasiswa' ?></dd>
+    <?php if ($user->nim): ?><dt>NIM</dt><dd><?= esc($user->nim) ?></dd><?php endif; ?>
+    <dt><?= $user->inGroup('pengunjung') ? 'Asal' : 'Prodi' ?></dt><dd><?= esc(asal_peserta(['prodi' => $user->prodi, 'asal' => $user->asal])) ?></dd>
     <dt>Email</dt><dd class="patah"><?= esc($user->email) ?></dd>
+    <dt>Telepon</dt><dd><?= esc($user->telepon ?? '-') ?></dd>
 </dl>
 <?php if ($riwayat === []): ?>
-    <div class="kosong"><h2>Belum ada riwayat</h2><p>Kegiatan yang diikuti mahasiswa ini akan muncul di sini.</p></div>
+    <div class="kosong"><h2>Belum ada riwayat</h2><p>Kegiatan yang diikuti peserta ini akan muncul di sini.</p></div>
 <?php else: ?>
     <div class="tabel-bungkus"><table>
         <caption>Kegiatan yang pernah diikuti</caption>

@@ -43,13 +43,13 @@ final class RekapTest extends CIUnitTestCase
     {
         $id    = $this->buatKegiatan();
         $siswa = $this->buatAkun('mahasiswa', 'rahasia@uji.test');
-        $this->db->table('akun')->where('id', $siswa->id)->update(['nama' => '=cmd()', 'nim' => 'C2024000001']);
+        $this->db->table('akun')->where('id', $siswa->id)->update(['nama' => '=cmd()', 'nim' => 'C2024000001', 'prodi' => 'SI']);
         $this->daftarkan($siswa->id, $id);
         $this->actingAs($this->buatAkun('pemantau'));
 
         $hasil = $this->get('rekap/peserta.csv', ['kegiatan' => (string) $id]);
         $hasil->assertHeader('Content-Type', 'text/csv; charset=UTF-8');
-        $this->assertStringContainsString("'=cmd();C2024000001;Terdaftar;\r\n", $hasil->response()->getBody());
+        $this->assertStringContainsString("'=cmd();C2024000001;\"Sistem Informasi\";Terdaftar;\r\n", $hasil->response()->getBody());
         $this->assertStringNotContainsString('rahasia@uji.test', $hasil->response()->getBody());
         $this->seeInDatabase('log_aktivitas', ['aksi' => 'ekspor CSV', 'target' => 'peserta kegiatan ' . $id]);
 

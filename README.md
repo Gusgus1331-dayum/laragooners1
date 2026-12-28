@@ -50,7 +50,8 @@ Akun yang tersedia:
 | `superadmin@kelas.test` | Superadmin | `seed.superadmin.password` |
 | `admin@kelas.test` | Admin | `seed.demo.password` |
 | `pemantau@kelas.test` | Pemantau | `seed.demo.password` |
-| `viewer@kelas.test` | Mahasiswa | `seed.demo.password` |
+| `viewer@kelas.test` atau NIM `DEMO2024001` | Mahasiswa | `seed.demo.password` |
+| `pengunjung@kelas.test` | Pengunjung luar | `seed.demo.password` |
 
 ## Memperbarui ke versi terbaru
 
@@ -83,7 +84,7 @@ Kirim ke jonjon dengan isi berikut:
 
 - **Versi**: angka paling atas di `CHANGELOG.md`.
 - **Halaman**: alamat yang dibuka.
-- **Akun**: superadmin, admin, pemantau, mahasiswa, atau tanpa login.
+- **Akun**: superadmin, admin, pemantau, mahasiswa, pengunjung, atau tanpa login.
 - **Langkah**: apa yang diklik, berurutan.
 - **Yang terjadi** dan **yang seharusnya terjadi**.
 - **Tangkapan layar**, plus ukuran layar (HP atau laptop) dan mode terang atau gelap.
