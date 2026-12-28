@@ -26,7 +26,7 @@ class Kegiatan extends BaseController
     public function index()
     {
         $staf   = adalah_staf();
-        $status = ['dibuka' => 'Dibuka', 'penuh' => 'Penuh', 'ditutup' => 'Ditutup', 'selesai' => 'Selesai'];
+        $status = ['segera' => 'Segera dibuka', 'dibuka' => 'Dibuka', 'penuh' => 'Penuh', 'ditutup' => 'Ditutup', 'selesai' => 'Selesai'];
         $status = match (true) {
             boleh_kelola() => ['' => 'Semua', 'draft' => 'Draft'] + $status,
             $staf          => ['' => 'Semua'] + $status,
@@ -199,7 +199,7 @@ class Kegiatan extends BaseController
     {
         $data = [];
 
-        foreach (['judul', 'kategori_id', 'kuota', 'deskripsi', 'lokasi', 'tanggal_mulai', 'tanggal_selesai', 'batas_daftar', 'status'] as $kolom) {
+        foreach (['judul', 'kategori_id', 'kuota', 'deskripsi', 'lokasi', 'tanggal_mulai', 'tanggal_selesai', 'buka_daftar', 'batas_daftar', 'status'] as $kolom) {
             $nilai        = $this->request->getPost($kolom);
             $data[$kolom] = is_string($nilai) ? trim($nilai) : '';
         }
@@ -221,6 +221,7 @@ class Kegiatan extends BaseController
             'lokasi'          => 'max_length[150]',
             'tanggal_mulai'   => $tanggal,
             'tanggal_selesai' => $tanggal,
+            'buka_daftar'     => str_replace('required', 'permit_empty', $tanggal),
             'batas_daftar'    => $tanggal,
             'status'          => 'in_list[draft,terbit]',
         ];
@@ -235,9 +236,10 @@ class Kegiatan extends BaseController
             'kuota'       => array_fill_keys(['required', 'is_natural', 'less_than_equal_to'], 'Isi kuota dengan angka 0 sampai 1000.'),
             'deskripsi'       => ['max_length' => 'Deskripsi maksimal 5000 karakter.'],
             'lokasi'          => ['max_length' => 'Lokasi maksimal 150 karakter.'],
-            'tanggal_mulai'   => $isiTanggal('tanggal mulai'),
-            'tanggal_selesai' => $isiTanggal('tanggal selesai'),
-            'batas_daftar'    => $isiTanggal('batas daftar'),
+            'tanggal_mulai'   => $isiTanggal('acara mulai'),
+            'tanggal_selesai' => $isiTanggal('acara selesai'),
+            'buka_daftar'     => $isiTanggal('pendaftaran dibuka'),
+            'batas_daftar'    => $isiTanggal('pendaftaran ditutup'),
             'status'          => ['in_list' => 'Pilih status draft atau terbit.'],
         ];
 
@@ -250,8 +252,8 @@ class Kegiatan extends BaseController
 
     private function siapSimpan(array $data): array
     {
-        foreach (['tanggal_mulai', 'tanggal_selesai', 'batas_daftar'] as $kolom) {
-            $data[$kolom] = str_replace('T', ' ', $data[$kolom]) . ':00';
+        foreach (['tanggal_mulai', 'tanggal_selesai', 'buka_daftar', 'batas_daftar'] as $kolom) {
+            $data[$kolom] = $data[$kolom] === '' ? null : str_replace('T', ' ', $data[$kolom]) . ':00';
         }
 
         return $data;

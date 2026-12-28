@@ -124,6 +124,7 @@ final class PendaftaranTest extends CIUnitTestCase
     {
         $tolak = [
             $this->buatKegiatan(['kuota' => 0]),
+            $this->buatKegiatan(['buka_daftar' => $this->jam(24)]),
             $this->buatKegiatan(['batas_daftar' => $this->jam(-1)]),
             $this->buatKegiatan(['batas_daftar' => $this->jam(-3), 'tanggal_mulai' => $this->jam(-2), 'tanggal_selesai' => $this->jam(-1)]),
         ];

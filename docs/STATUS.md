@@ -44,14 +44,19 @@ v1.7 `claude/relaxed-carson-8hsomn`: hapus foto dan poster (FR-P15). Digabung ke
 - Dicoba di Apache dan Chromium: poster, foto narasumber, dokumentasi, dan foto kampus hilang dari halaman, folder, dan alamat lamanya. Halaman poster dicek di 360, 768, 1280 px dan dua mode.
 
 ## Sedang dikerjakan
-Tidak ada.
+Calon v1.8 di branch `claude/relaxed-carson-8hsomn`: tanggal pendaftaran dibuka (FR-P11, FR-P12, FR-P18). **Menunggu "oke" jonjon.**
+- Urutan wajib: pendaftaran dibuka, lalu ditutup (harus setelahnya), lalu acara mulai, lalu acara selesai. Dicek di form dan di server.
+- Tanggal dibuka boleh kosong, artinya langsung dibuka setelah terbit. Kegiatan lama tidak berubah.
+- Status baru "Segera": sudah terlihat mahasiswa, tetapi belum bisa didaftari.
+- Perlu `php spark migrate` (kolom baru `buka_daftar`). Cadangkan database dulu.
+- Dicek di Chromium pada 360, 768, 1280 px dan dua mode.
 
 ## Pertanyaan atau tugas untuk jonjon
 - Bolehkah 3 poster lama di `public/uploads/kegiatan/` dihapus? Berkasnya ada di Git. Sekarang tombol hapus menghilangkannya dari halaman, tetapi berkasnya tetap di folder.
-- Dorong tag dari laptop, karena push tag dari sesi cloud ditolak (403). Tag v1.6 terdorong dengan nama `1.6`, tanpa huruf v.
 
 ## Langkah berikutnya
 - Menunggu jawaban jonjon soal 3 poster lama dan laporan tim setelah mencoba v1.7.
+- Setelah "oke" v1.8: isi CHANGELOG, gabungkan ke `main`. Tag dibuat dan didorong dari laptop jonjon, karena dari sesi cloud ditolak (403).
 
 ## Keputusan jonjon, 28 Desember 2026
 - NIM: huruf dan angka, 8 sampai 20 karakter, otomatis huruf besar. Email bebas, labelnya "Email".

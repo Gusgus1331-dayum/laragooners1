@@ -15,8 +15,8 @@
         <p><?= lencana($item['status_turunan']) ?></p>
         <h1><?= esc($item['judul']) ?></h1>
         <dl class="fakta">
-            <dt>Mulai</dt><dd><?= tanggal($item['tanggal_mulai'], 'EEEE, d MMMM yyyy, HH.mm') ?></dd>
-            <dt>Selesai</dt><dd><?= tanggal($item['tanggal_selesai'], 'EEEE, d MMMM yyyy, HH.mm') ?></dd>
+            <dt>Acara mulai</dt><dd><?= tanggal($item['tanggal_mulai'], 'EEEE, d MMMM yyyy, HH.mm') ?></dd>
+            <dt>Acara selesai</dt><dd><?= tanggal($item['tanggal_selesai'], 'EEEE, d MMMM yyyy, HH.mm') ?></dd>
             <dt>Tempat</dt><dd><?= esc($item['lokasi'] ?: 'Belum ditentukan') ?></dd>
             <dt>Kategori</dt><dd><?= esc($item['kategori']) ?></dd>
         </dl>
@@ -26,6 +26,7 @@
             <progress max="<?= max(1, $kuota) ?>" value="<?= $terisi ?>" aria-label="Kursi terisi"></progress>
             <p><?= match ($item['status_turunan']) {
                 'dibuka'  => 'Daftar sampai ' . tanggal($item['batas_daftar'], 'EEEE, d MMMM yyyy, HH.mm'),
+                'segera'  => 'Pendaftaran dibuka ' . tanggal($item['buka_daftar'], 'EEEE, d MMMM yyyy, HH.mm'),
                 'penuh'   => 'Semua kursi sudah terisi',
                 'ditutup' => 'Pendaftaran sudah ditutup',
                 'selesai' => 'Kegiatan sudah selesai',
