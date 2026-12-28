@@ -10,7 +10,7 @@ class KegiatanModel extends Model
     protected $table         = 'kegiatan';
     protected $returnType    = 'array';
     protected $allowedFields = [
-        'judul', 'kategori_id', 'kuota', 'foto', 'deskripsi', 'lokasi',
+        'judul', 'kategori_id', 'kuota', 'poster_kartu', 'poster_flyer', 'deskripsi', 'lokasi',
         'tanggal_mulai', 'tanggal_selesai', 'batas_daftar', 'status',
     ];
     protected $useTimestamps = true;
@@ -65,6 +65,33 @@ class KegiatanModel extends Model
             'penuh'   => $this->where('batas_daftar >=', $kini)->where(self::TERISI . ' >= kegiatan.kuota', null, false),
             'dibuka'  => $this->where('batas_daftar >=', $kini)->where(self::TERISI . ' < kegiatan.kuota', null, false),
             default   => $this->where('tanggal_selesai >=', $kini),
+        };
+    }
+
+    /**
+     * Menerapkan pencarian, saringan, dan urutan dari alamat halaman. Nilai yang tidak dikenal diabaikan.
+     *
+     * @param array{cari: string, kategori: string, status: string, urut: string} $saring
+     */
+    public function saring(array $saring): static
+    {
+        if ($saring['cari'] !== '') {
+            // like() memakai `!` sebagai penanda, tetapi tidak menandai % dan _ dari pengguna.
+            $this->like('judul', strtr($saring['cari'], ['!' => '!!', '%' => '!%', '_' => '!_']));
+        }
+
+        if (ctype_digit($saring['kategori'])) {
+            $this->where('kategori_id', $saring['kategori']);
+        }
+
+        if (in_array($saring['status'], ['berjalan', 'dibuka', 'penuh', 'ditutup', 'selesai', 'draft'], true)) {
+            $this->berstatus($saring['status']);
+        }
+
+        return match ($saring['urut']) {
+            'terbaru' => $this->orderBy('kegiatan.id', 'DESC'),
+            'judul'   => $this->orderBy('judul')->orderBy('kegiatan.id'),
+            default   => $this->orderBy('tanggal_mulai')->orderBy('kegiatan.id'),
         };
     }
 

@@ -9,6 +9,29 @@ use CodeIgniter\I18n\Time;
 trait BuatKegiatan
 {
     /**
+     * Dipanggil otomatis. Poster dari tes tidak boleh masuk ke folder asli.
+     */
+    protected function setUpBuatKegiatan(): void
+    {
+        config('Portal')->folderPoster = sys_get_temp_dir() . '/poster-uji-' . bin2hex(random_bytes(6)) . '/';
+        mkdir(config('Portal')->folderPoster);
+    }
+
+    protected function tearDownBuatKegiatan(): void
+    {
+        array_map(unlink(...), $this->berkasPoster());
+        rmdir(config('Portal')->folderPoster);
+    }
+
+    /**
+     * @return list<string> Lokasi semua berkas di folder poster tes.
+     */
+    protected function berkasPoster(): array
+    {
+        return glob(config('Portal')->folderPoster . '*');
+    }
+
+    /**
      * Kegiatan terbit yang dibuka: mulai 7 hari lagi, ditutup 5 hari lagi.
      */
     protected function buatKegiatan(array $ganti = []): int

@@ -2,7 +2,6 @@
 
 namespace Tests\Feature;
 
-use App\Database\Seeds\KegiatanSeeder;
 use CodeIgniter\Test\CIUnitTestCase;
 use CodeIgniter\Test\DatabaseTestTrait;
 use CodeIgniter\Test\FeatureTestTrait;
@@ -22,7 +21,6 @@ final class TampilanTest extends CIUnitTestCase
     use FeatureTestTrait;
 
     protected $namespace;
-    protected $seed      = KegiatanSeeder::class;
 
     public function testTokenWarnaSesuaiPrd(): void
     {
@@ -39,10 +37,11 @@ final class TampilanTest extends CIUnitTestCase
 
     public function testTamuMelihatRakTanpaTombolStaf(): void
     {
+        $this->buatKegiatan();
         $hasil = $this->get('kegiatan');
 
         $hasil->assertOK();
-        $hasil->assertSee('Seminar Karier Teknologi');
+        $hasil->assertSee('Kegiatan Uji');
         $this->assertStringContainsString('class="rak', $hasil->response()->getBody());
         $this->assertStringNotContainsString('class="sidebar', $hasil->response()->getBody());
         $hasil->assertDontSee('Hapus');
@@ -50,6 +49,7 @@ final class TampilanTest extends CIUnitTestCase
 
     public function testAdminMelihatTabelDanSidebar(): void
     {
+        $this->buatKegiatan();
         $hasil = $this->actingAs($this->buatAkun('admin'))->get('kegiatan');
 
         $hasil->assertOK();

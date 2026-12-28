@@ -1,5 +1,26 @@
 # Catatan Versi
 
+## v0.6 - 28 Desember 2026
+
+Rak buku berisi poster sungguhan, dan kegiatan lebih mudah dicari.
+
+**Yang perlu dilakukan tim:**
+1. Cadangkan database: `mysqldump -u root --result-file=writable/backup/sebelum-v0.6.sql db_portal_kampus`
+2. `php spark migrate --all`
+
+### Ditambah
+- Unggah satu poster, lalu portal membuat ukuran kecil untuk daftar dan ukuran besar untuk halaman detail.
+- Daftar kegiatan 6 kartu per halaman, dengan saringan kategori, status, dan urutan.
+- Tautan untuk melihat poster ukuran penuh di halaman detail.
+
+### Diubah
+- Kegiatan yang sudah selesai disembunyikan dari daftar. Pilih status "Selesai" untuk melihatnya.
+- Poster lama tetap tampil. Unggah ulang supaya ukurannya ikut diperkecil.
+
+### Diperbaiki
+- Poster lama ikut terhapus saat diganti atau saat kegiatannya dihapus, jadi folder tidak menumpuk.
+- Mencari kata yang berisi `%` atau `_` sekarang menampilkan hasil yang benar.
+
 ## v0.5 - 28 Desember 2026
 
 Data kegiatan sekarang lengkap: deskripsi, lokasi, tanggal, dan status.

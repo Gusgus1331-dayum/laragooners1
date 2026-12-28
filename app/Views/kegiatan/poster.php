@@ -6,14 +6,14 @@
 <h1>Ganti poster</h1>
 <p><?= esc($item['judul']) ?></p>
 <?= view('partials/pesan') ?>
-<form class="wadah-form" method="post" enctype="multipart/form-data" action="<?= site_url('kegiatan/' . (int) $item['id'] . '/foto') ?>">
+<form class="wadah-form" method="post" enctype="multipart/form-data" action="<?= site_url('kegiatan/' . (int) $item['id'] . '/poster') ?>">
     <?= csrf_field() ?>
     <div class="field">
-        <label for="foto">Berkas poster</label>
-        <span class="petunjuk" id="h-foto">JPG, PNG, atau WebP. Maksimal 2 MB. Rasio 3:4 paling pas.</span>
+        <label for="poster">Berkas poster</label>
+        <span class="petunjuk" id="h-poster">JPG, PNG, atau WebP. Maksimal 2 MB. Rasio 3:4 paling pas.</span>
         <div class="unggah-info">
-            <div class="poster"><img src="<?= url_poster($item['foto']) ?>" alt="Poster saat ini" width="300" height="400"></div>
-            <input id="foto" name="foto" type="file" accept="image/jpeg,image/png,image/webp" required aria-describedby="h-foto">
+            <div class="poster"><img src="<?= url_poster($item['poster_flyer']) ?>" alt="Poster saat ini" width="300" height="400"></div>
+            <input id="poster" name="poster" type="file" accept="image/jpeg,image/png,image/webp" required aria-describedby="h-poster">
         </div>
     </div>
     <div class="baris">

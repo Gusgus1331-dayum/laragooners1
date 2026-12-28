@@ -43,11 +43,17 @@ function menu_aktif(string $path): string
 }
 
 /**
- * URL poster kegiatan, atau gambar bawaan jika belum ada.
+ * URL poster kegiatan, atau gambar bawaan jika belum ada. Poster sebelum v0.6 ada di folder `kegiatan`.
  */
 function url_poster(?string $berkas): string
 {
-    return $berkas ? base_url('uploads/kegiatan/' . rawurlencode($berkas)) : aset('poster/placeholder.svg');
+    foreach (['poster' => config('Portal')->folderPoster, 'kegiatan' => FCPATH . 'uploads/kegiatan/'] as $folder => $lokasi) {
+        if ($berkas && is_file($lokasi . $berkas)) {
+            return base_url("uploads/{$folder}/" . rawurlencode($berkas));
+        }
+    }
+
+    return aset('poster/placeholder.svg');
 }
 
 /**

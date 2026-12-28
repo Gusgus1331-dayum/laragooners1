@@ -3,6 +3,7 @@
 namespace App\Controllers;
 
 use App\Libraries\AuditLogger;
+use App\Libraries\PengolahPoster;
 use App\Models\KategoriModel;
 use App\Models\KegiatanModel;
 use CodeIgniter\Exceptions\PageNotFoundException;
@@ -20,24 +21,31 @@ class Kegiatan extends BaseController
 
     public function index()
     {
-        $kata = trim((string) $this->request->getGet('cari'));
-        $this->kegiatan->lengkap(boleh_kelola());
+        $staf   = adalah_staf();
+        $status = ['dibuka' => 'Dibuka', 'penuh' => 'Penuh', 'ditutup' => 'Ditutup', 'selesai' => 'Selesai'];
+        $status = match (true) {
+            boleh_kelola() => ['' => 'Semua', 'draft' => 'Draft'] + $status,
+            $staf          => ['' => 'Semua'] + $status,
+            default        => ['berjalan' => 'Belum selesai'] + $status,
+        };
+        $saring = [
+            'cari'     => $this->ambil('cari'),
+            'kategori' => $this->ambil('kategori'),
+            'status'   => $this->ambil('status'),
+            'urut'     => $this->ambil('urut') ?: ($staf ? 'terbaru' : 'terdekat'),
+        ];
 
-        if ($kata !== '') {
-            $this->kegiatan->like('judul', $kata);
+        // Kegiatan selesai disembunyikan dari halaman publik kecuali diminta (FR-P16).
+        if (! isset($status[$saring['status']])) {
+            $saring['status'] = array_key_first($status);
         }
 
-        if (adalah_staf()) {
-            return view('kegiatan/kelola', [
-                'kegiatan' => $this->kegiatan->orderBy('kegiatan.id', 'DESC')->paginate(20),
-                'pager'    => $this->kegiatan->pager,
-                'keyword'  => $kata,
-            ]);
-        }
-
-        return view('kegiatan/index', [
-            'kegiatan' => $this->kegiatan->orderBy('tanggal_mulai')->findAll(),
-            'keyword'  => $kata,
+        return view($staf ? 'kegiatan/kelola' : 'kegiatan/index', [
+            'kegiatan'      => $this->kegiatan->lengkap(boleh_kelola())->saring($saring)->paginate($staf ? 20 : 6),
+            'pager'         => $this->kegiatan->pager,
+            'saring'        => $saring,
+            'pilihanStatus' => $status,
+            'kategori'      => model(KategoriModel::class)->orderBy('nama')->findAll(),
         ]);
     }
 
@@ -95,16 +103,24 @@ class Kegiatan extends BaseController
 
     public function hapus(int $id)
     {
-        $this->pastikanAda($id);
+        $item = $this->pastikanAda($id);
 
         if (! $this->kegiatan->hapusJikaKosong($id)) {
             return redirect()->to(site_url('kegiatan'))
                 ->with('error', 'Kegiatan ini sudah punya pendaftar, jadi tidak bisa dihapus. Ubah statusnya menjadi draft untuk menyembunyikannya.');
         }
 
+        (new PengolahPoster())->hapus([$item['poster_kartu'], $item['poster_flyer']]);
         AuditLogger::catat('hapus kegiatan', 'kegiatan ' . $id);
 
         return redirect()->to(site_url('kegiatan'))->with('success', 'Kegiatan sudah dihapus.');
+    }
+
+    private function ambil(string $kunci): string
+    {
+        $nilai = $this->request->getGet($kunci);
+
+        return is_string($nilai) ? trim($nilai) : '';
     }
 
     private function pastikanAda(int $id): array

@@ -14,7 +14,7 @@
 <?php if ($kegiatan === []): ?>
     <div class="kosong">
         <h2>Kegiatan tidak ditemukan</h2>
-        <p><?= $keyword ? 'Coba kata kunci lain.' : 'Belum ada kegiatan.' ?></p>
+        <p>Coba kata kunci atau saringan lain.</p>
     </div>
 <?php else: ?>
     <div class="tabel-bungkus"><table>

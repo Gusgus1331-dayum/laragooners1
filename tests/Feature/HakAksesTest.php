@@ -42,14 +42,14 @@ final class HakAksesTest extends CIUnitTestCase
         return [
             ['get', 'kegiatan/tambah'],
             ['get', "kegiatan/{$this->id}/edit"],
-            ['get', "kegiatan/{$this->id}/foto"],
+            ['get', "kegiatan/{$this->id}/poster"],
             ['get', 'kategori'],
             ['post', 'kategori'],
             ['post', "kategori/{$this->idKategori()}/update"],
             ['post', "kategori/{$this->idKategori()}/hapus"],
             ['post', 'kegiatan/simpan'],
             ['post', "kegiatan/{$this->id}/update"],
-            ['post', "kegiatan/{$this->id}/foto"],
+            ['post', "kegiatan/{$this->id}/poster"],
             ['post', "kegiatan/{$this->id}/hapus"],
         ];
     }

@@ -3,6 +3,7 @@
 namespace Tests\Feature;
 
 use App\Database\Migrations\LengkapiKegiatan;
+use App\Database\Migrations\UbahFotoJadiPoster;
 use App\Models\KegiatanModel;
 use CodeIgniter\Exceptions\PageNotFoundException;
 use CodeIgniter\Test\CIUnitTestCase;
@@ -194,6 +195,7 @@ final class DataKegiatanTest extends CIUnitTestCase
     // AC-P35.4
     public function testKategoriLamaDipindahkanTanpaKehilanganBaris(): void
     {
+        (new UbahFotoJadiPoster(Database::forge('tests')))->down();
         $migrasi = new LengkapiKegiatan(Database::forge('tests'));
         $migrasi->down();
         $this->db->resetDataCache();
@@ -203,11 +205,12 @@ final class DataKegiatanTest extends CIUnitTestCase
             ['id' => 9, 'judul' => 'Tiga', 'kategori' => '', 'kuota' => 3, 'foto' => null],
         ]);
         $migrasi->up();
+        (new UbahFotoJadiPoster(Database::forge('tests')))->up();
 
-        $baris = $this->db->table('kegiatan')->select('kegiatan.id, kategori.nama, status, foto')
+        $baris = $this->db->table('kegiatan')->select('kegiatan.id, kategori.nama, status, poster_flyer')
             ->join('kategori', 'kategori.id = kategori_id')->orderBy('kegiatan.id')->get()->getResultArray();
 
-        $this->assertEquals([[4, 'draft', 'a.png'], [5, 'draft', null], [9, 'draft', null]], array_map(static fn ($b) => [$b['id'], $b['status'], $b['foto']], $baris));
+        $this->assertEquals([[4, 'draft', 'a.png'], [5, 'draft', null], [9, 'draft', null]], array_map(static fn ($b) => [$b['id'], $b['status'], $b['poster_flyer']], $baris));
         $this->assertSame($baris[0]['nama'], $baris[1]['nama']);
         $this->assertSame('Lainnya', $baris[2]['nama']);
         $this->seeNumRecords(2, 'kategori', []);

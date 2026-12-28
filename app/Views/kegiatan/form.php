@@ -71,6 +71,9 @@ $tanggal = static fn (string $kolom): string => esc(old($kolom, isset($item[$kol
     <div class="baris">
         <button class="btn" type="submit">Simpan</button>
         <a class="btn btn-tenang" href="<?= site_url('kegiatan') ?>">Batal</a>
+        <?php if (isset($item['id'])): ?>
+            <a href="<?= site_url('kegiatan/' . (int) $item['id'] . '/poster') ?>">Ganti poster</a>
+        <?php endif; ?>
     </div>
 </form>
 <?php $this->endSection() ?>

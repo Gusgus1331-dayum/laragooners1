@@ -30,8 +30,8 @@ $routes->post('kegiatan/simpan', 'Kegiatan::simpan', $kelola);
 $routes->get('kegiatan/(:num)/edit', 'Kegiatan::edit/$1', $kelola);
 $routes->post('kegiatan/(:num)/update', 'Kegiatan::perbarui/$1', $kelola);
 $routes->post('kegiatan/(:num)/hapus', 'Kegiatan::hapus/$1', $kelola);
-$routes->get('kegiatan/(:num)/foto', 'FotoKegiatan::form/$1', $kelola);
-$routes->post('kegiatan/(:num)/foto', 'FotoKegiatan::simpan/$1', $kelola);
+$routes->get('kegiatan/(:num)/poster', 'PosterKegiatan::form/$1', $kelola);
+$routes->post('kegiatan/(:num)/poster', 'PosterKegiatan::simpan/$1', $kelola);
 
 $routes->get('kategori', 'Kategori::index', $kelola);
 $routes->post('kategori', 'Kategori::simpan', $kelola);

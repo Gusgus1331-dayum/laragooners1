@@ -6,8 +6,10 @@
 <?= view('partials/pesan') ?>
 <div class="detail">
     <div class="detail-poster"><div class="poster">
-        <img src="<?= url_poster($item['foto']) ?>" alt="Poster <?= esc($item['judul'], 'attr') ?>" width="300" height="400">
-    </div></div>
+        <img src="<?= url_poster($item['poster_flyer']) ?>" alt="Poster <?= esc($item['judul'], 'attr') ?>" width="300" height="400">
+    </div>
+    <?php if ($item['poster_flyer']): ?><p class="jarak-atas"><a href="<?= url_poster($item['poster_flyer']) ?>">Lihat poster ukuran penuh</a></p><?php endif; ?>
+    </div>
     <div>
         <p><?= lencana($item['status_turunan']) ?></p>
         <h1><?= esc($item['judul']) ?></h1>
@@ -25,7 +27,7 @@
         <?php if (boleh_kelola()): ?>
             <div class="baris">
                 <a class="btn" href="<?= site_url('kegiatan/' . (int) $item['id'] . '/edit') ?>">Ubah kegiatan</a>
-                <a class="btn btn-tenang" href="<?= site_url('kegiatan/' . (int) $item['id'] . '/foto') ?>">Ganti poster</a>
+                <a class="btn btn-tenang" href="<?= site_url('kegiatan/' . (int) $item['id'] . '/poster') ?>">Ganti poster</a>
             </div>
         <?php endif; ?>
         <?php if ($item['deskripsi']): ?>

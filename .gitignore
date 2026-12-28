@@ -127,3 +127,7 @@ _modules/*
 
 /results/
 /phpunit.xml
+
+# Poster unggahan
+/public/uploads/poster/*
+!/public/uploads/poster/index.html
