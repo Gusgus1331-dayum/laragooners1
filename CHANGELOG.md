@@ -1,5 +1,63 @@
 # Catatan Versi
 
+## v1.4 - 28 Desember 2026
+
+Superadmin bisa melihat siapa melakukan apa. Dengan ini Fase 3 lengkap.
+
+Tim tidak perlu menjalankan perintah tambahan untuk versi ini.
+
+### Ditambah
+- Halaman Log aktivitas, hanya untuk superadmin. Bisa disaring menurut pengguna, aksi, dan tanggal. Kata sandi tidak pernah dicatat.
+- Pemeriksaan otomatis yang memastikan akun pemantau tidak punya jalan untuk mengubah data kegiatan atau akun orang lain.
+
+### Diperbaiki
+- Foto berukuran sangat besar dari HP tidak lagi berisiko gagal diproses karena batas memori PHP.
+
+## v1.3 - 28 Desember 2026
+
+Staf bisa mengunduh laporan dan rekap kegiatan.
+
+Tim tidak perlu menjalankan perintah tambahan untuk versi ini.
+
+### Ditambah
+- Laporan PDF per kegiatan: identitas, jumlah peserta, deskripsi, narasumber, catatan acara, dan paling banyak 12 foto. Diberi tanda DRAF selama kegiatan belum selesai.
+- Halaman Rekap untuk admin, superadmin, dan pemantau: jumlah terdaftar, batal, dan hadir per kegiatan.
+- Ekspor CSV untuk rekap kegiatan dan daftar peserta. Berkasnya bisa dibuka di Excel. Daftar peserta memuat nama, NIM, status, dan hadir, tanpa email.
+- Riwayat kegiatan per mahasiswa, dibuka dari halaman Mahasiswa. Pemantau tidak bisa membukanya.
+- Setiap unduhan laporan dan ekspor CSV tercatat di log.
+
+## v1.2 - 28 Desember 2026
+
+Halaman kegiatan bisa memuat narasumber, foto acara, dan catatan acara.
+
+**Yang perlu dilakukan tim:**
+1. Cadangkan database: `mysqldump -u root --result-file=writable/backup/sebelum-v1.2.sql db_portal_kampus`
+2. `php spark migrate --all`
+
+### Ditambah
+- Narasumber per kegiatan dengan jabatan dan foto yang boleh dikosongkan. Terlihat oleh semua orang.
+- Galeri dokumentasi, paling banyak 30 foto per kegiatan. Hanya untuk pengguna yang sudah masuk.
+- Catatan acara yang diisi dari halaman detail. Hanya untuk pengguna yang sudah masuk.
+- Peringatan sebelum mengunggah jika foto terlalu besar atau terlalu banyak.
+
+### Diubah
+- Menghapus kegiatan juga menghapus foto narasumber dan dokumentasinya. Kegiatan yang punya pendaftar tetap tidak bisa dihapus.
+
+## v1.1 - 28 Desember 2026
+
+Peserta yang hadir bisa mengunduh sertifikat.
+
+**Yang perlu dilakukan tim:**
+1. Cadangkan database: `mysqldump -u root --result-file=writable/backup/sebelum-v1.1.sql db_portal_kampus`
+2. `composer install` (ada tambahan pembuat PDF, dompdf)
+3. `php spark migrate --all`
+
+### Ditambah
+- Tombol Hadir dan Tidak hadir di daftar pendaftar, terbuka setelah kegiatan mulai. Hanya untuk admin dan superadmin.
+- Sertifikat PDF di tab Sertifikat pada halaman Kegiatan Saya. Muncul setelah kegiatan selesai dan peserta ditandai hadir.
+- Setiap sertifikat punya nomor unik yang tidak berubah. Jika tanda hadir dibatalkan, sertifikat dicabut. Jika ditandai hadir lagi, nomor lamanya aktif kembali.
+- Kegiatan contoh sekarang memuat satu pendaftaran mahasiswa demo, supaya tanda hadir dan sertifikat bisa langsung dicoba.
+
 ## v1.0.1 - 28 Desember 2026
 
 **Yang perlu dilakukan tim:** cadangkan database, lalu `php spark migrate --all`.

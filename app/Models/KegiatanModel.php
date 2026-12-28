@@ -11,7 +11,7 @@ class KegiatanModel extends Model
     protected $returnType    = 'array';
     protected $allowedFields = [
         'judul', 'kategori_id', 'kuota', 'poster_kartu', 'poster_flyer', 'deskripsi', 'lokasi',
-        'tanggal_mulai', 'tanggal_selesai', 'batas_daftar', 'status',
+        'tanggal_mulai', 'tanggal_selesai', 'batas_daftar', 'status', 'catatan_acara',
     ];
     protected $useTimestamps = true;
     protected $afterFind     = ['isiStatusTurunan'];
@@ -47,7 +47,7 @@ class KegiatanModel extends Model
     public function diikuti(int $userId): array
     {
         return $this->lengkap(true)
-            ->select('pendaftaran.status AS status_daftar, pendaftaran.hadir')
+            ->select('pendaftaran.id AS pendaftaran_id, pendaftaran.status AS status_daftar, pendaftaran.hadir')
             ->join('pendaftaran', 'pendaftaran.kegiatan_id = kegiatan.id')
             ->where('pendaftaran.user_id', $userId)
             ->orderBy('tanggal_mulai')
@@ -171,6 +171,37 @@ class KegiatanModel extends Model
         $this->db->transComplete();
 
         return true;
+    }
+
+    /**
+     * Kegiatan beserta jumlah `batal` dan `hadir`, terbaru lebih dulu (FR-P30).
+     */
+    public function rekap(bool $denganDraft): static
+    {
+        $hitung = "(SELECT COUNT(*) FROM pendaftaran p WHERE p.kegiatan_id = kegiatan.id AND p.status = '%s'%s)";
+
+        return $this->lengkap($denganDraft)
+            ->select(sprintf($hitung, 'batal', '') . ' AS batal', false)
+            ->select(sprintf($hitung, 'terdaftar', ' AND p.hadir = 1') . ' AS hadir', false)
+            ->orderBy('tanggal_mulai', 'DESC')
+            ->orderBy('kegiatan.id', 'DESC');
+    }
+
+    /**
+     * @return array{kegiatan: int, terdaftar: int, batal: int, hadir: int}
+     */
+    public function totalRekap(bool $denganDraft): array
+    {
+        $builder = $this->db->table('kegiatan k')
+            ->select("COUNT(DISTINCT k.id) AS kegiatan, SUM(p.status <=> 'terdaftar') AS terdaftar, SUM(p.status <=> 'batal') AS batal,
+                SUM(p.status <=> 'terdaftar' AND p.hadir <=> 1) AS hadir", false)
+            ->join('pendaftaran p', 'p.kegiatan_id = k.id', 'left');
+
+        if (! $denganDraft) {
+            $builder->where('k.status', 'terbit');
+        }
+
+        return array_map(intval(...), $builder->get()->getRowArray());
     }
 
     /**

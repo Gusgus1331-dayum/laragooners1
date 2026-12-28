@@ -2,12 +2,13 @@
 
 namespace Tests\Feature;
 
-use App\Libraries\PengolahPoster;
+use App\Libraries\PengolahGambar;
 use CodeIgniter\Test\CIUnitTestCase;
 use CodeIgniter\Test\DatabaseTestTrait;
 use CodeIgniter\Test\FeatureTestTrait;
 use Tests\Support\Traits\BuatAkun;
 use Tests\Support\Traits\BuatKegiatan;
+use Tests\Support\Traits\UnggahGambar;
 
 /**
  * FR-P15, AC-P13.4, dan NFR-P04.
@@ -20,41 +21,16 @@ final class PosterTest extends CIUnitTestCase
     use BuatKegiatan;
     use DatabaseTestTrait;
     use FeatureTestTrait;
+    use UnggahGambar;
 
     protected $namespace;
 
-    private string $sementara;
     private int $id;
 
     protected function setUp(): void
     {
         parent::setUp();
-        $this->sementara = sys_get_temp_dir() . '/unggah-uji-' . bin2hex(random_bytes(4));
-        mkdir($this->sementara);
         $this->id = $this->buatKegiatan();
-    }
-
-    protected function tearDown(): void
-    {
-        service('superglobals')->setFilesArray([]);
-        array_map(unlink(...), glob($this->sementara . '/*'));
-        rmdir($this->sementara);
-        parent::tearDown();
-    }
-
-    private function gambar(string $nama, int $lebar = 1600, int $tinggi = 2000): string
-    {
-        $gambar = imagecreatetruecolor($lebar, $tinggi);
-        imagefilledrectangle($gambar, 0, 0, intdiv($lebar, 2), $tinggi, 0xB83B5E);
-        $berkas = $this->sementara . '/' . $nama;
-
-        match (pathinfo($nama, PATHINFO_EXTENSION)) {
-            'png'   => imagepng($gambar, $berkas),
-            'webp'  => imagewebp($gambar, $berkas),
-            default => imagejpeg($gambar, $berkas),
-        };
-
-        return $berkas;
     }
 
     private function unggah(string $berkas, ?string $namaAsli = null, int $galat = UPLOAD_ERR_OK)
@@ -165,7 +141,7 @@ final class PosterTest extends CIUnitTestCase
         $berkas = $this->sementara . '/aman.txt';
         file_put_contents($berkas, 'x');
 
-        (new PengolahPoster())->hapus(['../' . basename($this->sementara) . '/aman.txt', '..', '', null]);
+        PengolahGambar::poster()->hapus(['../' . basename($this->sementara) . '/aman.txt', '..', '', null]);
         $this->assertFileExists($berkas);
     }
 }

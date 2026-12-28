@@ -3,7 +3,7 @@
 namespace App\Controllers;
 
 use App\Libraries\AuditLogger;
-use App\Libraries\PengolahPoster;
+use App\Libraries\PengolahGambar;
 use App\Models\KegiatanModel;
 use CodeIgniter\Exceptions\PageNotFoundException;
 use Throwable;
@@ -19,17 +19,14 @@ class PosterKegiatan extends BaseController
     {
         $item  = $this->temukan($id);
         $rules = [
-            // Batas 5000 px menjaga memori, karena gambar kecil di disk bisa sangat besar saat dibuka.
-            'poster' => 'uploaded[poster]|max_size[poster,2048]|is_image[poster]'
-                . '|mime_in[poster,image/jpeg,image/png,image/webp]|ext_in[poster,jpg,jpeg,png,webp]'
-                . '|max_dims[poster,5000,5000]',
+            'poster' => 'uploaded[poster]|' . PengolahGambar::aturan('poster'),
         ];
 
         if (! $this->validateData([], $rules)) {
             return redirect()->back()->with('errors', $this->validator->getErrors());
         }
 
-        $pengolah = new PengolahPoster();
+        $pengolah = PengolahGambar::poster();
         $baru     = [];
 
         try {

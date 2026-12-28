@@ -29,6 +29,7 @@ $routes->post('profil', 'Profil::simpan', $login);
 $routes->post('profil/password', 'Profil::password', $login);
 
 $routes->get('mahasiswa', 'Mahasiswa::index', $kelola);
+$routes->get('mahasiswa/(:num)', 'Mahasiswa::riwayat/$1', $kelola);
 $routes->post('mahasiswa/(:num)/reset-password', 'Mahasiswa::resetPassword/$1', $kelola);
 $routes->post('mahasiswa/(:num)/status', 'Mahasiswa::status/$1', $kelola);
 
@@ -47,7 +48,22 @@ $routes->post('kegiatan/(:num)/batal', 'Pendaftaran::batal/$1', $siswa);
 $routes->post('kegiatan/(:num)/favorit', 'Favorit::balik/$1', $siswa);
 $routes->get('favorit', 'Favorit::index', $siswa);
 $routes->get('kegiatan-saya', 'Pendaftaran::milikSaya', $siswa);
+$routes->get('log', 'LogAktivitas::index', $super);
+$routes->get('rekap', 'Rekap::index', $staf);
+$routes->get('rekap/([a-z]+)\.csv', 'Rekap::csv/$1', $staf);
+$routes->get('kegiatan/(:num)/laporan', 'Rekap::laporan/$1', $staf);
+$routes->get('sertifikat/(:num)', 'Sertifikat::unduh/$1', $siswa);
+$routes->post('pendaftaran/(:num)/hadir', 'Pendaftaran::hadir/$1', $kelola);
 $routes->get('kegiatan/(:num)/pendaftar', 'Pendaftaran::pendaftar/$1', $staf);
+
+$routes->post('kegiatan/(:num)/catatan', 'Kegiatan::catatan/$1', $kelola);
+$routes->get('kegiatan/(:num)/narasumber', 'Narasumber::index/$1', $kelola);
+$routes->post('kegiatan/(:num)/narasumber', 'Narasumber::simpan/$1', $kelola);
+$routes->post('narasumber/(:num)/hapus', 'Narasumber::hapus/$1', $kelola);
+$routes->get('kegiatan/(:num)/dokumentasi', 'Dokumentasi::index/$1', $login);
+$routes->post('kegiatan/(:num)/dokumentasi', 'Dokumentasi::simpan/$1', $kelola);
+$routes->get('dokumentasi/(:num)/(thumb|full)', 'Dokumentasi::gambar/$1/$2', $login);
+$routes->post('dokumentasi/(:num)/hapus', 'Dokumentasi::hapus/$1', $kelola);
 
 $routes->get('kegiatan/tambah', 'Kegiatan::tambah', $kelola);
 $routes->post('kegiatan/simpan', 'Kegiatan::simpan', $kelola);

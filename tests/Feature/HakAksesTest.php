@@ -45,8 +45,16 @@ final class HakAksesTest extends CIUnitTestCase
             ['get', "kegiatan/{$this->id}/poster"],
             ['get', 'kategori'],
             ['get', 'mahasiswa'],
+            ['get', 'mahasiswa/1'],
             ['post', 'mahasiswa/1/reset-password'],
             ['post', 'mahasiswa/1/status'],
+            ['post', 'pendaftaran/1/hadir'],
+            ['post', "kegiatan/{$this->id}/catatan"],
+            ['get', "kegiatan/{$this->id}/narasumber"],
+            ['post', "kegiatan/{$this->id}/narasumber"],
+            ['post', 'narasumber/1/hapus'],
+            ['post', "kegiatan/{$this->id}/dokumentasi"],
+            ['post', 'dokumentasi/1/hapus'],
             ['post', 'kategori'],
             ['post', "kategori/{$this->idKategori()}/update"],
             ['post', "kategori/{$this->idKategori()}/hapus"],
@@ -81,8 +89,8 @@ final class HakAksesTest extends CIUnitTestCase
     // AC-P18.5, AC-P20.2, AC-P29.1
     public function testRuteMahasiswaDanRutePendaftar(): void
     {
-        $siswa = [['get', 'favorit'], ['get', 'kegiatan-saya'], ['post', "kegiatan/{$this->id}/daftar"], ['post', "kegiatan/{$this->id}/batal"], ['post', "kegiatan/{$this->id}/favorit"]];
-        $staf  = [['get', "kegiatan/{$this->id}/pendaftar"]];
+        $siswa = [['get', 'favorit'], ['get', 'kegiatan-saya'], ['get', 'sertifikat/1'], ['post', "kegiatan/{$this->id}/daftar"], ['post', "kegiatan/{$this->id}/batal"], ['post', "kegiatan/{$this->id}/favorit"]];
+        $staf  = [['get', "kegiatan/{$this->id}/pendaftar"], ['get', 'rekap'], ['get', 'rekap/kegiatan.csv'], ['get', "kegiatan/{$this->id}/laporan"]];
 
         foreach ([...$siswa, ...$staf] as [$metode, $url]) {
             $this->buka($metode, $url)->assertRedirectTo(site_url('login'));
@@ -96,7 +104,9 @@ final class HakAksesTest extends CIUnitTestCase
             }
 
             if ($role !== 'mahasiswa') {
-                $this->get($staf[0][1])->assertOK();
+                foreach ($staf as [, $url]) {
+                    $this->get($url)->assertOK();
+                }
             }
             auth()->logout();
         }
@@ -108,7 +118,7 @@ final class HakAksesTest extends CIUnitTestCase
     // AC-P08.1
     public function testAkunStafHanyaUntukSuperadmin(): void
     {
-        $rute = [['get', 'akun-staf'], ['post', 'akun-staf'], ['post', 'akun-staf/1/reset-password'], ['post', 'akun-staf/1/status']];
+        $rute = [['get', 'log'], ['get', 'akun-staf'], ['post', 'akun-staf'], ['post', 'akun-staf/1/reset-password'], ['post', 'akun-staf/1/status']];
 
         foreach (['', 'mahasiswa', 'pemantau', 'admin'] as $role) {
             if ($role !== '') {
@@ -124,6 +134,7 @@ final class HakAksesTest extends CIUnitTestCase
 
         $this->actingAs($this->buatAkun('superadmin'));
         $this->get('akun-staf')->assertOK();
+        $this->get('log')->assertOK();
     }
 
     // AC-P07.3

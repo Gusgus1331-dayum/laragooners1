@@ -3,8 +3,17 @@
 
 <?php $this->section('konten') ?>
 <?= view('kegiatan/_remah', ['halaman' => 'Pendaftar']) ?>
-<h1>Pendaftar: <?= esc($item['judul']) ?></h1>
-<p class="muted"><?= (int) $item['terisi'] ?> dari <?= (int) $item['kuota'] ?> kursi terisi.</p>
+<div class="baris-sebar">
+    <h1>Pendaftar: <?= esc($item['judul']) ?></h1>
+    <div class="baris">
+        <a class="btn btn-tenang" href="<?= site_url('rekap/peserta.csv?kegiatan=' . (int) $item['id']) ?>">Ekspor CSV</a>
+        <a class="btn btn-tenang" href="<?= site_url('kegiatan/' . (int) $item['id'] . '/laporan') ?>">Laporan PDF</a>
+    </div>
+</div>
+<p class="muted"><?= (int) $item['terisi'] ?> dari <?= (int) $item['kuota'] ?> kursi terisi. <?= $hadir ?> sudah ditandai hadir.</p>
+<?= view('partials/pesan') ?>
+<?php $tandai = boleh_kelola() && App\Models\PendaftaranModel::bisaTandaiHadir($item); ?>
+<?php if (boleh_kelola() && ! $tandai): ?><p class="muted">Kehadiran bisa ditandai setelah kegiatan mulai.</p><?php endif; ?>
 <?php if ($pendaftar === []): ?>
     <div class="kosong"><h2>Belum ada pendaftar</h2><p>Mahasiswa yang mendaftar akan muncul di sini.</p></div>
 <?php else: ?>
@@ -16,15 +25,31 @@
             <th scope="col">Email</th>
             <th scope="col">Daftar pada</th>
             <th scope="col">Status</th>
+            <?php if ($tandai): ?><th scope="col">Aksi</th><?php endif; ?>
         </tr></thead>
         <tbody>
             <?php foreach ($pendaftar as $orang): ?>
-                <tr>
+                <tr id="pendaftar-<?= (int) $orang['id'] ?>">
                     <th scope="row"><?= esc($orang['nama']) ?></th>
                     <td data-label="NIM"><?= esc($orang['nim'] ?? '-') ?></td>
                     <td data-label="Email" class="patah"><?= esc($orang['email'] ?? '-') ?></td>
                     <td data-label="Daftar pada"><?= tanggal($orang['waktu_daftar'], 'd MMM yyyy, HH.mm') ?></td>
                     <td data-label="Status"><?= lencana_daftar($orang['status'], $orang['hadir']) ?></td>
+                    <?php if ($tandai): ?>
+                        <td data-label="Aksi">
+                            <?php if ($orang['status'] === 'terdaftar'): ?>
+                                <form method="post" class="aksi-sel" action="<?= site_url('pendaftaran/' . (int) $orang['id'] . '/hadir') ?>">
+                                    <?= csrf_field() ?>
+                                    <?php if ($orang['hadir'] !== '1'): ?>
+                                        <button class="btn btn-kecil" name="hadir" value="1" aria-label="Tandai <?= esc($orang['nama'], 'attr') ?> hadir">Hadir</button>
+                                    <?php endif; ?>
+                                    <?php if ($orang['hadir'] !== '0'): ?>
+                                        <button class="btn btn-tenang btn-kecil" name="hadir" value="0" aria-label="Tandai <?= esc($orang['nama'], 'attr') ?> tidak hadir">Tidak hadir</button>
+                                    <?php endif; ?>
+                                </form>
+                            <?php endif; ?>
+                        </td>
+                    <?php endif; ?>
                 </tr>
             <?php endforeach; ?>
         </tbody>

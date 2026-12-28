@@ -255,7 +255,7 @@ a:hover { text-decoration-color: var(--ink); }
 .btn-bahaya:hover { background: #862925; border-color: #862925; }
 .btn-di-navy { background: var(--on-navy); color: var(--navy); border-color: var(--on-navy); }
 .btn-di-navy:hover { background: transparent; color: var(--on-navy); }
-.btn-kecil { min-block-size: 2.25rem; padding: var(--s1) var(--s3); font-size: .9375rem; }
+.btn-kecil { white-space: nowrap; min-block-size: 2.25rem; padding: var(--s1) var(--s3); font-size: .9375rem; }
 .btn-penuh { inline-size: 100%; }
 .btn[disabled], .btn[aria-disabled="true"] { opacity: .5; cursor: not-allowed; }
 .btn[disabled]:hover { background: var(--rose); }
@@ -484,7 +484,7 @@ progress.kuota::-moz-progress-bar { background: var(--ink); }
 
 .sertifikat { display: flex; flex-wrap: wrap; gap: var(--s4); align-items: center; justify-content: space-between; background: var(--cream-card); border: 1px solid var(--line); border-radius: var(--radius); padding: var(--s4); }
 .sertifikat + .sertifikat { margin-block-start: var(--s3); }
-.sertifikat h3 { margin: 0 0 var(--s1); font-size: 1.0625rem; }
+.sertifikat :is(h2, h3) { margin: 0 0 var(--s1); font-size: 1.0625rem; }
 .sertifikat p { margin: 0; }
 
 /* ---------- 6. SPESIMEN (khusus index.html) ---------- */
@@ -589,3 +589,16 @@ td.patah { min-inline-size: 11rem; }
 .jarak-atas-besar { margin-block-start: var(--s7); }
 .sandi-sementara { font-family: ui-monospace, Consolas, monospace; font-size: 1.25rem; font-weight: 700; letter-spacing: .04em; user-select: all; }
 .konten-staf .wadah-form, .halaman > .wadah-form { inline-size: min(100%, 44rem); }
+tr[id] { scroll-margin-block-start: calc(var(--nav-h) + var(--s4)); }
+.narasumber, .galeri { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s4); }
+.narasumber li { display: flex; gap: var(--s4); align-items: center; }
+.narasumber li > div { flex: 1; min-inline-size: 0; overflow-wrap: anywhere; }
+.narasumber p { margin: 0; }
+.narasumber img { inline-size: 4rem; block-size: 4rem; object-fit: cover; border-radius: var(--radius); flex: none; }
+.galeri { grid-template-columns: repeat(auto-fill, minmax(min(100%, 9rem), 1fr)); }
+.galeri a { display: block; }
+.galeri img { display: block; inline-size: 100%; block-size: auto; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--radius); background: var(--cream-card); }
+.galeri p { margin: var(--s2) 0 0; overflow-wrap: anywhere; }
+.galeri .btn { margin-block-start: var(--s2); }
+.detail .baris + .baris { margin-block-start: var(--s4); }
+.sebaris { white-space: nowrap; }

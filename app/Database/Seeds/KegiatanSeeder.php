@@ -2,9 +2,11 @@
 
 namespace App\Database\Seeds;
 
-use App\Libraries\PengolahPoster;
+use App\Libraries\PengolahGambar;
 use App\Models\KategoriModel;
 use App\Models\KegiatanModel;
+use App\Models\PendaftaranModel;
+use App\Models\UserModel;
 use CodeIgniter\Database\Seeder;
 use CodeIgniter\I18n\Time;
 
@@ -48,7 +50,29 @@ class KegiatanSeeder extends Seeder
                 'tanggal_selesai' => $mulai->addHours(3)->toDateTimeString(),
                 'batas_daftar'    => $mulai->subDays(2)->toDateTimeString(),
                 'status'          => $status,
-            ] + ($poster ? (new PengolahPoster())->buat(__DIR__ . "/poster/{$poster}.webp") : []));
+            ] + ($poster ? PengolahGambar::poster()->buat(__DIR__ . "/poster/{$poster}.webp") : []));
         }
+
+        $this->daftarkanMahasiswaDemo();
+    }
+
+    /**
+     * Mahasiswa demo ikut satu kegiatan yang sudah lewat, supaya tanda hadir dan sertifikat langsung bisa dicoba.
+     */
+    private function daftarkanMahasiswaDemo(): void
+    {
+        $user     = model(UserModel::class)->findByCredentials(['email' => 'viewer@kelas.test']);
+        $kegiatan = model(KegiatanModel::class)->where('judul', 'Kunjungan Industri Perangkat Lunak')->first();
+
+        if ($user === null || $kegiatan === null || model(PendaftaranModel::class)->cari($user->id, (int) $kegiatan['id']) !== null) {
+            return;
+        }
+
+        model(PendaftaranModel::class)->insert([
+            'user_id'      => $user->id,
+            'kegiatan_id'  => $kegiatan['id'],
+            'status'       => 'terdaftar',
+            'waktu_daftar' => $kegiatan['batas_daftar'],
+        ]);
     }
 }

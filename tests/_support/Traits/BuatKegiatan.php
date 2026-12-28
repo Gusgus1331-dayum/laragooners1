@@ -13,14 +13,20 @@ trait BuatKegiatan
      */
     protected function setUpBuatKegiatan(): void
     {
-        config('Portal')->folderPoster = sys_get_temp_dir() . '/poster-uji-' . bin2hex(random_bytes(6)) . '/';
-        mkdir(config('Portal')->folderPoster);
+        $folder = sys_get_temp_dir() . '/portal-uji-' . bin2hex(random_bytes(6));
+
+        foreach (['Poster', 'Narasumber', 'Dokumentasi'] as $jenis) {
+            config('Portal')->{'folder' . $jenis} = "{$folder}/{$jenis}/";
+            mkdir("{$folder}/{$jenis}", 0777, true);
+        }
     }
 
     protected function tearDownBuatKegiatan(): void
     {
-        array_map(unlink(...), $this->berkasPoster());
-        rmdir(config('Portal')->folderPoster);
+        helper('filesystem');
+        $folder = dirname(config('Portal')->folderPoster);
+        delete_files($folder, true, false, true);
+        rmdir($folder);
     }
 
     /**
@@ -87,5 +93,13 @@ trait BuatKegiatan
         ]);
 
         return $this->db->insertID();
+    }
+
+    /**
+     * Kegiatan yang selesai satu jam lalu.
+     */
+    protected function buatKegiatanSelesai(array $ganti = []): int
+    {
+        return $this->buatKegiatan($ganti + ['batas_daftar' => $this->jam(-9), 'tanggal_mulai' => $this->jam(-8), 'tanggal_selesai' => $this->jam(-1)]);
     }
 }

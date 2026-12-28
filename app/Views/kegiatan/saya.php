@@ -34,7 +34,18 @@
             <?php endif; ?>
         </div></div>
         <div role="tabpanel" id="p-sertifikat" aria-labelledby="t3" tabindex="0" hidden><div class="tabpanel-isi">
-            <div class="kosong"><h2>Belum ada sertifikat</h2><p>Sertifikat terbit setelah kegiatan selesai dan panitia menandai kamu hadir.</p></div>
+            <?php foreach ($sertifikat as $item): ?>
+                <article class="sertifikat">
+                    <div>
+                        <h2><?= esc($item['judul']) ?></h2>
+                        <p class="muted"><?= rentang_tanggal($item['tanggal_mulai'], $item['tanggal_selesai']) ?></p>
+                    </div>
+                    <a class="btn btn-kecil" href="<?= site_url('sertifikat/' . (int) $item['pendaftaran_id']) ?>" aria-label="Unduh sertifikat <?= esc($item['judul'], 'attr') ?>">Unduh PDF</a>
+                </article>
+            <?php endforeach; ?>
+            <?php if ($sertifikat === []): ?>
+                <div class="kosong"><h2>Belum ada sertifikat</h2><p>Sertifikat terbit setelah kegiatan selesai dan panitia menandai kamu hadir.</p></div>
+            <?php endif; ?>
         </div></div>
     </div>
     <?= view('kegiatan/_dialog_batal') ?>

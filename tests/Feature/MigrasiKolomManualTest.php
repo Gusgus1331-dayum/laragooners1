@@ -17,7 +17,7 @@ final class MigrasiKolomManualTest extends CIUnitTestCase
 
     protected $namespace;
 
-    private const URUTAN = ['125000_AmankanKolomManual', '130000_LengkapiKegiatan', '140000_UbahFotoJadiPoster', '150000_CreateFavorit', '160000_SalinKolomManual'];
+    private const URUTAN = ['125000_AmankanKolomManual', '130000_LengkapiKegiatan', '140000_UbahFotoJadiPoster', '150000_CreateFavorit', '160000_SalinKolomManual', '170000_CreateSertifikat', '180000_CreateIsiAcara'];
 
     private function jalankan(string $arah, array $urutan): void
     {
@@ -36,10 +36,12 @@ final class MigrasiKolomManualTest extends CIUnitTestCase
 
     protected function tearDown(): void
     {
-        $this->db->query('DROP TABLE IF EXISTS pendaftaran');
         $this->db->resetDataCache();
 
+        // Tes yang menghentikan migrasi meninggalkan tabel tiruan.
         if (! $this->db->fieldExists('kategori_id', 'kegiatan')) {
+            $this->db->query('DROP TABLE pendaftaran');
+            $this->db->resetDataCache();
             $this->jalankan('up', self::URUTAN);
         }
         parent::tearDown();

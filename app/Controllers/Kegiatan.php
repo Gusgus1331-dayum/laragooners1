@@ -3,9 +3,11 @@
 namespace App\Controllers;
 
 use App\Libraries\AuditLogger;
-use App\Libraries\PengolahPoster;
+use App\Libraries\PengolahGambar;
+use App\Models\DokumentasiModel;
 use App\Models\KategoriModel;
 use App\Models\KegiatanModel;
+use App\Models\NarasumberModel;
 use App\Models\PendaftaranModel;
 use CodeIgniter\Exceptions\PageNotFoundException;
 
@@ -67,6 +69,7 @@ class Kegiatan extends BaseController
 
         return view('kegiatan/detail', [
             'item'      => $this->pastikanAda($id),
+            'narasumber' => model(NarasumberModel::class)->milik($id),
             'terdaftar' => $siswa && (model(PendaftaranModel::class)->cari(auth()->id(), $id)['status'] ?? '') === 'terdaftar',
         ]);
     }
@@ -118,16 +121,38 @@ class Kegiatan extends BaseController
         return redirect()->to(site_url('kegiatan'))->with('success', 'Perubahan kegiatan sudah disimpan.');
     }
 
+    /**
+     * Catatan acara diisi dari halaman detail (FR-P25).
+     */
+    public function catatan(int $id)
+    {
+        $this->pastikanAda($id);
+        $data = ['catatan_acara' => trim((string) $this->request->getPost('catatan_acara'))];
+
+        if (! $this->validateData($data, ['catatan_acara' => 'max_length[10000]'], ['catatan_acara' => ['max_length' => 'Catatan acara maksimal 10.000 karakter.']])) {
+            return redirect()->to(site_url('kegiatan/' . $id))->withInput()->with('errors', $this->validator->getErrors());
+        }
+
+        $this->kegiatan->update($id, $data);
+        AuditLogger::catat('ubah catatan acara', 'kegiatan ' . $id);
+
+        return redirect()->to(site_url('kegiatan/' . $id))->with('success', 'Catatan acara sudah disimpan.');
+    }
+
     public function hapus(int $id)
     {
-        $item = $this->pastikanAda($id);
+        $item       = $this->pastikanAda($id);
+        $narasumber = model(NarasumberModel::class)->milik($id);
+        $foto       = model(DokumentasiModel::class)->milik($id);
 
         if (! $this->kegiatan->hapusJikaKosong($id)) {
             return redirect()->to(site_url('kegiatan'))
                 ->with('error', 'Kegiatan ini sudah punya pendaftar, jadi tidak bisa dihapus. Ubah statusnya menjadi draft untuk menyembunyikannya.');
         }
 
-        (new PengolahPoster())->hapus([$item['poster_kartu'], $item['poster_flyer']]);
+        PengolahGambar::poster()->hapus([$item['poster_kartu'], $item['poster_flyer']]);
+        PengolahGambar::narasumber()->hapus(array_column($narasumber, 'foto'));
+        PengolahGambar::dokumentasi()->hapus([...array_column($foto, 'berkas'), ...array_column($foto, 'thumbnail')]);
         AuditLogger::catat('hapus kegiatan', 'kegiatan ' . $id);
 
         return redirect()->to(site_url('kegiatan'))->with('success', 'Kegiatan sudah dihapus.');

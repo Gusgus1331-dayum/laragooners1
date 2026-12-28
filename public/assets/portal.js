@@ -98,6 +98,20 @@
     d.addEventListener('click', e => { if (e.target === d) d.close(); });
   });
 
+  /* Batas unggah dicek sebelum dikirim, karena server PHP membuang kiriman yang terlalu besar tanpa pesan. */
+  document.querySelectorAll('input[data-maks-satu]').forEach(el => {
+    el.addEventListener('change', () => {
+      const { maksSatu, maksJumlah, maksTotal } = el.dataset;
+      const ukuran = [...el.files].map(f => f.size);
+      const total = ukuran.reduce((a, b) => a + b, 0);
+      el.setCustomValidity(
+        ukuran.some(u => u > maksSatu) ? 'Ada foto yang lebih dari 2 MB. Pilih foto yang lebih kecil.'
+          : maksJumlah && ukuran.length > maksJumlah ? `Pilih paling banyak ${maksJumlah} foto.`
+          : +maksTotal && total > maksTotal * .95 ? 'Ukuran semua foto terlalu besar. Unggah sebagian dulu.' : '');
+      el.reportValidity();
+    });
+  });
+
   /* 5. Galat form: aria-invalid selaras dengan :user-invalid, satu live region sopan. */
   const live = document.createElement('div');
   live.setAttribute('role', 'status');

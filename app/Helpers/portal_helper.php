@@ -104,6 +104,17 @@ function menu_staf(): array
 {
     return ['dashboard' => 'Dashboard', 'kegiatan' => 'Kegiatan']
         + (boleh_kelola() ? ['kategori' => 'Kategori', 'mahasiswa' => 'Mahasiswa'] : [])
-        + (peran() === 'superadmin' ? ['akun-staf' => 'Akun staf'] : [])
-        + ['kegiatan/statistik' => 'Statistik', 'profil' => 'Profil'];
+        + (peran() === 'superadmin' ? ['akun-staf' => 'Akun staf', 'log' => 'Log aktivitas'] : [])
+        + ['rekap' => 'Rekap', 'kegiatan/statistik' => 'Statistik', 'profil' => 'Profil'];
+}
+
+/**
+ * Tanggal kegiatan tanpa jam. Kegiatan sehari ditulis satu kali.
+ */
+function rentang_tanggal(string $mulai, string $selesai): string
+{
+    $awal  = tanggal($mulai, 'd MMMM yyyy');
+    $akhir = tanggal($selesai, 'd MMMM yyyy');
+
+    return $awal === $akhir ? $awal : $awal . ' sampai ' . $akhir;
 }
