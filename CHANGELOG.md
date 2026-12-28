@@ -1,5 +1,19 @@
 # Catatan Versi
 
+## v1.12 - 28 Desember 2026
+
+Laporan PDF kegiatan lebih rapi dan mudah dibaca.
+
+Tim tidak perlu menjalankan `composer install` atau `migrate`. Cukup `git pull`.
+
+### Ditambah
+- Ringkasan, poster, alur waktu, dan persentase kehadiran di laporan PDF.
+- Nomor dan keterangan di setiap foto, serta nama kegiatan dan nomor halaman di bawah setiap halaman.
+
+### Diubah
+- Laporan PDF disusun menjadi delapan bagian bernomor dengan kop di halaman pertama.
+- Foto di laporan tampil dua per baris, jadi lebih besar. Ukuran berkasnya tetap ringan.
+
 ## v1.11 - 28 Desember 2026
 
 Nama, NIM, dan prodi tidak bisa diganti sembarangan lagi.
