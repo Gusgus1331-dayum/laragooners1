@@ -23,6 +23,7 @@ Fase 2 menunggu dicek, branch bertumpuk berurutan dan belum masuk `main`:
 
 - AC-P34.3: daftar, detail, login, profil, dan dashboard sudah dicek di 360, 768, 1280 px pada dua mode.
 - Belum dicek: Laragon di Windows, termasuk dukungan WebP (jika tidak ada, poster disimpan sebagai JPEG).
+- v1.0.1 (branch yang sama): migrasi tahan terhadap kolom `kegiatan` yang ditambah manual. Ditemukan jonjon di Laragon.
 
 ## Sedang dikerjakan
 - Tidak ada. Menunggu jonjon mencoba Fase 2 dan menulis "oke".

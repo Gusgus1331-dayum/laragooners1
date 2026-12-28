@@ -1,5 +1,12 @@
 # Catatan Versi
 
+## v1.0.1 - 28 Desember 2026
+
+**Yang perlu dilakukan tim:** cadangkan database, lalu `php spark migrate --all`.
+
+### Diperbaiki
+- Migrasi gagal dengan pesan "Duplicate column name" jika tabel kegiatan pernah ditambah kolom secara manual. Kolom itu sekarang diganti nama (misalnya `lokasi` menjadi `lokasi_lama`) dan isinya tidak dihapus. Isi lokasi dan deskripsi ikut disalin ke kolom baru.
+
 ## v1.0 - 28 Desember 2026
 
 Fase 1 dan Fase 2 lengkap. Portal siap dipakai untuk demo inti.
