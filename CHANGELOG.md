@@ -1,5 +1,16 @@
 # Catatan Versi
 
+## v1.13.2 - 28 Desember 2026
+
+Tombol Keluar lebih mudah ditemukan.
+
+Tim cukup `git pull`, lalu tekan Ctrl+F5 sekali di browser. Tidak perlu `composer install`. Yang datang dari v1.12 tetap perlu `php spark migrate` untuk v1.13.
+
+### Diubah
+- Keluar sekarang berupa tombol berwarna dengan ikon, di menu mahasiswa, orang luar, dan staf.
+- Di menu staf, tombolnya menempel di bagian bawah, jadi terlihat tanpa menggulir.
+- Di HP dan tablet, tombol Keluar juga ada di atas halaman Profil.
+
 ## v1.13.1 - 28 Desember 2026
 
 Foto kampus tidak buram lagi.

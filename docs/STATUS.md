@@ -93,14 +93,16 @@ v1.13.1 `claude/jolly-einstein-4f2yto`: foto kampus tidak buram lagi. Digabung k
 - Unggahan foto kampus maksimal 5 MB, atau mengikuti batas `php.ini` jika lebih kecil. Unggahan lain tetap 2 MB.
 - Disimpan selebar 2560 px, dulu 1400 px dan 250 KB. Foto lama harus diunggah ulang.
 
+v1.13.2 `claude/jolly-einstein-4f2yto`: Keluar menjadi tombol berikon di semua menu, menempel di bawah menu staf, dan ada di halaman Profil pada HP. Digabung ke `main` 28 Desember 2026 setelah "oke" jonjon. Tidak perlu migrasi.
+
 ## Sedang dikerjakan
-Calon v1.13.2 `claude/jolly-einstein-4f2yto`: Keluar menjadi tombol berikon di semua menu, menempel di bawah menu staf, dan ada di halaman Profil pada HP. Menunggu "oke" jonjon. Tidak perlu migrasi.
+Tidak ada.
 
 ## Pertanyaan atau tugas untuk jonjon
 - CSV tidak bisa menyimpan warna atau lebar kolom. Kalau mau, rekap bisa dibuat juga sebagai berkas Excel (.xlsx).
 
 ## Langkah berikutnya
-- Menunggu laporan tim setelah mencoba v1.10 sampai v1.13.1. Saran: berhenti menambah fitur dan fokus tes sampai demo.
+- Menunggu laporan tim setelah mencoba v1.10 sampai v1.13.2. Saran: berhenti menambah fitur dan fokus tes sampai demo.
 - Tag v1.10 dan seterusnya dibuat dan didorong dari laptop jonjon, karena dari sesi cloud ditolak (403).
 
 ## Keputusan jonjon, 28 Desember 2026
