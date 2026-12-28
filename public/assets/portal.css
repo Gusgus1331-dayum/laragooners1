@@ -34,6 +34,8 @@
   --sisi: #17256B;          /* sidebar staf */
   --kepala: #17256B;        /* kepala tabel */
   --di-kepala: #F9FAFB;
+  --pilih: #F9FAFB;         /* menu aktif di sidebar */
+  --di-pilih: #17256B;
   --grafik: #257A49;        /* batang di halaman Statistik */
 
   --font-judul: "Funnel Display", system-ui, sans-serif;
@@ -51,16 +53,16 @@
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     color-scheme: dark;
-    --latar: #1A1D24; --muka: #242831; --tinta: #ECEEF3; --redup: #A9B0BE; --garis: #ECEEF326; --batas: #868D9B;
-    --ok: #7FD3A2; --warn: #EBC06A; --bad: #FF9C94; --aksi: #9DB2FF; --di-aksi: #15181F; --sisi: #131C4D; --kepala: #2B3A7D;
-    --grafik: #3F9665;
+    --latar: #10152A; --muka: #1A2140; --tinta: #E9ECF7; --redup: #AAB3D0; --garis: #E9ECF726; --batas: #7E88AC;
+    --ok: #7FD3A2; --warn: #EBC06A; --bad: #FF9C94; --aksi: #8FA8FF; --di-aksi: #0D1226; --sisi: #0A0E1F; --kepala: #2A3768;
+    --grafik: #3F9665; --pilih: #2A3768; --di-pilih: #F9FAFB;
   }
 }
 :root[data-theme="dark"] {
   color-scheme: dark;
-  --latar: #1A1D24; --muka: #242831; --tinta: #ECEEF3; --redup: #A9B0BE; --garis: #ECEEF326; --batas: #868D9B;
-  --ok: #7FD3A2; --warn: #EBC06A; --bad: #FF9C94; --aksi: #9DB2FF; --di-aksi: #15181F; --sisi: #131C4D; --kepala: #2B3A7D;
-  --grafik: #3F9665;
+  --latar: #10152A; --muka: #1A2140; --tinta: #E9ECF7; --redup: #AAB3D0; --garis: #E9ECF726; --batas: #7E88AC;
+  --ok: #7FD3A2; --warn: #EBC06A; --bad: #FF9C94; --aksi: #8FA8FF; --di-aksi: #0D1226; --sisi: #0A0E1F; --kepala: #2A3768;
+  --grafik: #3F9665; --pilih: #2A3768; --di-pilih: #F9FAFB;
 }
 
 /* Warna kategori. --pekat: bidang, --terang: teks di atasnya, --sorot: tombol di atasnya. */
@@ -146,7 +148,7 @@ td.patah { min-inline-size: 11rem; }
 /* Sidebar dan bilah atas staf selalu gelap di dua mode */
 :is(.sidebar, .topbar-staf) { --tinta: #F9FAFB; --redup: #C3CBEA; --garis: #F9FAFB24; --aksi: #F9FAFB; background: var(--sisi); color: var(--tinta); }
 .sidebar li a:hover, .sidebar li button:hover, .sidebar .tema-btn:hover { background: var(--garis); }
-.sidebar li [aria-current="page"] { background: var(--tinta); color: var(--sisi); font-weight: 650; }
+.sidebar li [aria-current="page"] { background: var(--pilih); color: var(--di-pilih); font-weight: 650; }
 .drawer [aria-current="page"] { background: var(--latar); }
 .hamburger, .ikon-btn {
   display: inline-grid; place-items: center; flex: none; inline-size: var(--tap); block-size: var(--tap); padding: 0;

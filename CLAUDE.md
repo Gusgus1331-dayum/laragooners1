@@ -33,13 +33,13 @@ Tampilan v1.5. Aturannya `docs/desain/desain.md`. Jangan merancang ulang. Palet,
 
 | Token | Terang | Gelap | Untuk |
 |---|---|---|---|
-| `--latar` | `#E3E6EB` | `#1A1D24` | Halaman |
-| `--muka` | `#F3F5F8` | `#242831` | Input, dialog, menu geser |
-| `--tinta` | `#1C212B` | `#ECEEF3` | Teks |
-| `--redup` | `#4C5361` | `#A9B0BE` | Teks sekunder |
-| `--aksi` | `#2A45D0` | `#9DB2FF` | Tombol utama, pilihan aktif, angka penting |
-| `--sisi` | `#17256B` | `#131C4D` | Sidebar staf |
-| `--kepala` | `#17256B` | `#2B3A7D` | Kepala tabel |
+| `--latar` | `#E3E6EB` | `#10152A` | Halaman |
+| `--muka` | `#F3F5F8` | `#1A2140` | Input, dialog, menu geser |
+| `--tinta` | `#1C212B` | `#E9ECF7` | Teks |
+| `--redup` | `#4C5361` | `#AAB3D0` | Teks sekunder |
+| `--aksi` | `#2A45D0` | `#8FA8FF` | Tombol utama, pilihan aktif, angka penting |
+| `--sisi` | `#17256B` | `#0A0E1F` | Sidebar staf |
+| `--kepala` | `#17256B` | `#2A3768` | Kepala tabel |
 
 - Latar halaman tetap abu. Tombol utama biru dan selalu berisi penuh. Tiap kategori punya warna sendiri (`warna_kategori()`), dipakai di blok tanggal, tabel, kegiatan utama, dan panel pendaftaran. Hijau dan jingga hanya untuk kotak Statistik. Hijau, kuning, dan merah status hanya untuk pesan dan lencana.
 - Jangan membuat gambar atau poster lewat kode (keputusan jonjon). Kegiatan tanpa poster menampilkan tempat kosong 3:4. Poster dan foto unggahan tidak pernah dipotong.

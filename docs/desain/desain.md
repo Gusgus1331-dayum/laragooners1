@@ -15,16 +15,17 @@ Halaman contoh lain di folder ini (`index.html`, `kegiatan.html`, `portal.css`, 
 
 | Token | Terang | Gelap | Untuk |
 |---|---|---|---|
-| `--latar` | `#E3E6EB` | `#1A1D24` | Halaman |
-| `--muka` | `#F3F5F8` | `#242831` | Input, dialog, menu geser |
-| `--tinta` | `#1C212B` | `#ECEEF3` | Teks |
-| `--redup` | `#4C5361` | `#A9B0BE` | Teks sekunder |
-| `--aksi` | `#2A45D0` | `#9DB2FF` | Tombol utama, pilihan aktif, angka penting |
-| `--sisi` | `#17256B` | `#131C4D` | Sidebar staf |
-| `--kepala` | `#17256B` | `#2B3A7D` | Kepala tabel |
-| `--di-aksi` | `#F9FAFB` | `#15181F` | Teks di atas tombol berisi |
+| `--latar` | `#E3E6EB` | `#10152A` | Halaman |
+| `--muka` | `#F3F5F8` | `#1A2140` | Input, dialog, menu geser |
+| `--tinta` | `#1C212B` | `#E9ECF7` | Teks |
+| `--redup` | `#4C5361` | `#AAB3D0` | Teks sekunder |
+| `--aksi` | `#2A45D0` | `#8FA8FF` | Tombol utama, pilihan aktif, angka penting |
+| `--sisi` | `#17256B` | `#0A0E1F` | Sidebar staf |
+| `--kepala` | `#17256B` | `#2A3768` | Kepala tabel |
+| `--pilih` | `#F9FAFB` | `#2A3768` | Menu aktif di sidebar, teksnya `--di-pilih` |
+| `--di-aksi` | `#F9FAFB` | `#0D1226` | Teks di atas tombol berisi |
 | `--garis` | tinta 12% | tinta 15% | Garis pemisah |
-| `--batas` | `#6F7684` | `#868D9B` | Tepi input dan tombol, minimal 3:1 |
+| `--batas` | `#6F7684` | `#7E88AC` | Tepi input dan tombol, minimal 3:1 |
 | `--ok`, `--warn`, `--bad` | | | Lencana, pesan, tombol hapus |
 | `--grafik` | `#257A49` | `#3F9665` | Batang di halaman Statistik saja |
 
@@ -34,6 +35,8 @@ Nilai gelap ditulis dua kali di `portal.css` (ikut sistem dan dipaksa tombol). K
 
 - Portal tidak membuat gambar sendiri. Tampilkan poster lewat `gambar_kegiatan($item, $alt, kecil: true)`. Tanpa poster, helper memberi tempat kosong `.slot` berukuran 3:4.
 - Poster dan foto unggahan tidak pernah dipotong. Di daftar, poster utuh di dalam bingkai 3:4.
+- Foto profil lewat `foto_profil()`. Yang kecil bulat dan menampilkan bagian tengah, yang besar utuh. Tanpa foto memakai huruf awal nama. Hanya terlihat pemilik dan admin.
+- Foto kampus memenuhi latar halaman masuk dan buat akun, jadi tepinya boleh terpotong di sana saja (permintaan jonjon, v1.13).
 - Foto kampus lewat `foto_kampus($alt)`. Satu berkas di `public/uploads/kampus/`, lebar maksimal 1400 px, sekitar 250 KB.
 - Di daftar, poster hanya hiasan karena judulnya sudah tertulis. Di detail wajib ada `$alt`.
 
