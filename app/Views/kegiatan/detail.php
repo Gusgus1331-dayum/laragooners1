@@ -24,6 +24,28 @@
                 <span class="teks-kecil"><?= (int) $item['terisi'] ?> dari <?= (int) $item['kuota'] ?> kursi terisi</span>
             </dd>
         </dl>
+        <?php if (adalah_staf()): ?>
+            <p><a href="<?= site_url('kegiatan/' . (int) $item['id'] . '/pendaftar') ?>">Lihat pendaftar</a></p>
+        <?php else: ?>
+            <div class="baris" id="kegiatan-<?= (int) $item['id'] ?>">
+                <?php if ($terdaftar): ?>
+                    <?= lencana_daftar('terdaftar', null) ?>
+                    <?php if (App\Models\PendaftaranModel::bisaBatal($item)): ?>
+                        <button type="button" class="btn btn-tenang" data-dialog="batal" data-nama="<?= esc($item['judul'], 'attr') ?>"
+                            data-aksi="<?= site_url('kegiatan/' . (int) $item['id'] . '/batal') ?>">Batalkan pendaftaran</button>
+                    <?php endif; ?>
+                <?php elseif ($item['status_turunan'] === 'dibuka' && peran() === 'mahasiswa'): ?>
+                    <form method="post" action="<?= site_url('kegiatan/' . (int) $item['id'] . '/daftar') ?>">
+                        <?= csrf_field() ?>
+                        <button class="btn" type="submit">Daftar kegiatan ini</button>
+                    </form>
+                <?php elseif ($item['status_turunan'] === 'dibuka'): ?>
+                    <a class="btn" href="<?= site_url('login') ?>">Masuk untuk mendaftar</a>
+                <?php endif; ?>
+                <?= view('kegiatan/_favorit', ['item' => $item]) ?>
+            </div>
+            <?php if ($terdaftar): ?><?= view('kegiatan/_dialog_batal') ?><?php endif; ?>
+        <?php endif; ?>
         <?php if (boleh_kelola()): ?>
             <div class="baris">
                 <a class="btn" href="<?= site_url('kegiatan/' . (int) $item['id'] . '/edit') ?>">Ubah kegiatan</a>

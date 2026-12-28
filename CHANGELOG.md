@@ -1,5 +1,23 @@
 # Catatan Versi
 
+## v0.7 - 28 Desember 2026
+
+Mahasiswa sudah bisa mendaftar kegiatan.
+
+**Yang perlu dilakukan tim:**
+1. Cadangkan database: `mysqldump -u root --result-file=writable/backup/sebelum-v0.7.sql db_portal_kampus`
+2. `php spark migrate --all`
+
+### Ditambah
+- Tombol daftar dan batal di halaman kegiatan. Batal hanya bisa sebelum kegiatan mulai, dan boleh daftar lagi selama masih dibuka.
+- Kuota dijaga ketat. Kalau banyak orang berebut kursi terakhir, hanya satu yang berhasil.
+- Tombol hati dan halaman Favorit untuk mahasiswa.
+- Halaman Kegiatan Saya berisi kegiatan yang akan datang dan riwayat. Sertifikat menyusul di Fase 3.
+- Daftar pendaftar per kegiatan untuk admin, superadmin, dan pemantau.
+
+### Diubah
+- Menu mahasiswa menjadi Beranda, Favorit, dan Kegiatan Saya. Statistik tetap ada untuk tamu dan staf.
+
 ## v0.6 - 28 Desember 2026
 
 Rak buku berisi poster sungguhan, dan kegiatan lebih mudah dicari.

@@ -31,6 +31,30 @@ class KegiatanModel extends Model
     }
 
     /**
+     * Menambah kolom `favorit` (0 atau 1) untuk satu pengguna.
+     */
+    public function denganFavorit(int $userId, bool $hanyaFavorit = false): static
+    {
+        $this->select('(favorit.id IS NOT NULL) AS favorit', false)
+            ->join('favorit', "favorit.kegiatan_id = kegiatan.id AND favorit.user_id = {$userId}", $hanyaFavorit ? 'inner' : 'left');
+
+        return $this;
+    }
+
+    /**
+     * Semua kegiatan yang pernah diikuti seorang mahasiswa, termasuk yang batal atau disembunyikan panitia.
+     */
+    public function diikuti(int $userId): array
+    {
+        return $this->lengkap(true)
+            ->select('pendaftaran.status AS status_daftar, pendaftaran.hadir')
+            ->join('pendaftaran', 'pendaftaran.kegiatan_id = kegiatan.id')
+            ->where('pendaftaran.user_id', $userId)
+            ->orderBy('tanggal_mulai')
+            ->findAll();
+    }
+
+    /**
      * Status menurut PRD 6.4. Urutan pemeriksaannya penting.
      */
     public static function statusTurunan(array $item): string
@@ -166,7 +190,7 @@ class KegiatanModel extends Model
     /**
      * Mengunci baris kegiatan sampai transaksi selesai, supaya kuota tidak berubah di tengah proses.
      */
-    protected function kunci(int $id): ?array
+    public function kunci(int $id): ?array
     {
         return $this->db->query('SELECT * FROM kegiatan WHERE id = ? FOR UPDATE', [$id])->getRowArray();
     }

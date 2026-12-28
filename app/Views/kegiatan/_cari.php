@@ -29,5 +29,11 @@
             <?php endforeach; ?>
         </select>
     </div>
+    <?php if (peran() === 'mahasiswa'): ?>
+        <div class="cek">
+            <input id="favorit" name="favorit" type="checkbox" value="1"<?= $saring['favorit'] ? ' checked' : '' ?>>
+            <label for="favorit">Hanya favorit</label>
+        </div>
+    <?php endif; ?>
     <button class="btn btn-tenang" type="submit">Terapkan</button>
 </form>

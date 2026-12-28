@@ -75,6 +75,33 @@ final class HakAksesTest extends CIUnitTestCase
         $this->seeInDatabase('kegiatan', ['id' => $this->id]);
     }
 
+    // AC-P18.5, AC-P20.2, AC-P29.1
+    public function testRuteMahasiswaDanRutePendaftar(): void
+    {
+        $siswa = [['get', 'favorit'], ['get', 'kegiatan-saya'], ['post', "kegiatan/{$this->id}/daftar"], ['post', "kegiatan/{$this->id}/batal"], ['post', "kegiatan/{$this->id}/favorit"]];
+        $staf  = [['get', "kegiatan/{$this->id}/pendaftar"]];
+
+        foreach ([...$siswa, ...$staf] as [$metode, $url]) {
+            $this->buka($metode, $url)->assertRedirectTo(site_url('login'));
+        }
+
+        foreach (['admin', 'superadmin', 'pemantau', 'mahasiswa'] as $role) {
+            $this->actingAs($this->buatAkun($role));
+
+            foreach ($role === 'mahasiswa' ? $staf : $siswa as [$metode, $url]) {
+                $this->buka($metode, $url)->assertStatus(403);
+            }
+
+            if ($role !== 'mahasiswa') {
+                $this->get($staf[0][1])->assertOK();
+            }
+            auth()->logout();
+        }
+
+        $this->seeNumRecords(0, 'pendaftaran', []);
+        $this->seeNumRecords(0, 'favorit', []);
+    }
+
     // AC-P07.3
     public function testTamuDiarahkanKeLogin(): void
     {

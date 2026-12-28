@@ -1,0 +1,1 @@
+<?= view('partials/dialog', ['id' => 'batal', 'judul' => 'Batalkan pendaftaran?', 'awal' => 'Kegiatan ini', 'lanjutan' => 'akan dilepas dari daftarmu, dan kursinya bisa dipakai peserta lain.', 'tombol' => 'Ya, batalkan']) ?>

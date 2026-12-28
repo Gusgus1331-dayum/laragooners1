@@ -577,3 +577,6 @@ td[data-label="Tanggal"], td[data-label="Terisi"] { white-space: nowrap; }
   .filter-lengkap .field:first-child { grid-column: auto; }
 }
 .detail-poster:has(p)::after { display: none; }
+.filter-lengkap:has(.cek) .cek { min-block-size: 0; align-items: center; grid-column: 1 / -1; }
+.kartu, .detail [id^="kegiatan-"] { scroll-margin-block-start: calc(var(--nav-h) + var(--s4)); }
+.patah { overflow-wrap: anywhere; }

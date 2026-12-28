@@ -51,7 +51,7 @@
   /* 2. Toggle favorit (aria-pressed). Di aplikasi nyata ini mengirim POST lalu mengubah state. */
   document.addEventListener('click', e => {
     const f = e.target.closest('.fav');
-    if (!f) return;
+    if (!f || f.form) return; // Di dalam form, server yang mengubah keadaannya.
     const on = f.getAttribute('aria-pressed') !== 'true';
     f.setAttribute('aria-pressed', String(on));
     const t = f.querySelector('[data-teks]');

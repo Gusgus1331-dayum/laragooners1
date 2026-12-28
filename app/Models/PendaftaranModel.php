@@ -1,0 +1,108 @@
+<?php
+
+namespace App\Models;
+
+use CodeIgniter\I18n\Time;
+use CodeIgniter\Model;
+
+/**
+ * Aturan pendaftaran PRD 6.4. Setiap metode publik yang mengubah data mengembalikan pesan galat, atau null jika berhasil.
+ */
+class PendaftaranModel extends Model
+{
+    protected $table         = 'pendaftaran';
+    protected $returnType    = 'array';
+    protected $allowedFields = ['user_id', 'kegiatan_id', 'status', 'hadir', 'waktu_daftar', 'waktu_batal'];
+
+    public function daftar(int $userId, int $kegiatanId): ?string
+    {
+        return $this->sambilMengunci($kegiatanId, function (array $kegiatan) use ($userId): ?string {
+            $lama = $this->cari($userId, (int) $kegiatan['id']);
+
+            // Klik ganda: permintaan kedua dianggap berhasil tanpa mengubah apa pun.
+            if ($lama !== null && $lama['status'] === 'terdaftar') {
+                return null;
+            }
+
+            $kegiatan['terisi'] = $this->where(['kegiatan_id' => $kegiatan['id'], 'status' => 'terdaftar'])->countAllResults();
+            $galat              = match (KegiatanModel::statusTurunan($kegiatan)) {
+                'dibuka'  => null,
+                'penuh'   => 'Kuota kegiatan ini sudah penuh.',
+                'ditutup' => 'Pendaftaran kegiatan ini sudah ditutup.',
+                'selesai' => 'Kegiatan ini sudah selesai.',
+                default   => 'Kegiatan ini belum dibuka.',
+            };
+
+            if ($galat !== null) {
+                return $galat;
+            }
+
+            // Yang pernah batal memakai baris yang sama (AP-18).
+            $this->save(($lama === null ? [] : ['id' => $lama['id']]) + [
+                'user_id'      => $userId,
+                'kegiatan_id'  => $kegiatan['id'],
+                'status'       => 'terdaftar',
+                'hadir'        => null,
+                'waktu_daftar' => Time::now()->toDateTimeString(),
+                'waktu_batal'  => null,
+            ]);
+
+            return null;
+        });
+    }
+
+    public function batal(int $userId, int $kegiatanId): ?string
+    {
+        return $this->sambilMengunci($kegiatanId, function (array $kegiatan) use ($userId): ?string {
+            $lama = $this->cari($userId, (int) $kegiatan['id']);
+
+            if ($lama === null || $lama['status'] !== 'terdaftar') {
+                return 'Kamu tidak terdaftar di kegiatan ini.';
+            }
+
+            if (! self::bisaBatal($kegiatan)) {
+                return 'Kegiatan sudah mulai, jadi pendaftaran tidak bisa dibatalkan.';
+            }
+
+            $this->update($lama['id'], ['status' => 'batal', 'waktu_batal' => Time::now()->toDateTimeString()]);
+
+            return null;
+        });
+    }
+
+    public static function bisaBatal(array $kegiatan): bool
+    {
+        return Time::now()->toDateTimeString() < $kegiatan['tanggal_mulai'];
+    }
+
+    public function cari(int $userId, int $kegiatanId): ?array
+    {
+        return $this->where(['user_id' => $userId, 'kegiatan_id' => $kegiatanId])->first();
+    }
+
+    /**
+     * Pendaftar satu kegiatan dengan nama, NIM, dan email (FR-P29).
+     */
+    public function pendaftar(int $kegiatanId): static
+    {
+        return $this->select('pendaftaran.*, akun.nama, akun.nim, auth_identities.secret AS email')
+            ->join('akun', 'akun.id = pendaftaran.user_id')
+            ->join('auth_identities', "auth_identities.user_id = akun.id AND auth_identities.type = 'email_password'", 'left')
+            ->where('kegiatan_id', $kegiatanId)
+            ->orderBy('waktu_daftar')
+            ->orderBy('pendaftaran.id');
+    }
+
+    /**
+     * Baris kegiatan dikunci sampai selesai, jadi dua pendaftar untuk satu kursi terakhir diproses bergantian (NFR-P06).
+     */
+    private function sambilMengunci(int $kegiatanId, callable $kerja): ?string
+    {
+        $this->db->transException(true)->transStart();
+        $kegiatan = model(KegiatanModel::class)->kunci($kegiatanId);
+        $galat    = $kegiatan === null ? 'Kegiatan tidak ditemukan.' : $kerja($kegiatan);
+        $this->db->transComplete();
+
+        return $galat;
+    }
+}

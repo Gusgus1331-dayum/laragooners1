@@ -9,6 +9,8 @@ use CodeIgniter\Router\RouteCollection;
 $semua   = ['filter' => 'role:semua'];
 $tamu    = ['filter' => 'role:tamu'];
 $login   = ['filter' => 'role:login'];
+$siswa   = ['filter' => 'role:mahasiswa'];
+$staf    = ['filter' => 'role:admin,superadmin,pemantau'];
 $kelola  = ['filter' => 'role:admin,superadmin'];
 
 $routes->addRedirect('/', 'kegiatan');
@@ -24,6 +26,13 @@ $routes->post('logout', 'Auth::logout', $login);
 $routes->get('kegiatan', 'Kegiatan::index', $semua);
 $routes->get('kegiatan/statistik', 'Kegiatan::statistik', $semua);
 $routes->get('kegiatan/(:num)', 'Kegiatan::detail/$1', $semua);
+
+$routes->post('kegiatan/(:num)/daftar', 'Pendaftaran::daftar/$1', $siswa);
+$routes->post('kegiatan/(:num)/batal', 'Pendaftaran::batal/$1', $siswa);
+$routes->post('kegiatan/(:num)/favorit', 'Favorit::balik/$1', $siswa);
+$routes->get('favorit', 'Favorit::index', $siswa);
+$routes->get('kegiatan-saya', 'Pendaftaran::milikSaya', $siswa);
+$routes->get('kegiatan/(:num)/pendaftar', 'Pendaftaran::pendaftar/$1', $staf);
 
 $routes->get('kegiatan/tambah', 'Kegiatan::tambah', $kelola);
 $routes->post('kegiatan/simpan', 'Kegiatan::simpan', $kelola);

@@ -18,17 +18,18 @@ Fase 2 menunggu dicek, branch bertumpuk berurutan dan belum masuk `main`:
 |---|---|---|
 | v0.5 | `fitur/data-kegiatan` | Data kegiatan, kategori, status, statistik (FR-P11 sampai P14, P33) |
 | v0.6 | `fitur/poster` | Poster, daftar publik, detail (FR-P15 sampai P17) |
+| v0.7 | `fitur/pendaftaran` | Daftar, batal, favorit, Kegiatan Saya, pendaftar (FR-P18 sampai P21, P29) |
 
 - AC-P34.3: daftar, detail, dan login sudah dicek di 360, 768, 1280 px pada dua mode. Profil dan dashboard di Fase 2.
 
 ## Sedang dikerjakan
-- v0.7 Pendaftaran (FR-P18 sampai P21, P29)
+- v1.0 Akun dan dashboard (FR-P08 sampai P10, P22)
 
 ## Pertanyaan atau tugas untuk jonjon
 - Tag `v0.1` sampai `v0.4` belum ada di GitHub: push tag dari sesi cloud ditolak (403), jadi perlu di-push jonjon. Commit-nya: `938c4b8`, `7c68235`, `33eb8e5`, `eaa2f80`.
 
 ## Langkah berikutnya
-- v1.0 Akun dan dashboard (FR-P08 sampai P10, P22).
+- Setelah v1.0, Fase 2 selesai. Fase 3 menunggu jonjon.
 
 ## Keputusan jonjon, 28 Desember 2026
 - NIM: huruf dan angka, 8 sampai 20 karakter, otomatis huruf besar. Email bebas, labelnya "Email".

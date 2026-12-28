@@ -1,0 +1,72 @@
+<?php
+
+namespace App\Controllers;
+
+use App\Libraries\AuditLogger;
+use App\Models\KegiatanModel;
+use App\Models\PendaftaranModel;
+use CodeIgniter\Exceptions\PageNotFoundException;
+
+class Pendaftaran extends BaseController
+{
+    public function daftar(int $id)
+    {
+        $this->pastikanAda($id);
+        $galat = model(PendaftaranModel::class)->daftar(auth()->id(), $id);
+
+        return $this->kembali($id, $galat, 'daftar kegiatan', 'Kamu sudah terdaftar di kegiatan ini.');
+    }
+
+    public function batal(int $id)
+    {
+        // Draft tidak ditolak di sini, supaya peserta tetap bisa batal saat kegiatan disembunyikan.
+        $galat = model(PendaftaranModel::class)->batal(auth()->id(), $id);
+
+        return $this->kembali($id, $galat, 'batal kegiatan', 'Pendaftaranmu sudah dibatalkan.');
+    }
+
+    /**
+     * Kegiatan milik pengguna yang sedang login (FR-P21).
+     */
+    public function milikSaya()
+    {
+        $kini   = date('Y-m-d H:i:s');
+        $semua  = model(KegiatanModel::class)->diikuti(auth()->id());
+        $datang = static fn (array $item): bool => $item['status_daftar'] === 'terdaftar' && $item['tanggal_selesai'] >= $kini;
+
+        return view('kegiatan/saya', [
+            'akanDatang' => array_filter($semua, $datang),
+            'riwayat'    => array_reverse(array_filter($semua, static fn (array $item): bool => ! $datang($item))),
+        ]);
+    }
+
+    /**
+     * Daftar pendaftar satu kegiatan untuk staf (FR-P29).
+     */
+    public function pendaftar(int $id)
+    {
+        $model = model(PendaftaranModel::class);
+
+        return view('kegiatan/pendaftar', [
+            'item'      => $this->pastikanAda($id),
+            'pendaftar' => $model->pendaftar($id)->paginate(50),
+            'pager'     => $model->pager,
+        ]);
+    }
+
+    private function pastikanAda(int $id): array
+    {
+        return model(KegiatanModel::class)->lengkap(boleh_kelola())->find($id)
+            ?? throw PageNotFoundException::forPageNotFound('Kegiatan tidak ditemukan.');
+    }
+
+    private function kembali(int $id, ?string $galat, string $aksi, string $sukses)
+    {
+        if ($galat === null) {
+            AuditLogger::catat($aksi, 'kegiatan ' . $id);
+        }
+
+        return redirect()->to(site_url($aksi === 'batal kegiatan' ? 'kegiatan-saya' : 'kegiatan/' . $id))
+            ->with($galat === null ? 'success' : 'error', $galat ?? $sukses);
+    }
+}

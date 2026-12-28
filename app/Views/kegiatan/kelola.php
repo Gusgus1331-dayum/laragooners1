@@ -25,7 +25,7 @@
             <th scope="col">Mulai</th>
             <th scope="col" class="angka">Terisi</th>
             <th scope="col">Status</th>
-            <?php if (boleh_kelola()): ?><th scope="col">Aksi</th><?php endif; ?>
+            <th scope="col">Aksi</th>
         </tr></thead>
         <tbody>
             <?php foreach ($kegiatan as $item): ?>
@@ -36,14 +36,15 @@
                     <td data-label="Mulai"><?= tanggal($item['tanggal_mulai'], 'd MMM yyyy') ?></td>
                     <td class="angka" data-label="Terisi"><?= (int) $item['terisi'] ?>/<?= (int) $item['kuota'] ?></td>
                     <td data-label="Status"><?= lencana($item['status_turunan']) ?></td>
-                    <?php if (boleh_kelola()): ?>
                     <td data-label="Aksi"><div class="aksi-sel">
+                        <a class="btn btn-tenang btn-kecil" href="<?= $url ?>/pendaftar" aria-label="Pendaftar <?= esc($item['judul'], 'attr') ?>">Pendaftar</a>
+                        <?php if (boleh_kelola()): ?>
                         <a class="btn btn-tenang btn-kecil" href="<?= $url ?>/edit" aria-label="Ubah <?= esc($item['judul'], 'attr') ?>">Ubah</a>
                         <button type="button" class="btn btn-bahaya btn-kecil" data-dialog="hapus"
                             data-nama="<?= esc($item['judul'], 'attr') ?>" data-aksi="<?= $url ?>/hapus"
                             aria-label="Hapus <?= esc($item['judul'], 'attr') ?>">Hapus</button>
+                        <?php endif; ?>
                     </div></td>
-                    <?php endif; ?>
                 </tr>
             <?php endforeach; ?>
         </tbody>

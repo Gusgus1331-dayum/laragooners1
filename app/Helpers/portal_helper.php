@@ -71,3 +71,18 @@ function lencana(string $status): string
 {
     return '<span class="badge badge-' . ($status === 'draft' ? 'warn' : $status) . '">' . ucfirst($status) . '</span>';
 }
+
+/**
+ * Lencana status pendaftaran seorang peserta.
+ */
+function lencana_daftar(string $status, ?string $hadir): string
+{
+    [$kelas, $teks] = match (true) {
+        $status === 'batal' => ['selesai', 'Batal'],
+        $hadir === '1'      => ['ok', 'Hadir'],
+        $hadir === '0'      => ['warn', 'Tidak hadir'],
+        default             => ['dibuka', 'Terdaftar'],
+    };
+
+    return '<span class="badge badge-' . $kelas . '">' . $teks . '</span>';
+}

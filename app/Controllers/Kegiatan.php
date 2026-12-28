@@ -6,6 +6,7 @@ use App\Libraries\AuditLogger;
 use App\Libraries\PengolahPoster;
 use App\Models\KategoriModel;
 use App\Models\KegiatanModel;
+use App\Models\PendaftaranModel;
 use CodeIgniter\Exceptions\PageNotFoundException;
 
 class Kegiatan extends BaseController
@@ -40,8 +41,15 @@ class Kegiatan extends BaseController
             $saring['status'] = array_key_first($status);
         }
 
+        $this->kegiatan->lengkap(boleh_kelola())->saring($saring);
+        $saring['favorit'] = peran() === 'mahasiswa' && $this->ambil('favorit') === '1';
+
+        if (peran() === 'mahasiswa') {
+            $this->kegiatan->denganFavorit(auth()->id(), $saring['favorit']);
+        }
+
         return view($staf ? 'kegiatan/kelola' : 'kegiatan/index', [
-            'kegiatan'      => $this->kegiatan->lengkap(boleh_kelola())->saring($saring)->paginate($staf ? 20 : 6),
+            'kegiatan'      => $this->kegiatan->paginate($staf ? 20 : 6),
             'pager'         => $this->kegiatan->pager,
             'saring'        => $saring,
             'pilihanStatus' => $status,
@@ -51,7 +59,16 @@ class Kegiatan extends BaseController
 
     public function detail(int $id)
     {
-        return view('kegiatan/detail', ['item' => $this->pastikanAda($id)]);
+        $siswa = peran() === 'mahasiswa';
+
+        if ($siswa) {
+            $this->kegiatan->denganFavorit(auth()->id());
+        }
+
+        return view('kegiatan/detail', [
+            'item'      => $this->pastikanAda($id),
+            'terdaftar' => $siswa && (model(PendaftaranModel::class)->cari(auth()->id(), $id)['status'] ?? '') === 'terdaftar',
+        ]);
     }
 
     public function statistik()
