@@ -1,5 +1,21 @@
 # Catatan Versi
 
+## v1.11 - 28 Desember 2026
+
+Nama, NIM, dan prodi tidak bisa diganti sembarangan lagi.
+
+Tim perlu menjalankan `php spark migrate` setelah `git pull`. Cadangkan database dulu, lalu tekan Ctrl+F5 sekali di browser. Tidak perlu `composer install`.
+
+### Ditambah
+- Pengajuan ubah data di halaman Profil. Peserta mengisi data yang benar dan alasannya, lalu admin menyetujui atau menolak.
+- Permintaan ubah data tampil di dashboard admin dan di menu Peserta.
+- Peserta bisa mengganti email sendiri dengan memasukkan kata sandi.
+- Pengingat di form daftar untuk memeriksa data sebelum akun dibuat.
+
+### Diubah
+- Nama, NIM, dan prodi mahasiswa terkunci setelah akun dibuat. Nama pengunjung luar juga terkunci. Nomor telepon dan asal tetap bebas diubah.
+- Akun lama yang belum punya NIM atau prodi mengisinya lewat pengajuan.
+
 ## v1.10 - 28 Desember 2026
 
 Orang luar kampus bisa punya akun dan ikut kegiatan, dan statistik lebih mudah dibaca.

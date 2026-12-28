@@ -1,4 +1,4 @@
-<?php // Daftar tugas admin di dashboard. $perlu dari KegiatanModel::perluDikerjakan().
+<?php // Daftar tugas admin di dashboard. $perlu dari KegiatanModel::perluDikerjakan(), $ajuan dari PengajuanDataModel::menunggu().
 $jenis = [
     'hadir'  => ['Tandai hadir', 'pendaftar', 'Semua peserta sudah ditandai'],
     'poster' => ['Pasang poster', 'poster', 'Semua kegiatan sudah punya poster'],
@@ -29,5 +29,18 @@ $jenis = [
                 <?php endif; ?>
             </div>
         <?php endforeach; ?>
+        <div class="perlu-kolom">
+            <h3>Cek ubah data<?php if ($ajuan !== []): ?> <span class="perlu-jumlah"><?= count($ajuan) ?></span><?php endif; ?></h3>
+            <?php if ($ajuan === []): ?>
+                <p class="perlu-beres"><?= ikon('centang') ?>Tidak ada permintaan ubah data</p>
+            <?php else: ?>
+                <ul>
+                    <?php foreach (array_slice($ajuan, 0, 3) as $item): ?>
+                        <li><a href="<?= site_url('mahasiswa/' . (int) $item['user_id']) ?>"><span><?= esc($item['nama']) ?></span> <small><?= tanggal($item['created_at'], 'd MMM yyyy') ?></small></a></li>
+                    <?php endforeach; ?>
+                </ul>
+                <?php if (count($ajuan) > 3): ?><p class="perlu-lain"><a href="<?= site_url('mahasiswa') ?>">Lihat semua permintaan</a></p><?php endif; ?>
+            <?php endif; ?>
+        </div>
     </div>
 </section>

@@ -23,6 +23,34 @@ class UserModel extends ShieldUserModel
 
     public const PRODI = ['TI' => 'Teknik Informatika', 'SI' => 'Sistem Informasi', 'MI' => 'Manajemen Informatika'];
 
+    /**
+     * Data diri yang tercetak di sertifikat dan laporan. Setelah akun dibuat, perubahannya lewat PengajuanDataModel.
+     */
+    public const ATURAN_DATA = [
+        'nama'  => 'required|max_length[100]',
+        'nim'   => 'required|regex_match[/\A[A-Z0-9]{8,20}\z/]',
+        'prodi' => 'required|in_list[TI,SI,MI]',
+    ];
+
+    public const PESAN_DATA = [
+        'nama'  => ['required' => 'Isi nama lengkap.', 'max_length' => 'Nama maksimal 100 karakter.'],
+        'nim'   => [
+            'required'    => 'Isi NIM.',
+            'regex_match' => 'NIM berisi 8 sampai 20 huruf atau angka, tanpa spasi.',
+            'is_unique'   => 'NIM ini sudah terdaftar.',
+        ],
+        'prodi' => ['required' => 'Pilih program studi.', 'in_list' => 'Pilih program studi.'],
+    ];
+
+    public const ATURAN_EMAIL = 'required|valid_email|max_length[190]|is_unique[auth_identities.secret]';
+
+    public const PESAN_EMAIL = [
+        'required'    => 'Isi email.',
+        'valid_email' => 'Isi email dengan format nama@contoh.com.',
+        'max_length'  => 'Email maksimal 190 karakter.',
+        'is_unique'   => 'Email ini sudah terdaftar.',
+    ];
+
     protected function initialize(): void
     {
         parent::initialize();

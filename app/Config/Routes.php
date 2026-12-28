@@ -27,11 +27,17 @@ $routes->get('dashboard', 'Dashboard::index', $login);
 $routes->get('profil', 'Profil::index', $login);
 $routes->post('profil', 'Profil::simpan', $login);
 $routes->post('profil/password', 'Profil::password', $login);
+$routes->post('profil/email', 'Profil::email', $siswa);
+$routes->post('profil/pengajuan', 'PengajuanData::ajukan', $siswa);
+$routes->post('profil/pengajuan/batal', 'PengajuanData::batalkan', $siswa);
 
 $routes->get('mahasiswa', 'Mahasiswa::index', $kelola);
 $routes->get('mahasiswa/(:num)', 'Mahasiswa::riwayat/$1', $kelola);
 $routes->post('mahasiswa/(:num)/reset-password', 'Mahasiswa::resetPassword/$1', $kelola);
 $routes->post('mahasiswa/(:num)/status', 'Mahasiswa::status/$1', $kelola);
+
+$routes->post('pengajuan-data/(:num)/setujui', 'PengajuanData::setujui/$1', $kelola);
+$routes->post('pengajuan-data/(:num)/tolak', 'PengajuanData::tolak/$1', $kelola);
 
 $routes->get('akun-staf', 'AkunStaf::index', $super);
 $routes->post('akun-staf', 'AkunStaf::simpan', $super);

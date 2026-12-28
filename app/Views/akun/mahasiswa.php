@@ -6,6 +6,16 @@
 <p>Akun mahasiswa dan pengunjung luar.</p>
 <?= view('partials/pesan') ?>
 <?= view('akun/_sandi') ?>
+<?php if ($ajuan !== []): ?>
+    <section class="perlu" aria-label="Permintaan ubah data"><div class="perlu-kolom">
+        <h2>Minta ubah data <span class="perlu-jumlah"><?= count($ajuan) ?></span></h2>
+        <ul>
+            <?php foreach ($ajuan as $item): ?>
+                <li><a href="<?= site_url('mahasiswa/' . (int) $item['user_id']) ?>"><span><?= esc($item['nama']) ?></span> <small><?= tanggal($item['created_at'], 'd MMM yyyy') ?></small></a></li>
+            <?php endforeach; ?>
+        </ul>
+    </div></section>
+<?php endif; ?>
 <form class="filter filter-cari" role="search" aria-label="Cari peserta" action="<?= site_url('mahasiswa') ?>">
     <div class="field">
         <label for="cari">Cari</label>

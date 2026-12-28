@@ -39,13 +39,13 @@ class Registrasi extends BaseController
         }
 
         $aturan = [
-            'nama'       => 'required|max_length[100]',
-            'email'      => 'required|valid_email|max_length[190]|is_unique[auth_identities.secret]',
+            'nama'       => UserModel::ATURAN_DATA['nama'],
+            'email'      => UserModel::ATURAN_EMAIL,
             'password'   => UserModel::ATURAN_SANDI,
             'konfirmasi' => 'matches[password]',
         ] + ($pengunjung ? ['asal' => 'required|max_length[100]'] : [
-            'nim'   => 'required|regex_match[/\A[A-Z0-9]{8,20}\z/]|is_unique[akun.nim]',
-            'prodi' => 'required|in_list[' . implode(',', array_keys(UserModel::PRODI)) . ']',
+            'nim'   => UserModel::ATURAN_DATA['nim'] . '|is_unique[akun.nim]',
+            'prodi' => UserModel::ATURAN_DATA['prodi'],
         ]);
 
         if (! $this->validateData($data, $aturan, $this->pesan())) {
@@ -82,21 +82,9 @@ class Registrasi extends BaseController
 
     private function pesan(): array
     {
-        return [
-            'nama'  => ['required' => 'Isi nama lengkap.', 'max_length' => 'Nama maksimal 100 karakter.'],
-            'nim'   => [
-                'required'    => 'Isi NIM.',
-                'regex_match' => 'NIM berisi 8 sampai 20 huruf atau angka, tanpa spasi.',
-                'is_unique'   => 'NIM ini sudah terdaftar.',
-            ],
-            'prodi' => array_fill_keys(['required', 'in_list'], 'Pilih program studi.'),
-            'asal'  => ['required' => 'Isi asal sekolah, kampus, atau instansi.', 'max_length' => 'Asal maksimal 100 karakter.'],
-            'email' => [
-                'required'    => 'Isi email.',
-                'valid_email' => 'Isi email dengan format nama@contoh.com.',
-                'max_length'  => 'Email maksimal 190 karakter.',
-                'is_unique'   => 'Email ini sudah terdaftar.',
-            ],
+        return UserModel::PESAN_DATA + [
+            'asal'       => ['required' => 'Isi asal sekolah, kampus, atau instansi.', 'max_length' => 'Asal maksimal 100 karakter.'],
+            'email'      => UserModel::PESAN_EMAIL,
             'password'   => UserModel::PESAN_SANDI,
             'konfirmasi' => ['matches' => 'Ulangi kata sandi yang sama.'],
         ];

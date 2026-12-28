@@ -7,6 +7,7 @@
     <li aria-current="page">Riwayat</li>
 </ol></nav>
 <h1>Riwayat: <?= esc($user->nama) ?></h1>
+<?= view('partials/pesan') ?>
 <dl class="fakta">
     <dt>Jenis akun</dt><dd><?= $user->inGroup('pengunjung') ? 'Pengunjung luar' : 'Mahasiswa' ?></dd>
     <?php if ($user->nim): ?><dt>NIM</dt><dd><?= esc($user->nim) ?></dd><?php endif; ?>
@@ -14,10 +15,11 @@
     <dt>Email</dt><dd class="patah"><?= esc($user->email) ?></dd>
     <dt>Telepon</dt><dd><?= esc($user->telepon ?? '-') ?></dd>
 </dl>
+<?php if ($ajuan !== null): ?><?= view('akun/_pengajuan', ['user' => $user, 'ajuan' => $ajuan]) ?><?php endif; ?>
 <?php if ($riwayat === []): ?>
     <div class="kosong"><h2>Belum ada riwayat</h2><p>Kegiatan yang diikuti peserta ini akan muncul di sini.</p></div>
 <?php else: ?>
-    <div class="tabel-bungkus"><table>
+    <div class="tabel-bungkus<?= $ajuan !== null ? ' jarak-atas-besar' : '' ?>"><table>
         <caption>Kegiatan yang pernah diikuti</caption>
         <thead><tr>
             <th scope="col">Kegiatan</th>
