@@ -1,5 +1,17 @@
 # Catatan Versi
 
+## v1.13.1 - 28 Desember 2026
+
+Foto kampus tidak buram lagi.
+
+Tim cukup `git pull`, lalu tekan Ctrl+F5 sekali di browser. Tidak perlu `composer install`. Yang datang dari v1.12 tetap perlu `php spark migrate` untuk v1.13. Foto kampus yang lama perlu diunggah ulang supaya tajam.
+
+### Diubah
+- Foto kampus boleh sampai 5 MB. Jika pengaturan PHP di laptop lebih kecil, halamannya menampilkan batas yang berlaku. Unggahan lain tetap 2 MB.
+
+### Diperbaiki
+- Foto kampus disimpan selebar 2560 piksel, dari sebelumnya 1400 piksel, jadi tidak buram saat memenuhi layar.
+
 ## v1.13 - 28 Desember 2026
 
 Akun punya foto profil, akun staf dibuat dengan kata sandi sendiri, dan halaman masuk bisa memakai foto kampus.
