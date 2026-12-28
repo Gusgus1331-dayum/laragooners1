@@ -37,6 +37,7 @@ class Kegiatan extends BaseController
             'kategori' => $this->ambil('kategori'),
             'status'   => $this->ambil('status'),
             'urut'     => $this->ambil('urut') ?: ($staf ? 'terbaru' : 'terdekat'),
+            'umum'     => $this->ambil('umum') === '1' ? '1' : '',
         ];
 
         // Kegiatan selesai disembunyikan dari halaman publik kecuali diminta (FR-P16).
@@ -53,7 +54,7 @@ class Kegiatan extends BaseController
 
         // Kegiatan terdekat hanya tampil besar di halaman pertama tanpa saringan.
         $polos = ! $staf && (int) $this->ambil('page') < 2
-            && $saring === ['cari' => '', 'kategori' => '', 'status' => 'berjalan', 'urut' => 'terdekat', 'favorit' => false];
+            && $saring === ['cari' => '', 'kategori' => '', 'status' => 'berjalan', 'urut' => 'terdekat', 'umum' => '', 'favorit' => false];
 
         return view($staf ? 'kegiatan/kelola' : 'kegiatan/index', [
             'kegiatan'      => $this->kegiatan->paginate($staf ? 20 : 6),

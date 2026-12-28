@@ -102,7 +102,7 @@ class KegiatanModel extends Model
     /**
      * Menerapkan pencarian, saringan, dan urutan dari alamat halaman. Nilai yang tidak dikenal diabaikan.
      *
-     * @param array{cari: string, kategori: string, status: string, urut: string} $saring
+     * @param array{cari: string, kategori: string, status: string, urut: string, umum: string} $saring
      */
     public function saring(array $saring): static
     {
@@ -117,6 +117,10 @@ class KegiatanModel extends Model
 
         if (in_array($saring['status'], ['berjalan', 'segera', 'dibuka', 'penuh', 'ditutup', 'selesai', 'draft'], true)) {
             $this->berstatus($saring['status']);
+        }
+
+        if ($saring['umum'] === '1') {
+            $this->where('untuk_umum', 1);
         }
 
         return match ($saring['urut']) {
