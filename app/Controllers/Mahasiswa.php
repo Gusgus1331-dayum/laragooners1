@@ -2,6 +2,7 @@
 
 namespace App\Controllers;
 
+use App\Models\KegiatanModel;
 use App\Models\UserModel;
 
 class Mahasiswa extends KelolaAkun
@@ -20,6 +21,17 @@ class Mahasiswa extends KelolaAkun
             'akun'  => $model->berperan(self::ROLE, $cari)->paginate(20),
             'pager' => $model->pager,
             'cari'  => $cari,
+        ]);
+    }
+
+    /**
+     * Kegiatan yang pernah diikuti satu mahasiswa (FR-P30). Pemantau tidak mendapat rute ini.
+     */
+    public function riwayat(int $id)
+    {
+        return view('akun/riwayat', [
+            'user'    => $this->temukan($id, self::ROLE),
+            'riwayat' => array_reverse(model(KegiatanModel::class)->diikuti($id)),
         ]);
     }
 }

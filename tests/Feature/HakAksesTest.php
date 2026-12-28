@@ -45,6 +45,7 @@ final class HakAksesTest extends CIUnitTestCase
             ['get', "kegiatan/{$this->id}/poster"],
             ['get', 'kategori'],
             ['get', 'mahasiswa'],
+            ['get', 'mahasiswa/1'],
             ['post', 'mahasiswa/1/reset-password'],
             ['post', 'mahasiswa/1/status'],
             ['post', 'pendaftaran/1/hadir'],
@@ -89,7 +90,7 @@ final class HakAksesTest extends CIUnitTestCase
     public function testRuteMahasiswaDanRutePendaftar(): void
     {
         $siswa = [['get', 'favorit'], ['get', 'kegiatan-saya'], ['get', 'sertifikat/1'], ['post', "kegiatan/{$this->id}/daftar"], ['post', "kegiatan/{$this->id}/batal"], ['post', "kegiatan/{$this->id}/favorit"]];
-        $staf  = [['get', "kegiatan/{$this->id}/pendaftar"]];
+        $staf  = [['get', "kegiatan/{$this->id}/pendaftar"], ['get', 'rekap'], ['get', 'rekap/kegiatan.csv'], ['get', "kegiatan/{$this->id}/laporan"]];
 
         foreach ([...$siswa, ...$staf] as [$metode, $url]) {
             $this->buka($metode, $url)->assertRedirectTo(site_url('login'));
@@ -103,7 +104,9 @@ final class HakAksesTest extends CIUnitTestCase
             }
 
             if ($role !== 'mahasiswa') {
-                $this->get($staf[0][1])->assertOK();
+                foreach ($staf as [, $url]) {
+                    $this->get($url)->assertOK();
+                }
             }
             auth()->logout();
         }

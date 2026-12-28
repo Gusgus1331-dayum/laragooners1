@@ -1,5 +1,18 @@
 # Catatan Versi
 
+## v1.3 - 28 Desember 2026
+
+Staf bisa mengunduh laporan dan rekap kegiatan.
+
+Tim tidak perlu menjalankan perintah tambahan untuk versi ini.
+
+### Ditambah
+- Laporan PDF per kegiatan: identitas, jumlah peserta, deskripsi, narasumber, catatan acara, dan paling banyak 12 foto. Diberi tanda DRAF selama kegiatan belum selesai.
+- Halaman Rekap untuk admin, superadmin, dan pemantau: jumlah terdaftar, batal, dan hadir per kegiatan.
+- Ekspor CSV untuk rekap kegiatan dan daftar peserta. Berkasnya bisa dibuka di Excel. Daftar peserta memuat nama, NIM, status, dan hadir, tanpa email.
+- Riwayat kegiatan per mahasiswa, dibuka dari halaman Mahasiswa. Pemantau tidak bisa membukanya.
+- Setiap unduhan laporan dan ekspor CSV tercatat di log.
+
 ## v1.2 - 28 Desember 2026
 
 Halaman kegiatan bisa memuat narasumber, foto acara, dan catatan acara.

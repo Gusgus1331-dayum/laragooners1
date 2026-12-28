@@ -82,6 +82,24 @@ class PengolahGambar
         return $lokasi !== false && is_file($lokasi) && dirname($lokasi) === realpath($this->folder) ? $lokasi : null;
     }
 
+    /**
+     * Isi gambar sebagai data URI JPEG untuk PDF, karena tidak semua pembuat PDF membaca WebP.
+     */
+    public function dataJpeg(string $nama): ?string
+    {
+        $lokasi = $this->lokasi($nama);
+        $gambar = $lokasi === null ? false : @imagecreatefromstring(file_get_contents($lokasi));
+
+        if ($gambar === false) {
+            return null;
+        }
+
+        ob_start();
+        imagejpeg($gambar, null, 80);
+
+        return 'data:image/jpeg;base64,' . base64_encode(ob_get_clean());
+    }
+
     public function hapus(array $nama): void
     {
         foreach (array_filter($nama) as $berkas) {

@@ -28,7 +28,7 @@
         <tbody>
             <?php foreach ($akun as $orang): ?>
                 <tr>
-                    <th scope="row"><?= esc($orang['nama']) ?></th>
+                    <th scope="row"><a href="<?= site_url('mahasiswa/' . (int) $orang['id']) ?>"><?= esc($orang['nama']) ?></a></th>
                     <td data-label="NIM"><?= esc($orang['nim'] ?? '-') ?></td>
                     <td data-label="Email" class="patah"><?= esc($orang['email']) ?></td>
                     <td data-label="Status"><?= $orang['active'] ? 'Aktif' : 'Nonaktif' ?></td>

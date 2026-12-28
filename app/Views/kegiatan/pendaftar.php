@@ -3,7 +3,13 @@
 
 <?php $this->section('konten') ?>
 <?= view('kegiatan/_remah', ['halaman' => 'Pendaftar']) ?>
-<h1>Pendaftar: <?= esc($item['judul']) ?></h1>
+<div class="baris-sebar">
+    <h1>Pendaftar: <?= esc($item['judul']) ?></h1>
+    <div class="baris">
+        <a class="btn btn-tenang" href="<?= site_url('rekap/peserta.csv?kegiatan=' . (int) $item['id']) ?>">Ekspor CSV</a>
+        <a class="btn btn-tenang" href="<?= site_url('kegiatan/' . (int) $item['id'] . '/laporan') ?>">Laporan PDF</a>
+    </div>
+</div>
 <p class="muted"><?= (int) $item['terisi'] ?> dari <?= (int) $item['kuota'] ?> kursi terisi. <?= $hadir ?> sudah ditandai hadir.</p>
 <?= view('partials/pesan') ?>
 <?php $tandai = boleh_kelola() && App\Models\PendaftaranModel::bisaTandaiHadir($item); ?>

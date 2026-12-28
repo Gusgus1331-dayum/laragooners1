@@ -60,7 +60,7 @@ abstract class KelolaAkun extends BaseController
     /**
      * Akun dengan role lain dianggap tidak ada, jadi mengganti ID di alamat tidak membuka akses.
      */
-    private function temukan(int $id, array $role): User
+    protected function temukan(int $id, array $role): User
     {
         $user = model(UserModel::class)->findById($id);
 
