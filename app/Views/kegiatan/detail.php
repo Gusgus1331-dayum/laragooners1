@@ -5,10 +5,13 @@
 <?= view('kegiatan/_remah', ['halaman' => $item['judul']]) ?>
 <?= view('partials/pesan') ?>
 <div class="detail">
-    <div class="detail-poster"><div class="poster">
-        <img src="<?= url_poster($item['poster_flyer']) ?>" alt="Poster <?= esc($item['judul'], 'attr') ?>" width="300" height="400">
-    </div>
-    <?php if ($item['poster_flyer']): ?><p class="jarak-atas"><a href="<?= url_poster($item['poster_flyer']) ?>">Lihat poster ukuran penuh</a></p><?php endif; ?>
+    <div class="detail-poster">
+        <?= gambar_kegiatan($item, '4/5', 'Poster ' . $item['judul']) ?>
+        <?php if ($poster = url_poster($item['poster_flyer'])): ?>
+            <p class="jarak-atas"><a href="<?= $poster ?>">Lihat poster ukuran penuh</a></p>
+        <?php else: ?>
+            <p class="jarak-atas muted teks-kecil">Gambar ini dihitung dari judul kegiatan. Judul lain, gambar lain.</p>
+        <?php endif; ?>
     </div>
     <div>
         <p><?= lencana($item['status_turunan']) ?></p>
@@ -17,12 +20,9 @@
             <dt>Mulai</dt><dd><?= tanggal($item['tanggal_mulai'], 'EEEE, d MMMM yyyy, HH.mm') ?></dd>
             <dt>Selesai</dt><dd><?= tanggal($item['tanggal_selesai'], 'EEEE, d MMMM yyyy, HH.mm') ?></dd>
             <dt>Tempat</dt><dd><?= esc($item['lokasi'] ?: 'Belum ditentukan') ?></dd>
-            <dt>Pendaftaran</dt><dd>Sampai <?= tanggal($item['batas_daftar'], 'd MMMM yyyy, HH.mm') ?></dd>
+            <dt>Daftar sampai</dt><dd><?= tanggal($item['batas_daftar'], 'd MMMM yyyy, HH.mm') ?></dd>
             <dt>Kategori</dt><dd><?= esc($item['kategori']) ?></dd>
-            <dt>Kuota</dt><dd>
-                <progress class="kuota" max="<?= max(1, (int) $item['kuota']) ?>" value="<?= (int) $item['terisi'] ?>" aria-label="Kuota terisi"></progress>
-                <span class="teks-kecil"><?= (int) $item['terisi'] ?> dari <?= (int) $item['kuota'] ?> kursi terisi</span>
-            </dd>
+            <dt>Sisa kursi</dt><dd><?= max(0, (int) $item['kuota'] - (int) $item['terisi']) ?> dari <?= (int) $item['kuota'] ?></dd>
         </dl>
         <?php if (adalah_staf()): ?>
             <div class="baris">
@@ -56,8 +56,7 @@
             </div>
         <?php endif; ?>
         <?php if ($item['deskripsi']): ?>
-            <hr>
-            <h2>Tentang kegiatan</h2>
+            <h2 class="jarak-atas-besar">Tentang kegiatan</h2>
             <p><?= nl2br(esc($item['deskripsi'])) ?></p>
         <?php endif; ?>
         <?php if ($narasumber !== []): ?>

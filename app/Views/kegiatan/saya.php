@@ -23,14 +23,14 @@
                     <a class="btn" href="<?= site_url('kegiatan') ?>">Cari kegiatan</a>
                 </div>
             <?php else: ?>
-                <?= view('kegiatan/_tabel_saya', ['daftar' => $akanDatang, 'keterangan' => 'Kegiatan yang akan datang']) ?>
+                <?= view('kegiatan/_daftar', ['kegiatan' => $akanDatang, 'berbulan' => true]) ?>
             <?php endif; ?>
         </div></div>
         <div role="tabpanel" id="p-riwayat" aria-labelledby="t2" tabindex="0" hidden><div class="tabpanel-isi">
             <?php if ($riwayat === []): ?>
                 <div class="kosong"><h2>Belum ada riwayat</h2><p>Kegiatan yang selesai atau dibatalkan akan muncul di sini.</p></div>
             <?php else: ?>
-                <?= view('kegiatan/_tabel_saya', ['daftar' => $riwayat, 'keterangan' => 'Selesai atau dibatalkan']) ?>
+                <?= view('kegiatan/_daftar', ['kegiatan' => $riwayat, 'berbulan' => true]) ?>
             <?php endif; ?>
         </div></div>
         <div role="tabpanel" id="p-sertifikat" aria-labelledby="t3" tabindex="0" hidden><div class="tabpanel-isi">

@@ -5,7 +5,7 @@
 </head>
 <body class="layar-penuh">
 <a class="lewati" href="#isi">Lewati ke konten</a>
-<header class="nav-top on-navy">
+<header class="nav-top">
     <div class="wadah">
         <a class="merek" href="<?= site_url('kegiatan') ?>"><?= view('partials/merek') ?></a>
         <nav aria-label="Menu utama" data-nav>
@@ -37,5 +37,6 @@
     <div class="wadah"><p>Portal Kegiatan Kampus. Tugas Pemrograman Framework, STMIK Palangka Raya.</p></div>
 </footer>
 <script src="<?= aset('portal.js') ?>" defer></script>
+<script src="<?= aset('seni.js') ?>" defer></script>
 </body>
 </html>

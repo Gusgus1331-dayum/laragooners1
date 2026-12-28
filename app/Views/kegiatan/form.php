@@ -12,7 +12,8 @@ $tanggal = static fn (string $kolom): string => esc(old($kolom, isset($item[$kol
 <?php if ($kategori === []): ?>
     <div class="alert alert-warn"><div><strong>Belum ada kategori</strong><p><a href="<?= site_url('kategori') ?>">Tambahkan kategori</a> dulu sebelum menyimpan kegiatan.</p></div></div>
 <?php endif; ?>
-<form class="wadah-form" data-validasi method="post" action="<?= esc($action, 'attr') ?>">
+<div class="coba">
+<form data-validasi method="post" action="<?= esc($action, 'attr') ?>">
     <?= csrf_field() ?>
     <div class="field">
         <label for="judul">Judul <span class="wajib">(wajib)</span></label>
@@ -76,4 +77,14 @@ $tanggal = static fn (string $kolom): string => esc(old($kolom, isset($item[$kol
         <?php endif; ?>
     </div>
 </form>
+<div class="coba-gambar">
+    <?php if ($poster = url_poster($item['poster_flyer'] ?? null)): ?>
+        <img src="<?= $poster ?>" alt="Poster saat ini" width="300" height="400">
+        <p class="muted teks-kecil">Kegiatan ini memakai poster yang diunggah.</p>
+    <?php else: ?>
+        <canvas class="seni" data-pratinjau data-judul="" data-kategori="" data-rasio="1/1" role="img" aria-label="Gambar kegiatan dari judul"></canvas>
+        <p class="muted teks-kecil">Ketik judul, gambarnya jadi sendiri. Poster boleh diunggah setelah kegiatan disimpan.</p>
+    <?php endif; ?>
+</div>
+</div>
 <?php $this->endSection() ?>

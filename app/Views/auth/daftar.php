@@ -1,11 +1,12 @@
 <?php $this->extend('layouts/publik') ?>
 <?php $this->section('judul') ?>Buat akun<?php $this->endSection() ?>
 
-<?php $this->section('kelas') ?>auth wadah-sempit<?php $this->endSection() ?>
+<?php $this->section('kelas') ?>wadah halaman auth<?php $this->endSection() ?>
 
 <?php $this->section('konten') ?>
     <?php $isian = session('isian') ?? []; ?>
-    <div class="kartu-umum">
+    <?= seni('Buat akun', 'Lomba', '1/1') ?>
+    <div class="auth-isi">
         <h1>Buat akun</h1>
         <?= view('partials/pesan') ?>
         <form data-validasi method="post" action="<?= site_url('daftar') ?>">

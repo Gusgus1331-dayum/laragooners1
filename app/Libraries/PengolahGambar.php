@@ -143,8 +143,8 @@ class PengolahGambar
         $tinggi = max(1, (int) round(imagesy($gambar) * $lebar / imagesx($gambar)));
         $hasil  = imagecreatetruecolor($lebar, $tinggi);
 
-        // Bagian transparan diisi warna --cream-card.
-        imagefill($hasil, 0, 0, imagecolorallocate($hasil, 0xF3, 0xEB, 0xDC));
+        // Bagian transparan diisi warna --muka.
+        imagefill($hasil, 0, 0, imagecolorallocate($hasil, 0xF9, 0xFA, 0xFB));
         imagecopyresampled($hasil, $gambar, 0, 0, 0, 0, $lebar, $tinggi, imagesx($gambar), imagesy($gambar));
 
         return $hasil;

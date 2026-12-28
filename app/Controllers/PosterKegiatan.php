@@ -48,7 +48,7 @@ class PosterKegiatan extends BaseController
 
     private function temukan(int $id): array
     {
-        return model(KegiatanModel::class)->find($id)
+        return model(KegiatanModel::class)->lengkap(true)->find($id)
             ?? throw PageNotFoundException::forPageNotFound('Kegiatan tidak ditemukan.');
     }
 }

@@ -10,6 +10,7 @@ use App\Models\KegiatanModel;
 use App\Models\NarasumberModel;
 use App\Models\PendaftaranModel;
 use CodeIgniter\Exceptions\PageNotFoundException;
+use CodeIgniter\I18n\Time;
 
 class Kegiatan extends BaseController
 {
@@ -50,8 +51,13 @@ class Kegiatan extends BaseController
             $this->kegiatan->denganFavorit(auth()->id(), $saring['favorit']);
         }
 
+        // Kegiatan terdekat hanya tampil besar di halaman pertama tanpa saringan.
+        $polos = ! $staf && (int) $this->ambil('page') < 2
+            && $saring === ['cari' => '', 'kategori' => '', 'status' => 'berjalan', 'urut' => 'terdekat', 'favorit' => false];
+
         return view($staf ? 'kegiatan/kelola' : 'kegiatan/index', [
             'kegiatan'      => $this->kegiatan->paginate($staf ? 20 : 6),
+            'utama'         => $polos ? $this->kegiatan->berikutnya() : null,
             'pager'         => $this->kegiatan->pager,
             'saring'        => $saring,
             'pilihanStatus' => $status,
@@ -76,7 +82,15 @@ class Kegiatan extends BaseController
 
     public function statistik()
     {
-        return view('kegiatan/statistik', ['ringkasan' => $this->kegiatan->ringkasanKategori()]);
+        // 30 minggu penuh mulai hari Minggu: 21 minggu ke belakang, minggu ini, dan 8 minggu ke depan.
+        $awal  = Time::today()->subDays((int) date('w') + 21 * 7);
+        $akhir = $awal->addDays(30 * 7 - 1);
+
+        return view('kegiatan/statistik', [
+            'awal'      => $awal,
+            'hari'      => $this->kegiatan->perHari($awal->toDateString(), $akhir->toDateString()),
+            'ringkasan' => $this->kegiatan->ringkasanKategori(),
+        ]);
     }
 
     public function tambah()

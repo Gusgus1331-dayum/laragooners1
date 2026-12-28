@@ -35,18 +35,19 @@ Fase 3 lengkap. v1.1 sampai v1.4 digabung ke `main` 28 Desember 2026 setelah "ok
 | v1.4 | `fitur/log-aktivitas` | Log aktivitas, pemeriksaan pemantau (FR-P31, P32) |
 
 ## Sedang dikerjakan
-v1.5 tampilan baru di branch `fitur/desain-baru`. Baru contoh dan catatan, **aplikasi belum diubah**.
-- Acuan: `docs/desain/contoh-d.html`, buka di browser. D adalah arah yang dipilih. Halaman C hanya sumber ide grafik kotak.
-- Halaman tenang (abu dingin, font Funnel Display dan Funnel Sans dari npm `@fontsource-variable`, disimpan lokal). Warna hanya dari poster.
-- Kegiatan tanpa poster mendapat gambar yang dihitung dari judul dan kategori: Seminar medan aliran, Lomba ubin Truchet, Pelatihan quadtree, Kunjungan garis kontur. Judul sama harus selalu menghasilkan gambar sama. Kodenya ada di fungsi `gambar()`. Poster unggahan admin tetap dipakai.
-- Belum dirancang: kategori buatan admin di luar empat itu, halaman staf, login, profil, Kegiatan Saya, dan warna PDF.
-- Fitur, rute, dan data tidak berubah.
+v1.5 tampilan baru di branch `fitur/desain-baru`. **Selesai dikerjakan, menunggu "oke" jonjon.** CHANGELOG, `main`, dan tag belum disentuh.
+- Desain D sudah dipakai di semua halaman: publik, mahasiswa, staf, login, daftar akun, galat, dan PDF.
+- Grafik kotak per hari ada di halaman Statistik: 21 minggu ke belakang sampai 8 minggu ke depan. Kegiatan beberapa hari dihitung di hari mulainya. Draft tidak dihitung.
+- Beranda menampilkan besar kegiatan terdekat yang masih dibuka, hanya jika tidak sedang menyaring.
+- Form kegiatan menampilkan gambar yang berubah saat judul diketik.
+- Kategori buatan admin memakai salah satu dari empat algoritma dengan palet lain, dipilih dari nama kategorinya. Mengganti judul atau nama kategori mengganti gambarnya.
+- Dicek otomatis di Chromium: 30 halaman, 360, 768, 1280 px, dua mode. Tidak ada geser samping, galat skrip, atau teks berkontras di bawah 4,5:1. Belum dicek di Firefox, Safari, dan HP sungguhan.
 
 ## Pertanyaan atau tugas untuk jonjon
-- Apakah grafik kotak dari contoh C ditaruh di halaman Statistik? (saran: ya)
+- Poster contoh lama (biru tua dan merah) masih menempel di data contoh, jadi menutupi gambar otomatis. Dilepas atau dibiarkan?
 
 ## Langkah berikutnya
-- Terapkan desain D ke seluruh halaman, tes, lalu minta jonjon mengecek. Unggah foto dan unduh PDF sudah jalan di Laragon jonjon.
+- Setelah "oke": isi CHANGELOG, gabungkan ke `main`, tag v1.5.
 - Tag v1.1 sampai v1.4 di-push jonjon dari laptop, karena push tag dari sesi cloud ditolak (403).
 
 ## Keputusan jonjon, 28 Desember 2026

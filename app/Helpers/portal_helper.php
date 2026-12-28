@@ -51,9 +51,9 @@ function menu_aktif(string $path): string
 }
 
 /**
- * URL poster kegiatan, atau gambar bawaan jika belum ada. Poster sebelum v0.6 ada di folder `kegiatan`.
+ * URL poster unggahan, atau null jika belum ada. Poster sebelum v0.6 ada di folder `kegiatan`.
  */
-function url_poster(?string $berkas): string
+function url_poster(?string $berkas): ?string
 {
     foreach (['poster' => config('Portal')->folderPoster, 'kegiatan' => FCPATH . 'uploads/kegiatan/'] as $folder => $lokasi) {
         if ($berkas && is_file($lokasi . $berkas)) {
@@ -61,7 +61,40 @@ function url_poster(?string $berkas): string
         }
     }
 
-    return aset('poster/placeholder.svg');
+    return null;
+}
+
+/**
+ * Gambar yang dihitung seni.js dari judul dan kategori. Tanpa $alt, gambar dianggap hiasan.
+ */
+function seni(string $judul, string $kategori, string $rasio, string $alt = ''): string
+{
+    return '<canvas class="seni" data-judul="' . esc($judul, 'attr') . '" data-kategori="' . esc($kategori, 'attr') . '" data-rasio="' . $rasio . '" '
+        . ($alt === '' ? 'aria-hidden="true"' : 'role="img" aria-label="' . esc($alt, 'attr') . '"') . '></canvas>';
+}
+
+/**
+ * Poster unggahan jika ada, selain itu gambar dari judul. $rasio hanya untuk gambar dari judul.
+ */
+function gambar_kegiatan(array $item, string $rasio, string $alt = '', bool $kecil = false): string
+{
+    $url = url_poster(($kecil ? $item['poster_kartu'] : null) ?? $item['poster_flyer']);
+
+    return $url === null
+        ? seni($item['judul'], $item['kategori'], $rasio, $alt)
+        : '<img src="' . $url . '" alt="' . esc($alt, 'attr') . '" width="300" height="400"' . ($kecil ? ' loading="lazy"' : '') . '>';
+}
+
+/**
+ * Keterangan kursi untuk calon peserta.
+ */
+function sisa_kursi(array $item): string
+{
+    return match ($item['status_turunan']) {
+        'dibuka'  => 'Sisa ' . ((int) $item['kuota'] - (int) $item['terisi']) . ' dari ' . (int) $item['kuota'] . ' kursi',
+        'ditutup' => 'Pendaftaran ditutup',
+        default   => ucfirst($item['status_turunan']),
+    };
 }
 
 /**

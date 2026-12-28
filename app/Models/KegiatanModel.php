@@ -224,6 +224,46 @@ class KegiatanModel extends Model
         ];
     }
 
+    /**
+     * Kegiatan terdekat yang masih bisa didaftari, untuk bagian atas beranda.
+     */
+    public function berikutnya(): ?array
+    {
+        return $this->lengkap(false)->berstatus('dibuka')->orderBy('tanggal_mulai')->orderBy('kegiatan.id')->first();
+    }
+
+    /**
+     * Kegiatan terbit per tanggal mulai, untuk kotak di halaman Statistik. Hanya judul dan jumlah hadir, tanpa data pribadi (AC-P33.1).
+     *
+     * @return array<string, array{judul: list<string>, hadir: int, akan: bool}>
+     */
+    public function perHari(string $awal, string $akhir): array
+    {
+        $kini  = Time::now()->toDateTimeString();
+        $hasil = [];
+        $semua = $this->builder()
+            ->select('judul, tanggal_mulai')
+            ->select("(SELECT COUNT(*) FROM pendaftaran p WHERE p.kegiatan_id = kegiatan.id AND p.status = 'terdaftar' AND p.hadir = 1) AS hadir", false)
+            ->where('status', 'terbit')
+            ->where('tanggal_mulai >=', $awal . ' 00:00:00')
+            ->where('tanggal_mulai <=', $akhir . ' 23:59:59')
+            ->orderBy('tanggal_mulai')
+            ->get()
+            ->getResultArray();
+
+        foreach ($semua as $item) {
+            $hari = &$hasil[substr($item['tanggal_mulai'], 0, 10)];
+            $hari ??= ['judul' => [], 'hadir' => 0, 'akan' => false];
+
+            $hari['judul'][] = $item['judul'];
+            $hari['hadir'] += (int) $item['hadir'];
+            $hari['akan'] = $hari['akan'] || $item['tanggal_mulai'] > $kini;
+            unset($hari);
+        }
+
+        return $hasil;
+    }
+
     public function ringkasanKategori(): array
     {
         return $this->builder()
