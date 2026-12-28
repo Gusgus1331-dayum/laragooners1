@@ -38,6 +38,7 @@ final class DataKegiatanTest extends CIUnitTestCase
             ['tanggal_mulai' => ''], ['tanggal_selesai' => '2027-02-30T09:00'], ['batas_daftar' => 'besok'],
             ['tanggal_selesai' => '2027-02-10T08:59'],
             ['batas_daftar' => '2027-02-10T09:01'],
+            ['buka_daftar' => 'besok'], ['buka_daftar' => '2027-02-09T00:00'], ['buka_daftar' => '2027-02-08T23:59'],
             ['status' => 'selesai'],
             ['judul' => ['larik']],
         ];
@@ -57,15 +58,31 @@ final class DataKegiatanTest extends CIUnitTestCase
         }
     }
 
+    public function testBukaDaftarDisimpanDanBolehKosong(): void
+    {
+        $this->actingAs($this->buatAkun('admin'));
+        $this->kirim('kegiatan/simpan', $this->isiForm(['buka_daftar' => '2027-02-08T23:58']))->assertSessionHas('success');
+        $this->seeInDatabase('kegiatan', ['buka_daftar' => '2027-02-08 23:58:00']);
+        $id = $this->db->table('kegiatan')->get()->getRow()->id;
+
+        $this->kirim("kegiatan/{$id}/update", $this->isiForm(['buka_daftar' => '']))->assertSessionHas('success');
+        $this->seeInDatabase('kegiatan', ['id' => $id, 'buka_daftar' => null]);
+    }
+
     // AC-P12.2: hitungan PHP dan saringan SQL harus sama di setiap kombinasi.
     public function testStatusTurunan(): void
     {
         $a = $this->buatAkun('mahasiswa', 'a@uji.test');
 
-        // [harapan, status, batas, mulai, selesai (jam dari sekarang), kuota]. Setiap kegiatan punya 1 pendaftar.
+        // [harapan, status, batas, mulai, selesai (jam dari sekarang), kuota, buka (boleh kosong)]. Setiap kegiatan punya 1 pendaftar.
         $kasus = [
             ['dibuka', 'terbit', 1, 2, 3, 2],
             ['penuh', 'terbit', 1, 2, 3, 1],
+            ['dibuka', 'terbit', 1, 2, 3, 2, -1],
+            ['penuh', 'terbit', 1, 2, 3, 1, -1],
+            ['segera', 'terbit', 2, 3, 4, 2, 1],
+            ['segera', 'terbit', 2, 3, 4, 1, 1],
+            ['draft', 'draft', 2, 3, 4, 2, 1],
             ['ditutup', 'terbit', -1, 2, 3, 2],
             ['ditutup', 'terbit', -1, 2, 3, 1],
             ['ditutup', 'terbit', -2, -1, 3, 2],
@@ -76,10 +93,12 @@ final class DataKegiatanTest extends CIUnitTestCase
         ];
         $harapan = [];
 
-        foreach ($kasus as [$hasil, $status, $batas, $mulai, $selesai, $kuota]) {
+        foreach ($kasus as $satu) {
+            [$hasil, $status, $batas, $mulai, $selesai, $kuota] = $satu;
             $id = $this->buatKegiatan([
                 'status' => $status, 'kuota' => $kuota, 'batas_daftar' => $this->jam($batas),
                 'tanggal_mulai' => $this->jam($mulai), 'tanggal_selesai' => $this->jam($selesai),
+                'buka_daftar' => isset($satu[6]) ? $this->jam($satu[6]) : null,
             ]);
             $this->daftarkan($a->id, $id);
             $harapan[$hasil][] = $id;

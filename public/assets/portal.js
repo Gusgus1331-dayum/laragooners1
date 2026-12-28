@@ -135,6 +135,13 @@
       el.setAttribute('aria-invalid', 'false');
       ['blur', 'change', 'input', 'invalid'].forEach(ev => el.addEventListener(ev, () => campur(el, ev === 'blur' ? pesanDari(el) : '')));
     });
+    // Tanggal yang harus berurutan: [data-setelah="id"] tidak menerima waktu sebelum isian itu.
+    form.querySelectorAll('[data-setelah]').forEach(el => {
+      const awal = document.getElementById(el.dataset.setelah);
+      const batasi = () => { el.min = awal.value; };
+      awal.addEventListener('input', batasi);
+      batasi();
+    });
     form.addEventListener('submit', e => {
       if (form.checkValidity()) return;
       e.preventDefault();

@@ -40,19 +40,24 @@ $tanggal = static fn (string $kolom): string => esc(old($kolom, isset($item[$kol
             <input id="lokasi" name="lokasi" maxlength="150" value="<?= $nilai('lokasi') ?>">
         </div>
         <div class="field">
-            <label for="tanggal_mulai">Mulai <span class="wajib">(wajib)</span></label>
-            <input id="tanggal_mulai" name="tanggal_mulai" type="datetime-local" required data-error="e-mulai" value="<?= $tanggal('tanggal_mulai') ?>">
-            <span id="e-mulai" class="galat">Isi tanggal dan jam mulai.</span>
-        </div>
-        <div class="field">
-            <label for="tanggal_selesai">Selesai <span class="wajib">(wajib)</span></label>
-            <input id="tanggal_selesai" name="tanggal_selesai" type="datetime-local" required data-error="e-selesai" value="<?= $tanggal('tanggal_selesai') ?>">
-            <span id="e-selesai" class="galat">Isi tanggal dan jam selesai.</span>
+            <label for="buka_daftar">Pendaftaran dibuka</label>
+            <input id="buka_daftar" name="buka_daftar" type="datetime-local" aria-describedby="h-buka" value="<?= $tanggal('buka_daftar') ?>">
+            <span class="petunjuk" id="h-buka">Kosongkan kalau langsung dibuka.</span>
         </div>
         <div class="field">
             <label for="batas_daftar">Pendaftaran ditutup <span class="wajib">(wajib)</span></label>
-            <input id="batas_daftar" name="batas_daftar" type="datetime-local" required data-error="e-batas" value="<?= $tanggal('batas_daftar') ?>">
-            <span id="e-batas" class="galat">Isi batas daftar, paling lambat saat kegiatan mulai.</span>
+            <input id="batas_daftar" name="batas_daftar" type="datetime-local" required data-setelah="buka_daftar" data-error="e-batas" value="<?= $tanggal('batas_daftar') ?>">
+            <span id="e-batas" class="galat">Isi tanggal dan jam, harus setelah pendaftaran dibuka.</span>
+        </div>
+        <div class="field">
+            <label for="tanggal_mulai">Acara mulai <span class="wajib">(wajib)</span></label>
+            <input id="tanggal_mulai" name="tanggal_mulai" type="datetime-local" required data-setelah="batas_daftar" data-error="e-mulai" value="<?= $tanggal('tanggal_mulai') ?>">
+            <span id="e-mulai" class="galat">Isi tanggal dan jam, tidak boleh sebelum pendaftaran ditutup.</span>
+        </div>
+        <div class="field">
+            <label for="tanggal_selesai">Acara selesai <span class="wajib">(wajib)</span></label>
+            <input id="tanggal_selesai" name="tanggal_selesai" type="datetime-local" required data-setelah="tanggal_mulai" data-error="e-selesai" value="<?= $tanggal('tanggal_selesai') ?>">
+            <span id="e-selesai" class="galat">Isi tanggal dan jam, tidak boleh sebelum acara mulai.</span>
         </div>
         <div class="field">
             <label for="kuota">Kuota <span class="wajib">(wajib)</span></label>

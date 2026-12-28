@@ -1,5 +1,21 @@
 # Catatan Versi
 
+## v1.8 - 28 Desember 2026
+
+Pendaftaran punya tanggal dibuka, dan urutan tanggalnya tidak bisa terbalik lagi.
+
+Tim perlu menjalankan `php spark migrate` setelah `git pull`. Cadangkan database dulu, lalu tekan Ctrl+F5 sekali di browser. Tidak perlu `composer install`.
+
+### Ditambah
+- Isian "Pendaftaran dibuka" di form kegiatan. Boleh dikosongkan kalau langsung dibuka.
+- Status "Segera" untuk kegiatan yang pendaftarannya belum dibuka. Mahasiswa bisa melihat tanggal bukanya, tetapi belum bisa mendaftar.
+
+### Diubah
+- Isian "Mulai" dan "Selesai" menjadi "Acara mulai" dan "Acara selesai", supaya tidak tertukar dengan tanggal pendaftaran.
+
+### Diperbaiki
+- Tanggal pendaftaran ditutup harus setelah tanggal dibuka. Form langsung memberi tahu kalau urutan tanggalnya salah.
+
 ## v1.7 - 28 Desember 2026
 
 Poster bisa dihapus, dan foto yang dihapus benar-benar hilang.

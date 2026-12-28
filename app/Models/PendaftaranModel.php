@@ -29,6 +29,7 @@ class PendaftaranModel extends Model
                 'dibuka'  => null,
                 'penuh'   => 'Kuota kegiatan ini sudah penuh.',
                 'ditutup' => 'Pendaftaran kegiatan ini sudah ditutup.',
+                'segera'  => 'Pendaftaran kegiatan ini belum dibuka.',
                 'selesai' => 'Kegiatan ini sudah selesai.',
                 default   => 'Kegiatan ini belum dibuka.',
             };

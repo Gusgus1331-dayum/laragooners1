@@ -153,6 +153,7 @@ function sisa_kursi(array $item): string
 {
     return match ($item['status_turunan']) {
         'dibuka'  => 'Sisa ' . ((int) $item['kuota'] - (int) $item['terisi']) . ' dari ' . (int) $item['kuota'] . ' kursi',
+        'segera'  => 'Pendaftaran dibuka ' . tanggal($item['buka_daftar'], 'd MMMM, HH.mm'),
         'ditutup' => 'Pendaftaran ditutup',
         default   => ucfirst($item['status_turunan']),
     };

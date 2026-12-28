@@ -11,7 +11,7 @@ class KegiatanModel extends Model
     protected $returnType    = 'array';
     protected $allowedFields = [
         'judul', 'kategori_id', 'kuota', 'poster_kartu', 'poster_flyer', 'deskripsi', 'lokasi',
-        'tanggal_mulai', 'tanggal_selesai', 'batas_daftar', 'status', 'catatan_acara',
+        'tanggal_mulai', 'tanggal_selesai', 'buka_daftar', 'batas_daftar', 'status', 'catatan_acara',
     ];
     protected $useTimestamps = true;
     protected $afterFind     = ['isiStatusTurunan'];
@@ -55,7 +55,7 @@ class KegiatanModel extends Model
     }
 
     /**
-     * Status menurut PRD 6.4. Urutan pemeriksaannya penting.
+     * Status menurut PRD 6.4, ditambah `segera` untuk pendaftaran yang belum dibuka. Urutan pemeriksaannya penting.
      */
     public static function statusTurunan(array $item): string
     {
@@ -65,6 +65,7 @@ class KegiatanModel extends Model
             $item['status'] !== 'terbit'              => 'draft',
             $kini > $item['tanggal_selesai']          => 'selesai',
             $kini > $item['batas_daftar']             => 'ditutup',
+            $kini < $item['buka_daftar']              => 'segera',
             (int) $item['terisi'] >= (int) $item['kuota'] => 'penuh',
             default                                   => 'dibuka',
         };
@@ -86,10 +87,16 @@ class KegiatanModel extends Model
         return match ($status) {
             'selesai' => $this->where('tanggal_selesai <', $kini),
             'ditutup' => $this->where('tanggal_selesai >=', $kini)->where('batas_daftar <', $kini),
-            'penuh'   => $this->where('batas_daftar >=', $kini)->where(self::TERISI . ' >= kegiatan.kuota', null, false),
-            'dibuka'  => $this->where('batas_daftar >=', $kini)->where(self::TERISI . ' < kegiatan.kuota', null, false),
+            'segera'  => $this->where('batas_daftar >=', $kini)->where('buka_daftar >', $kini),
+            'penuh'   => $this->sedangDibuka($kini)->where(self::TERISI . ' >= kegiatan.kuota', null, false),
+            'dibuka'  => $this->sedangDibuka($kini)->where(self::TERISI . ' < kegiatan.kuota', null, false),
             default   => $this->where('tanggal_selesai >=', $kini),
         };
+    }
+
+    private function sedangDibuka(string $kini): static
+    {
+        return $this->where('batas_daftar >=', $kini)->groupStart()->where('buka_daftar', null)->orWhere('buka_daftar <=', $kini)->groupEnd();
     }
 
     /**
@@ -108,7 +115,7 @@ class KegiatanModel extends Model
             $this->where('kategori_id', $saring['kategori']);
         }
 
-        if (in_array($saring['status'], ['berjalan', 'dibuka', 'penuh', 'ditutup', 'selesai', 'draft'], true)) {
+        if (in_array($saring['status'], ['berjalan', 'segera', 'dibuka', 'penuh', 'ditutup', 'selesai', 'draft'], true)) {
             $this->berstatus($saring['status']);
         }
 
@@ -125,8 +132,9 @@ class KegiatanModel extends Model
     public static function galatTanggal(array $data): ?string
     {
         return match (true) {
-            $data['tanggal_selesai'] < $data['tanggal_mulai'] => 'Tanggal selesai tidak boleh sebelum tanggal mulai.',
-            $data['batas_daftar'] > $data['tanggal_mulai']    => 'Batas daftar tidak boleh setelah tanggal mulai.',
+            $data['tanggal_selesai'] < $data['tanggal_mulai'] => 'Acara selesai tidak boleh sebelum acara mulai.',
+            $data['batas_daftar'] > $data['tanggal_mulai']    => 'Pendaftaran harus ditutup sebelum atau tepat saat acara mulai.',
+            $data['buka_daftar'] >= $data['batas_daftar']     => 'Pendaftaran harus ditutup setelah tanggal dibuka.',
             default                                           => null,
         };
     }
