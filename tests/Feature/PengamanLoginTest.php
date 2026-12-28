@@ -147,6 +147,23 @@ final class PengamanLoginTest extends CIUnitTestCase
         $this->kirim('login', ['email' => self::EMAIL, 'password' => 'Rahasia123'])->assertRedirectTo(site_url('kegiatan'));
     }
 
+    public function testNimDanEmailBerbagiHitunganGagal(): void
+    {
+        $this->kirim('daftar', ['nama' => 'Uji', 'nim' => 'C2024000001', 'email' => self::EMAIL, 'password' => 'Rahasia123', 'konfirmasi' => 'Rahasia123']);
+
+        foreach ([self::EMAIL, 'C2024000001', self::EMAIL, 'c2024000001', 'C2024000001'] as $isian) {
+            $this->kirim('login', ['email' => $isian, 'password' => 'Salah12345']);
+        }
+
+        foreach ([self::EMAIL, 'C2024000001'] as $isian) {
+            $this->kirim('login', ['email' => $isian, 'password' => 'Rahasia123']);
+            $this->assertFalse(auth()->loggedIn());
+        }
+
+        $this->maju(30);
+        $this->kirim('login', ['email' => 'C2024000001', 'password' => 'Rahasia123'])->assertRedirectTo(site_url('kegiatan'));
+    }
+
     // AC-P03.4
     public function testRegistrasiKesebelasDitolak(): void
     {

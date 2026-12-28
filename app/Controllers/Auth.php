@@ -4,11 +4,12 @@ namespace App\Controllers;
 
 use App\Libraries\AuditLogger;
 use App\Libraries\LoginThrottle;
+use App\Models\UserModel;
 use CodeIgniter\Shield\Authentication\Authenticators\Session;
 
 class Auth extends BaseController
 {
-    private const PESAN_GAGAL = 'Email atau kata sandi salah. Kalau sudah beberapa kali gagal, tunggu sebentar lalu coba lagi.';
+    private const PESAN_GAGAL = 'NIM, email, atau kata sandi salah. Kalau sudah beberapa kali gagal, tunggu sebentar lalu coba lagi.';
 
     public function login()
     {
@@ -22,8 +23,17 @@ class Auth extends BaseController
             'password' => (string) $this->request->getPost('password'),
         ];
 
-        if (! $this->validateData($input, ['email' => 'required|valid_email|max_length[190]', 'password' => 'required'])) {
+        // Kolom `email` juga menerima NIM.
+        $pakaiNim = ! str_contains($input['email'], '@');
+        $aturan   = $pakaiNim ? 'required|regex_match[/\A[a-z0-9]{8,20}\z/]' : 'required|valid_email|max_length[190]';
+
+        if (! $this->validateData($input, ['email' => $aturan, 'password' => 'required'])) {
             return $this->gagal();
+        }
+
+        // NIM diganti emailnya sebelum dihitung pembatas, supaya NIM dan email satu akun berbagi hitungan gagal.
+        if ($pakaiNim) {
+            $input['email'] = model(UserModel::class)->emailDariNim($input['email']) ?? $input['email'];
         }
 
         $pembatas = new LoginThrottle();
@@ -65,7 +75,7 @@ class Auth extends BaseController
 
     private function gagal()
     {
-        // Hanya email yang diisi ulang. Kata sandi tidak boleh tersimpan di sesi.
+        // Hanya NIM atau email yang diisi ulang. Kata sandi tidak boleh tersimpan di sesi.
         return redirect()->to(site_url('login'))
             ->with('email', (string) $this->request->getPost('email'))
             ->with('error', self::PESAN_GAGAL);

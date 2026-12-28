@@ -50,21 +50,28 @@ v1.8 `claude/relaxed-carson-8hsomn`: tanggal pendaftaran dibuka (FR-P11, FR-P12,
 - Perlu `php spark migrate` (kolom baru `buka_daftar`). Cadangkan database dulu.
 - Dicek di Chromium pada 360, 768, 1280 px dan dua mode.
 
+v1.9 `claude/relaxed-carson-8hsomn`: masuk dengan NIM (FR-P02, FR-P03). Digabung ke `main` 28 Desember 2026 setelah "oke" jonjon.
+- Mahasiswa bisa masuk dengan NIM atau email. Staf tetap memakai email. Tidak perlu migrasi.
+- NIM dan email dari akun yang sama berbagi hitungan gagal login, jadi kunci bertahap tidak bisa diakali.
+- Akun lama tanpa NIM, termasuk Mahasiswa Demo, hanya bisa masuk dengan email.
+- Pengunjung luar tidak punya akun. Mereka melihat kegiatan tanpa login (PRD, role Tamu).
+- 3 poster lama di `public/uploads/kegiatan/` dihapus dari Git setelah disetujui jonjon.
+
 ## Sedang dikerjakan
 Tidak ada.
 
 ## Pertanyaan atau tugas untuk jonjon
-- Bolehkah 3 poster lama di `public/uploads/kegiatan/` dihapus? Berkasnya ada di Git. Sekarang tombol hapus menghilangkannya dari halaman, tetapi berkasnya tetap di folder.
+Tidak ada.
 
 ## Langkah berikutnya
-- Menunggu jawaban jonjon soal 3 poster lama dan laporan tim setelah mencoba v1.8.
-- Tag v1.8 dan seterusnya dibuat dan didorong dari laptop jonjon, karena dari sesi cloud ditolak (403).
+- Menunggu laporan tim setelah mencoba v1.9.
+- Tag v1.9 dan seterusnya dibuat dan didorong dari laptop jonjon, karena dari sesi cloud ditolak (403).
 
 ## Keputusan jonjon, 28 Desember 2026
 - NIM: huruf dan angka, 8 sampai 20 karakter, otomatis huruf besar. Email bebas, labelnya "Email".
 - Role `admin` tetap. `viewer` menjadi `mahasiswa`. `superadmin` dibuat lewat seeder.
 - Semua akun sekarang hanya percobaan. Kata sandi demo boleh diganti lewat `.env`.
-- Gagal login selalu menampilkan: "Email atau kata sandi salah. Kalau sudah beberapa kali gagal, tunggu sebentar lalu coba lagi". Percobaan selama terkunci ditolak dan tidak menambah hukuman.
+- Gagal login selalu menampilkan: "NIM, email, atau kata sandi salah. Kalau sudah beberapa kali gagal, tunggu sebentar lalu coba lagi". Percobaan selama terkunci ditolak dan tidak menambah hukuman.
 - Kotak "Ingat saya" terlihat semua orang dengan tulisan khusus mahasiswa. Untuk staf diabaikan server.
 - Fase 1 dibagi menjadi v0.1 sampai v0.4. Target demo 30 Januari 2027.
 
@@ -85,7 +92,6 @@ Tidak ada.
 - Ringkasan mahasiswa ada di Kegiatan Saya. Alamat `/dashboard` untuk mahasiswa diarahkan ke sana.
 - Kata sandi superadmin tidak bisa direset dari Akun staf, dan akun superadmin hanya dibuat lewat seeder.
 - Satu unggahan poster menghasilkan ukuran kartu (400 px) dan flyer (1200 px).
-- Poster lama di `public/uploads/kegiatan/` tetap dibaca dan tidak dihapus, karena berkasnya ada di Git.
 - Setelah daftar akun, mahasiswa diarahkan ke halaman login.
 - Shield memakai tabel `akun`. Tabel `users` lama tetap utuh sebagai cadangan.
 - `login_attempts` di PRD digantikan `auth_logins`, dan `remember_tokens` digantikan `auth_remember_tokens`, keduanya bawaan Shield.
