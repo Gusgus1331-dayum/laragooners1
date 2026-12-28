@@ -1,6 +1,6 @@
 # Catatan Versi
 
-## Calon v0.1 (belum dirilis)
+## v0.1 - 28 Desember 2026
 
 Persiapan proyek. Tampilan belum berubah.
 
