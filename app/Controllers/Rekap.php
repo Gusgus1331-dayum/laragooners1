@@ -40,15 +40,22 @@ class Rekap extends BaseController
     {
         $this->kegiatanTerlihat($id);
         $item   = model(KegiatanModel::class)->rekap(boleh_kelola())->find($id);
-        $semua  = array_column(model(DokumentasiModel::class)->milik($id), 'thumbnail');
+        $semua  = model(DokumentasiModel::class)->milik($id);
         $gambar = PengolahGambar::dokumentasi();
+        $foto   = [];
+
+        // Memakai versi kecil dari setiap foto, supaya PDF tetap ringan.
+        foreach (array_slice($semua, 0, self::FOTO_LAPORAN) as $satu) {
+            $foto[] = ['gambar' => $gambar->dataJpeg($satu['thumbnail']), 'keterangan' => $satu['keterangan']];
+        }
 
         $pdf = PembuatPdf::buat('pdf/laporan', [
             'item'       => $item,
             'narasumber' => model(NarasumberModel::class)->milik($id),
             'jumlahFoto' => count($semua),
-            'foto'       => array_filter(array_map($gambar->dataJpeg(...), array_slice($semua, 0, self::FOTO_LAPORAN))),
-        ]);
+            'foto'       => array_values(array_filter($foto, static fn (array $satu): bool => $satu['gambar'] !== null)),
+            'poster'     => PengolahGambar::poster()->dataJpeg((string) $item['poster_kartu']),
+        ], nomorHalaman: true);
         AuditLogger::catat('unduh laporan', 'kegiatan ' . $id);
 
         return $this->kirimPdf('laporan-kegiatan-' . $id . '.pdf', $pdf);

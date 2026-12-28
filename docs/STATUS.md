@@ -75,7 +75,11 @@ v1.11 `claude/relaxed-carson-8hsomn`: ubah data peserta lewat persetujuan admin 
 - Dicek di Chromium pada 360, 768, 1280 px dan dua mode.
 
 ## Sedang dikerjakan
-Tidak ada.
+Calon v1.12 di branch `claude/relaxed-carson-8hsomn` (FR-P28). **Menunggu "oke" jonjon.** Tidak perlu migrasi.
+- Laporan PDF disusun ulang: kop, ringkasan, detail acara dengan poster, tema dan deskripsi, alur waktu, narasumber, kehadiran, catatan, dokumentasi. Ada nomor halaman dan keterangan foto.
+- Foto di PDF tetap memakai versi kecil 400 px, dua per baris, maksimal 12. Contoh 12 foto dan poster: 4 halaman, sekitar 340 KB, jadi dalam 0,2 detik di server uji.
+- Huruf PDF memakai Helvetica supaya ringan. Karakter yang tidak ada di sana memakai DejaVu Sans.
+- "Alur waktu" berasal dari tanggal pendaftaran dan acara. Belum ada isian khusus untuk susunan acara.
 
 ## Pertanyaan atau tugas untuk jonjon
 Tidak ada.
