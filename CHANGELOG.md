@@ -1,5 +1,14 @@
 # Catatan Versi
 
+## v1.6 - 28 Desember 2026
+
+Dashboard admin menunjukkan apa yang perlu diurus.
+
+Tim tidak perlu menjalankan `composer install` atau `migrate`. Setelah `git pull`, tekan Ctrl+F5 sekali di browser.
+
+### Ditambah
+- Bagian "Perlu dikerjakan" di dashboard: kegiatan yang belum ditandai hadir, belum ada poster, dan masih draft. Klik kegiatannya untuk langsung mengurusnya. Hanya untuk admin dan superadmin.
+
 ## v1.5 - 28 Desember 2026
 
 Tampilan baru di semua halaman, dan admin bisa memasang foto kampus.
