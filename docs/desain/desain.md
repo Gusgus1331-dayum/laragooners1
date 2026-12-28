@@ -29,7 +29,8 @@ Nilai gelap ditulis dua kali di `portal.css` (ikut sistem dan dipaksa tombol). K
 
 - Tampilkan lewat helper `gambar_kegiatan($item, $rasio, $alt, kecil: true)`. Helper memilih poster unggahan dulu, baru canvas.
 - Seminar: medan aliran. Lomba: ubin Truchet. Pelatihan: quadtree. Kunjungan: garis kontur. Kategori lain memakai salah satu algoritma itu dengan palet lain, dipilih dari namanya.
-- Rasio: beranda 4/3, detail 4/5, baris daftar 15/4, form dan login 1/1.
+- Poster dan foto unggahan tidak pernah dipotong. Di daftar, tingginya dibatasi dan rasionya mengikuti berkas asli.
+- Rasio gambar dari judul: beranda 4/3, detail 4/5, baris daftar 15/4, form dan login 1/1.
 - Di daftar gambar hanya hiasan (`aria-hidden`), karena judulnya sudah tertulis. Di detail wajib ada `$alt`.
 
 ## Komponen
