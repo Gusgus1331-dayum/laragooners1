@@ -94,7 +94,7 @@ v1.13.1 `claude/jolly-einstein-4f2yto`: foto kampus tidak buram lagi. Digabung k
 - Disimpan selebar 2560 px, dulu 1400 px dan 250 KB. Foto lama harus diunggah ulang.
 
 ## Sedang dikerjakan
-Tidak ada.
+Calon v1.13.2 `claude/jolly-einstein-4f2yto`: Keluar menjadi tombol berikon di semua menu, menempel di bawah menu staf, dan ada di halaman Profil pada HP. Menunggu "oke" jonjon. Tidak perlu migrasi.
 
 ## Pertanyaan atau tugas untuk jonjon
 - CSV tidak bisa menyimpan warna atau lebar kolom. Kalau mau, rekap bisa dibuat juga sebagai berkas Excel (.xlsx).

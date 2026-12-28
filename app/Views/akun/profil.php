@@ -2,7 +2,7 @@
 <?php $this->section('judul') ?>Profil<?php $this->endSection() ?>
 
 <?php $this->section('konten') ?>
-<h1>Profil</h1>
+<div class="baris-sebar"><h1>Profil</h1><?= view('partials/keluar') ?></div>
 <?= view('partials/pesan') ?>
 <?php if ($wajibGanti): ?>
     <div class="alert alert-warn" role="alert"><div><strong>Ganti kata sandi dulu</strong><p>Kata sandimu masih sementara. Halaman lain terbuka setelah kamu menggantinya.</p></div></div>
