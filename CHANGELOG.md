@@ -1,5 +1,19 @@
 # Catatan Versi
 
+## v0.4 - 28 Desember 2026
+
+Login lebih aman dari orang yang mencoba menebak kata sandi. Dengan ini Fase 1 selesai.
+
+**Yang perlu dilakukan tim:** kalau sudah memasang v0.3, tidak ada langkah tambahan. Kalau belum, ikuti langkah v0.3 di bawah.
+
+### Ditambah
+- Akun terkunci sementara jika kata sandi salah berkali-kali: 30 detik setelah gagal ke-5, 2 menit setelah ke-6, 5 menit setelah ke-7, dan 15 menit setelah ke-8 dan seterusnya. Hitungan kembali nol setelah berhasil masuk atau 24 jam tanpa gagal.
+- Batas 20 kali gagal masuk dan 10 kali daftar akun dari satu jaringan dalam 15 menit.
+- Pilihan "Ingat saya selama 7 hari", khusus mahasiswa.
+
+### Diubah
+- Pesan gagal masuk selalu sama, supaya orang lain tidak bisa menebak email mana yang terdaftar.
+
 ## v0.3 - 28 Desember 2026
 
 Mahasiswa bisa membuat akun sendiri, dan setiap role punya hak akses masing-masing.

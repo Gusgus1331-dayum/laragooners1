@@ -5,6 +5,7 @@ namespace App\Filters;
 use CodeIgniter\Filters\FilterInterface;
 use CodeIgniter\HTTP\RequestInterface;
 use CodeIgniter\HTTP\ResponseInterface;
+use CodeIgniter\Shield\Models\RememberModel;
 
 /**
  * Contoh: ['filter' => 'role:admin,superadmin'].
@@ -16,6 +17,11 @@ class RoleFilter implements FilterInterface
     {
         $daftar = $arguments ?? [];
 
+        // Shield tidak memeriksa masa berlaku token "ingat saya", jadi yang kedaluwarsa dibuang dulu.
+        if ($request->getCookie(config('Auth')->sessionConfig['rememberCookieName']) !== null && session('user') === null) {
+            model(RememberModel::class)->purgeOldRememberTokens();
+        }
+
         // Akun yang dinonaktifkan saat masih login langsung dikeluarkan.
         if (auth()->loggedIn() && ! auth()->user()->active) {
             auth()->logout();
@@ -26,7 +32,7 @@ class RoleFilter implements FilterInterface
         }
 
         if (in_array('tamu', $daftar, true)) {
-            return auth()->loggedIn() ? redirect()->to(site_url('kegiatan')) : null;
+            return auth()->loggedIn() ? redirect()->to(site_url('kegiatan'))->withCookies() : null;
         }
 
         if (! auth()->loggedIn()) {

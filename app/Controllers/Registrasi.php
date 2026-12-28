@@ -3,6 +3,7 @@
 namespace App\Controllers;
 
 use App\Libraries\AuditLogger;
+use App\Libraries\LoginThrottle;
 use App\Models\UserModel;
 use CodeIgniter\Database\Exceptions\DatabaseException;
 
@@ -24,6 +25,14 @@ class Registrasi extends BaseController
             'konfirmasi' => (string) $this->request->getPost('konfirmasi'),
         ];
 
+        $pembatas = new LoginThrottle();
+
+        if ($pembatas->daftarDitolak($this->request->getIPAddress())) {
+            $pembatas->catat(LoginThrottle::DITOLAK, $data['email'], false);
+
+            return $this->ulangi($data, ['Terlalu banyak percobaan daftar. Tunggu 15 menit lalu coba lagi.']);
+        }
+
         $aturan = [
             'nama'       => 'required|max_length[100]',
             'nim'        => 'required|regex_match[/\A[A-Z0-9]{8,20}\z/]|is_unique[akun.nim]',
@@ -33,6 +42,8 @@ class Registrasi extends BaseController
         ];
 
         if (! $this->validateData($data, $aturan, $this->pesan())) {
+            $pembatas->catat(LoginThrottle::DAFTAR, $data['email'], false);
+
             return $this->ulangi($data, $this->validator->getErrors());
         }
 
@@ -42,11 +53,13 @@ class Registrasi extends BaseController
             $user = model(UserModel::class)->buatAkun($data, 'mahasiswa');
         } catch (DatabaseException $e) {
             // Dua pendaftaran bersamaan bisa lolos validasi, lalu ditolak indeks unik.
+            $pembatas->catat(LoginThrottle::DAFTAR, $data['email'], false);
             log_message('error', 'Registrasi gagal: ' . $e->getMessage());
 
             return $this->ulangi($data, ['Akun belum tersimpan. Periksa apakah NIM atau email sudah terdaftar, lalu coba lagi.']);
         }
 
+        $pembatas->catat(LoginThrottle::DAFTAR, $data['email'], true, $user->id);
         AuditLogger::catat('daftar akun', '', $user->id);
 
         return redirect()->to(site_url('login'))->with('success', 'Akunmu sudah jadi. Silakan masuk.');

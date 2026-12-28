@@ -10,17 +10,19 @@ Semua ada di branch masing-masing dan bertumpuk berurutan. Belum ada yang masuk 
 | v0.1 | `persiapan-awal` | Persiapan (FR-P35: AC-P35.1 sampai AC-P35.3) |
 | v0.2 | `fitur/tampilan` | Tampilan baru (FR-P34) |
 | v0.3 | `fitur/akun` | Akun, login, hak akses, pencatat aktivitas (FR-P01, P02, P05, P06, P07) |
+| v0.4 | `fitur/pengaman-login` | Kunci bertahap, batas IP, "Ingat saya" (FR-P03, P04) |
 
 - AC-P34.3: daftar, detail, dan login sudah dicek di 360, 768, 1280 px pada dua mode. Profil dan dashboard di Fase 2.
 
 ## Sedang dikerjakan
-- v0.4 Pengaman login (FR-P03, P04)
+- Tidak ada. Fase 1 selesai dikerjakan.
 
 ## Pertanyaan atau tugas untuk jonjon
 - Tag belum ada di GitHub: push tag dari sesi cloud ditolak (403). Perlu di-push jonjon. `v0.0-awal` ada di commit `46cc63e`.
 
 ## Langkah berikutnya
-- Fase 1 selesai setelah v0.4. Fase 2 menunggu jonjon.
+- Jonjon mencoba v0.4 di Laragon, lalu "oke" untuk digabung ke `main`.
+- Setelah itu Fase 2, mulai dari data kegiatan dan kategori (FR-P11 sampai FR-P14).
 
 ## Keputusan jonjon, 28 Desember 2026
 - NIM: huruf dan angka, 8 sampai 20 karakter, otomatis huruf besar. Email bebas, labelnya "Email".
@@ -35,4 +37,5 @@ Semua ada di branch masing-masing dan bertumpuk berurutan. Belum ada yang masuk 
 - Setelah daftar akun, mahasiswa diarahkan ke halaman login.
 - Shield memakai tabel `akun`. Tabel `users` lama tetap utuh sebagai cadangan.
 - `login_attempts` di PRD digantikan `auth_logins`, dan `remember_tokens` digantikan `auth_remember_tokens`, keduanya bawaan Shield.
+- Catatan percobaan login disimpan 8 hari, bukan 24 jam seperti PRD, karena kunci bertahap perlu melihat kegagalan beberapa hari ke belakang.
 - Role lama yang tidak dikenal menjadi `mahasiswa`, yaitu hak paling kecil.

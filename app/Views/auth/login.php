@@ -20,6 +20,10 @@
                 <input id="password" name="password" type="password" autocomplete="current-password" required data-error="e-password">
                 <span id="e-password" class="galat">Isi kata sandi.</span>
             </div>
+            <div class="cek">
+                <input id="ingat" name="ingat" type="checkbox" value="1">
+                <label for="ingat">Ingat saya selama 7 hari (khusus mahasiswa)</label>
+            </div>
             <button class="btn btn-penuh" type="submit">Masuk</button>
         </form>
         <p class="jarak-atas">Belum punya akun? <a href="<?= site_url('daftar') ?>">Daftar</a></p>
