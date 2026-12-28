@@ -8,6 +8,8 @@ use CodeIgniter\I18n\Time;
 
 trait BuatKegiatan
 {
+    private ?string $folderUji = null;
+
     /**
      * Dipanggil otomatis. Poster dari tes tidak boleh masuk ke folder asli.
      */
@@ -15,18 +17,23 @@ trait BuatKegiatan
     {
         $folder = sys_get_temp_dir() . '/portal-uji-' . bin2hex(random_bytes(6));
 
-        foreach (['Poster', 'Narasumber', 'Dokumentasi', 'Kampus'] as $jenis) {
+        foreach (['Poster', 'Narasumber', 'Dokumentasi', 'Kampus', 'Profil'] as $jenis) {
             config('Portal')->{'folder' . $jenis} = "{$folder}/{$jenis}/";
             mkdir("{$folder}/{$jenis}", 0777, true);
         }
+        $this->folderUji = $folder;
     }
 
     protected function tearDownBuatKegiatan(): void
     {
+        // Tes yang gagal sebelum persiapan selesai masih menunjuk folder unggahan asli, yang tidak boleh dihapus.
+        if ($this->folderUji === null) {
+            return;
+        }
+
         helper('filesystem');
-        $folder = dirname(config('Portal')->folderPoster);
-        delete_files($folder, true, false, true);
-        rmdir($folder);
+        delete_files($this->folderUji, true, false, true);
+        rmdir($this->folderUji);
     }
 
     /**
