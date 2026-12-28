@@ -2,6 +2,7 @@
 
 namespace Tests\Feature;
 
+use App\Libraries\PengolahGambar;
 use App\Models\KegiatanModel;
 use CodeIgniter\I18n\Time;
 use CodeIgniter\Test\CIUnitTestCase;
@@ -102,9 +103,9 @@ final class TampilanTest extends CIUnitTestCase
         $this->actingAs($this->buatAkun('admin'));
         $this->get('dashboard')->assertSee('Tambah foto kampus');
 
-        $this->unggahFoto($this->gambar('satu.jpg', 2000, 1000))->assertRedirectTo(site_url('dashboard'));
+        $this->unggahFoto($this->gambar('satu.jpg', 3000, 1500))->assertRedirectTo(site_url('dashboard'));
         $satu = berkas_foto_kampus();
-        $this->assertSame([1400, 700], array_slice(getimagesize(config('Portal')->folderKampus . $satu[0]), 0, 2));
+        $this->assertSame([2560, 1280], array_slice(getimagesize(config('Portal')->folderKampus . $satu[0]), 0, 2));
 
         $this->unggahFoto($this->gambar('dua.jpg', 800, 600));
         $dua = berkas_foto_kampus();
@@ -119,6 +120,25 @@ final class TampilanTest extends CIUnitTestCase
         $this->kirim('foto-kampus/hapus');
         $this->assertSame([], berkas_foto_kampus());
         $this->seeNumRecords(2, 'log_aktivitas', ['aksi' => 'ganti foto kampus']);
+    }
+
+    public function testBatasUnggahFotoKampus(): void
+    {
+        $this->actingAs($this->buatAkun('admin'));
+        $maks = PengolahGambar::maksKampus();
+        $this->assertLessThanOrEqual(5, $maks);
+
+        $berkas = $this->gambar('pas.jpg', 100, 100);
+        file_put_contents($berkas, str_repeat('x', $maks * 1024 * 1024 - filesize($berkas)), FILE_APPEND);
+        clearstatcache();
+        $this->unggahFoto($berkas)->assertRedirectTo(site_url('dashboard'));
+        $ada = berkas_foto_kampus();
+        $this->assertCount(1, $ada);
+
+        file_put_contents($berkas, str_repeat('x', 2048), FILE_APPEND);
+        clearstatcache();
+        $this->unggahFoto($berkas)->assertSessionHas('errors', ['foto' => "Foto maksimal {$maks} MB."]);
+        $this->assertSame($ada, berkas_foto_kampus());
     }
 
     private function unggahFoto(string $berkas)

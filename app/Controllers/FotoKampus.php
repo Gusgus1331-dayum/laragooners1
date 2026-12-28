@@ -18,7 +18,10 @@ class FotoKampus extends BaseController
 
     public function simpan()
     {
-        if (! $this->validateData([], ['foto' => 'uploaded[foto]|' . PengolahGambar::aturan('foto')])) {
+        $maks  = PengolahGambar::maksKampus();
+        $pesan = ['uploaded' => "Pilih foto dulu. Ukurannya maksimal {$maks} MB.", 'max_size' => "Foto maksimal {$maks} MB."] + PengolahGambar::PESAN;
+
+        if (! $this->validateData([], ['foto' => 'uploaded[foto]|' . PengolahGambar::aturan('foto', $maks)], ['foto' => $pesan])) {
             return redirect()->back()->with('errors', $this->validator->getErrors());
         }
 

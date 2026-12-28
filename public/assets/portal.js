@@ -185,7 +185,7 @@
       const ukuran = [...el.files].map(f => f.size);
       const total = ukuran.reduce((a, b) => a + b, 0);
       el.setCustomValidity(
-        ukuran.some(u => u > maksSatu) ? 'Ada foto yang lebih dari 2 MB. Pilih foto yang lebih kecil.'
+        ukuran.some(u => u > maksSatu) ? `Ada foto yang lebih dari ${maksSatu / 1048576} MB. Pilih foto yang lebih kecil.`
           : maksJumlah && ukuran.length > maksJumlah ? `Pilih paling banyak ${maksJumlah} foto.`
           : +maksTotal && total > maksTotal * .95 ? 'Ukuran semua foto terlalu besar. Unggah sebagian dulu.' : '');
       el.reportValidity();

@@ -90,7 +90,9 @@ v1.13 `claude/jolly-einstein-4f2yto` (FR-P01, P08, P09, P10, P30, P34). Digabung
 - Dicek di Chromium pada 360, 768, 1280 px dan dua mode. Belum dicek di Excel, Firefox, Safari, dan HP sungguhan.
 
 ## Sedang dikerjakan
-Tidak ada.
+Calon v1.13.1 `claude/jolly-einstein-4f2yto`: foto kampus tidak buram lagi. Menunggu "oke" jonjon. Tidak perlu migrasi.
+- Unggahan foto kampus maksimal 5 MB, atau mengikuti batas `php.ini` jika lebih kecil. Unggahan lain tetap 2 MB.
+- Disimpan selebar 2560 px, dulu 1400 px dan 250 KB. Foto lama harus diunggah ulang.
 
 ## Pertanyaan atau tugas untuk jonjon
 - CSV tidak bisa menyimpan warna atau lebar kolom. Kalau mau, rekap bisa dibuat juga sebagai berkas Excel (.xlsx).
