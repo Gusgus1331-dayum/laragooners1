@@ -1,5 +1,31 @@
 # Catatan Versi
 
+## v1.5 - 28 Desember 2026
+
+Tampilan baru di semua halaman, dan admin bisa memasang foto kampus.
+
+Tim tidak perlu menjalankan `composer install` atau `migrate`. Setelah `git pull`, tekan Ctrl+F5 sekali di browser.
+
+### Ditambah
+- Foto kampus. Admin dan superadmin mengunggahnya dari dashboard. Fotonya juga tampil di halaman masuk dan buat akun.
+- Beranda menampilkan besar kegiatan terdekat yang masih dibuka.
+- Halaman detail punya panel berisi sisa kursi, batas daftar, dan tombol daftar.
+- Halaman Statistik punya kotak per hari, 21 minggu ke belakang sampai 8 minggu ke depan. Isinya bisa dibuka sebagai tabel.
+- Setiap kategori punya warna sendiri.
+
+### Diubah
+- Warna, huruf, dan tata letak baru untuk mode terang dan gelap. Mode terang dibuat lebih redup supaya nyaman di mata.
+- Tombol lebih tegas dan berikon. Hapus, batalkan, dan nonaktifkan berwarna merah.
+- Tabel staf punya bingkai, kepala tabel biru tua, dan batang kursi terisi. Angka ringkasan rata tengah.
+- Daftar kegiatan dikelompokkan per bulan.
+- Berkas tampilan dan gambar disimpan browser, jadi halaman berikutnya lebih cepat dibuka.
+
+### Diperbaiki
+- Poster dan foto yang diunggah tidak lagi terpotong.
+
+### Dihapus
+- Gambar pengganti poster yang lama. Kegiatan tanpa poster sekarang menampilkan tempat kosong.
+
 ## v1.4 - 28 Desember 2026
 
 Superadmin bisa melihat siapa melakukan apa. Dengan ini Fase 3 lengkap.

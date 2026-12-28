@@ -34,21 +34,17 @@ Fase 3 lengkap. v1.1 sampai v1.4 digabung ke `main` 28 Desember 2026 setelah "ok
 | v1.3 | `fitur/laporan` | Laporan PDF, rekap, riwayat, CSV (FR-P28, P30) |
 | v1.4 | `fitur/log-aktivitas` | Log aktivitas, pemeriksaan pemantau (FR-P31, P32) |
 
+v1.5 `fitur/desain-baru`: tampilan baru, tempat poster 3:4, foto kampus, kotak statistik per hari (FR-P34, P33, P22, P15). Digabung ke `main` 28 Desember 2026 setelah "ok" jonjon. Dicek otomatis di Chromium pada 360, 768, 1280 px dan dua mode. Belum dicek di Firefox, Safari, dan HP sungguhan.
+
 ## Sedang dikerjakan
-v1.5 tampilan baru di branch `fitur/desain-baru`. **Selesai dikerjakan, menunggu "oke" jonjon.** CHANGELOG, `main`, dan tag belum disentuh.
-- Permintaan terbaru jonjon: gambar buatan kode dihapus dan diganti tempat poster 3:4, foto kampus bisa diunggah admin, angka rata tengah, tabel lebih tegas, mode terang diredupkan, aset disimpan browser.
-- Tampilan baru sudah dipakai di semua halaman: publik, mahasiswa, staf, login, daftar akun, galat, dan PDF.
-- Grafik kotak per hari ada di halaman Statistik: 21 minggu ke belakang sampai 8 minggu ke depan. Kegiatan beberapa hari dihitung di hari mulainya. Draft tidak dihitung.
-- Beranda menampilkan besar kegiatan terdekat yang masih dibuka, hanya jika tidak sedang menyaring.
-- Perbaikan dari jonjon: poster dan foto unggahan tidak lagi dipotong di halaman mana pun. Rasionya mengikuti berkas asli, 3:4 paling pas.
-- Tampilan dipertegas atas permintaan jonjon: tombol berwarna dan berikon, warna per kategori, panel pendaftaran di detail, sidebar staf gelap.
-- Dicek otomatis di Chromium: 30 halaman, 360, 768, 1280 px, dua mode. Tidak ada geser samping, galat skrip, atau teks berkontras di bawah 4,5:1. Belum dicek di Firefox, Safari, dan HP sungguhan.
+Tidak ada.
 
 ## Pertanyaan atau tugas untuk jonjon
+- Usul: bagian "Perlu dikerjakan" di dashboard (belum ada poster, masih draft, belum ditandai hadir). Mau dibuat?
 
 ## Langkah berikutnya
-- Setelah "oke": isi CHANGELOG, gabungkan ke `main`, tag v1.5.
-- Tag v1.1 sampai v1.4 di-push jonjon dari laptop, karena push tag dari sesi cloud ditolak (403).
+- Menunggu laporan tim setelah mencoba v1.5.
+- Tag dari sesi cloud pernah ditolak (403). Jika terjadi lagi, jonjon mendorongnya dari laptop.
 
 ## Keputusan jonjon, 28 Desember 2026
 - NIM: huruf dan angka, 8 sampai 20 karakter, otomatis huruf besar. Email bebas, labelnya "Email".
