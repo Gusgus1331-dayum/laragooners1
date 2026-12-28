@@ -22,7 +22,9 @@
         <thead><tr>
             <th scope="col">Kegiatan</th>
             <th scope="col">Kategori</th>
-            <th scope="col" class="angka">Kuota</th>
+            <th scope="col">Mulai</th>
+            <th scope="col" class="angka">Terisi</th>
+            <th scope="col">Status</th>
             <?php if (boleh_kelola()): ?><th scope="col">Aksi</th><?php endif; ?>
         </tr></thead>
         <tbody>
@@ -31,7 +33,9 @@
                 <tr>
                     <th scope="row"><a href="<?= $url ?>"><?= esc($item['judul']) ?></a></th>
                     <td data-label="Kategori"><?= esc($item['kategori']) ?></td>
-                    <td class="angka" data-label="Kuota"><?= (int) $item['kuota'] ?></td>
+                    <td data-label="Mulai"><?= tanggal($item['tanggal_mulai'], 'd MMM yyyy') ?></td>
+                    <td class="angka" data-label="Terisi"><?= (int) $item['terisi'] ?>/<?= (int) $item['kuota'] ?></td>
+                    <td data-label="Status"><?= lencana($item['status_turunan']) ?></td>
                     <?php if (boleh_kelola()): ?>
                     <td data-label="Aksi"><div class="aksi-sel">
                         <a class="btn btn-tenang btn-kecil" href="<?= $url ?>/edit" aria-label="Ubah <?= esc($item['judul'], 'attr') ?>">Ubah</a>
@@ -45,16 +49,9 @@
         </tbody>
     </table></div>
 
+    <?= $pager->links('default', 'portal') ?>
     <?php if (boleh_kelola()): ?>
-    <dialog class="dialog" id="hapus" aria-labelledby="hapus-j">
-        <h2 id="hapus-j">Hapus kegiatan?</h2>
-        <p><strong data-sasaran>Kegiatan ini</strong> akan dihapus. Tindakan ini tidak bisa dibatalkan.</p>
-        <form method="post" class="dialog-aksi">
-            <?= csrf_field() ?>
-            <button class="btn btn-tenang" formmethod="dialog" autofocus>Batal</button>
-            <button class="btn btn-bahaya" type="submit">Hapus kegiatan</button>
-        </form>
-    </dialog>
+        <?= view('partials/dialog', ['id' => 'hapus', 'judul' => 'Hapus kegiatan?', 'awal' => 'Kegiatan ini', 'lanjutan' => 'akan dihapus. Tindakan ini tidak bisa dibatalkan.', 'tombol' => 'Hapus kegiatan']) ?>
     <?php endif; ?>
 <?php endif; ?>
 <?php $this->endSection() ?>

@@ -26,8 +26,9 @@
                     </div></div>
                     <div class="kartu-info">
                         <h3 class="kartu-judul"><a href="<?= site_url('kegiatan/' . (int) $item['id']) ?>"><?= esc($item['judul']) ?></a></h3>
-                        <p class="kartu-meta"><?= esc($item['kategori']) ?></p>
-                        <p class="kartu-meta">Kuota <?= (int) $item['kuota'] ?> orang</p>
+                        <p class="kartu-meta"><?= tanggal($item['tanggal_mulai']) ?></p>
+                        <?php if ($item['lokasi']): ?><p class="kartu-meta"><?= esc($item['lokasi']) ?></p><?php endif; ?>
+                        <div class="kartu-baris"><?= lencana($item['status_turunan']) ?></div>
                     </div>
                 </li>
             <?php endforeach; ?>

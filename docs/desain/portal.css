@@ -566,3 +566,5 @@ td[data-label="Tanggal"], td[data-label="Terisi"] { white-space: nowrap; }
 
 /* ---------- 13. JARAK ---------- */
 .jarak-atas { margin-block-start: var(--s4); }
+.ubah-nama { display: flex; gap: var(--s2); align-items: center; max-inline-size: 28rem; }
+.ubah-nama input { flex: 1; min-inline-size: 0; font-weight: 400; }

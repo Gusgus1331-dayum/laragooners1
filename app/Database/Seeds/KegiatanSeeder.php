@@ -2,20 +2,52 @@
 
 namespace App\Database\Seeds;
 
+use App\Models\KategoriModel;
+use App\Models\KegiatanModel;
 use CodeIgniter\Database\Seeder;
+use CodeIgniter\I18n\Time;
 
 class KegiatanSeeder extends Seeder
 {
+    /**
+     * Menambah kegiatan contoh dengan tanggal di sekitar hari ini. Judul yang sudah ada dilewati.
+     */
     public function run()
     {
-        $data = [
-            ['judul' => 'Workshop Web', 'kategori' => 'Teknologi', 'kuota' => 30],
-            ['judul' => 'Pelatihan Desain', 'kategori' => 'Kreatif', 'kuota' => 25],
-            ['judul' => 'Kelas Presentasi', 'kategori' => 'Komunikasi', 'kuota' => 20],
-            ['judul' => 'Ekspo Teknologi', 'kategori' => 'Teknologi', 'kuota' => 40],
+        // [judul, kategori, kuota, mulai berapa hari lagi, lokasi, status]
+        $contoh = [
+            ['Seminar Karier Teknologi', 'Seminar', 100, 13, 'Aula Utama', 'terbit'],
+            ['Lomba Desain Poster Digital', 'Lomba', 40, 15, 'Lab Multimedia', 'terbit'],
+            ['Workshop Dasar Basis Data', 'Pelatihan', 2, 17, 'Lab Komputer 2', 'terbit'],
+            ['Pelatihan Kepemimpinan Mahasiswa', 'Pelatihan', 60, 1, 'Ruang Seminar', 'terbit'],
+            ['Diskusi Panel Kewirausahaan', 'Seminar', 50, 23, 'Ruang Rapat', 'terbit'],
+            ['Lomba Pemrograman Web', 'Lomba', 30, 27, 'Lab Komputer 1', 'terbit'],
+            ['Kelas Presentasi untuk Pemula', 'Pelatihan', 25, 30, 'Ruang 204', 'terbit'],
+            ['Seminar Keamanan Data Pribadi', 'Seminar', 80, 34, 'Aula Utama', 'terbit'],
+            ['Kunjungan Industri Perangkat Lunak', 'Kunjungan', 35, -22, 'Berangkat dari kampus', 'terbit'],
+            ['Malam Keakraban Mahasiswa Baru', 'Kunjungan', 120, 40, '', 'draft'],
         ];
 
-        // Memasukkan data ke tabel kegiatan
-        $this->db->table('kegiatan')->insertBatch($data);
+        $kegiatan = model(KegiatanModel::class);
+        $kategori = model(KategoriModel::class);
+
+        foreach ($contoh as [$judul, $namaKategori, $kuota, $hari, $lokasi, $status]) {
+            if ($kegiatan->where('judul', $judul)->countAllResults() > 0) {
+                continue;
+            }
+
+            $mulai = Time::now()->addDays($hari)->setTime(9, 0, 0);
+            $kegiatan->insert([
+                'judul'           => $judul,
+                'kategori_id'     => $kategori->where('nama', $namaKategori)->first()['id'] ?? $kategori->insert(['nama' => $namaKategori]),
+                'kuota'           => $kuota,
+                'deskripsi'       => "Contoh kegiatan untuk mencoba portal.\n\nPeserta diminta datang 15 menit lebih awal dan membawa kartu mahasiswa.",
+                'lokasi'          => $lokasi,
+                'tanggal_mulai'   => $mulai->toDateTimeString(),
+                'tanggal_selesai' => $mulai->addHours(3)->toDateTimeString(),
+                'batas_daftar'    => $mulai->subDays(2)->toDateTimeString(),
+                'status'          => $status,
+            ]);
+        }
     }
 }

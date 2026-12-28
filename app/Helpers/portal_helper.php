@@ -49,3 +49,19 @@ function url_poster(?string $berkas): string
 {
     return $berkas ? base_url('uploads/kegiatan/' . rawurlencode($berkas)) : aset('poster/placeholder.svg');
 }
+
+/**
+ * Tanggal dalam bahasa Indonesia. $pola mengikuti pola ICU.
+ */
+function tanggal(?string $waktu, string $pola = 'EEE, d MMM yyyy, HH.mm'): string
+{
+    return $waktu ? CodeIgniter\I18n\Time::parse($waktu, null, 'id')->toLocalizedString($pola) : '-';
+}
+
+/**
+ * Lencana status kegiatan. Selalu berupa teks, bukan warna saja.
+ */
+function lencana(string $status): string
+{
+    return '<span class="badge badge-' . ($status === 'draft' ? 'warn' : $status) . '">' . ucfirst($status) . '</span>';
+}

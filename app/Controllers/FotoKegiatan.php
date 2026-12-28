@@ -10,7 +10,7 @@ class FotoKegiatan extends BaseController
 {
     private function temukan(int $id): array
     {
-        $item = (new KegiatanModel())->cari($id);
+        $item = (new KegiatanModel())->find($id);
         if ($item === null) {
             throw PageNotFoundException::forPageNotFound('Kegiatan tidak ditemukan.');
         }

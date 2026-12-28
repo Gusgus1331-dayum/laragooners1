@@ -16,6 +16,9 @@
     <nav aria-label="Menu staf" data-nav>
         <ul>
             <li><a href="<?= site_url('kegiatan') ?>"<?= menu_aktif('kegiatan') ?>>Kegiatan</a></li>
+            <?php if (boleh_kelola()): ?>
+                <li><a href="<?= site_url('kategori') ?>"<?= menu_aktif('kategori') ?>>Kategori</a></li>
+            <?php endif; ?>
             <li><a href="<?= site_url('kegiatan/statistik') ?>"<?= menu_aktif('kegiatan/statistik') ?>>Statistik</a></li>
         </ul>
         <p class="sidebar-judul"><?= esc(auth()->user()->nama) ?> (<?= esc(peran()) ?>)</p>

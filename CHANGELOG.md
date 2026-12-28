@@ -1,5 +1,27 @@
 # Catatan Versi
 
+## v0.5 - 28 Desember 2026
+
+Data kegiatan sekarang lengkap: deskripsi, lokasi, tanggal, dan status.
+
+**Yang perlu dilakukan tim:**
+1. Cadangkan database: `mysqldump -u root --result-file=writable/backup/sebelum-v0.5.sql db_portal_kampus`
+2. `php spark migrate --all`
+3. Kalau mau kegiatan contoh: `php spark db:seed KegiatanSeeder`
+
+**Perhatian:** kegiatan lama menjadi draft dan hilang dulu dari halaman publik, karena belum punya tanggal. Lengkapi lewat tombol "Ubah", lalu pilih status Terbit.
+
+### Ditambah
+- Deskripsi, lokasi, tanggal mulai dan selesai, serta batas daftar.
+- Status draft dan terbit. Draft hanya terlihat oleh admin dan superadmin.
+- Status Dibuka, Penuh, Ditutup, dan Selesai yang dihitung otomatis dari tanggal dan kuota.
+- Halaman Kategori untuk menambah, mengganti nama, dan menghapus kategori.
+
+### Diubah
+- Kategori dipilih dari daftar, bukan diketik.
+- Statistik hanya menghitung kegiatan yang sudah terbit.
+- Kegiatan yang sudah punya pendaftar tidak bisa dihapus, dan kuotanya tidak bisa diturunkan di bawah jumlah pendaftar.
+
 ## v0.4 - 28 Desember 2026
 
 Login lebih aman dari orang yang mencoba menebak kata sandi. Dengan ini Fase 1 selesai.

@@ -7,6 +7,7 @@ use CodeIgniter\Test\CIUnitTestCase;
 use CodeIgniter\Test\DatabaseTestTrait;
 use CodeIgniter\Test\FeatureTestTrait;
 use Tests\Support\Traits\BuatAkun;
+use Tests\Support\Traits\BuatKegiatan;
 
 /**
  * FR-P07: AC-P07.1 sampai AC-P07.4.
@@ -16,6 +17,7 @@ use Tests\Support\Traits\BuatAkun;
 final class HakAksesTest extends CIUnitTestCase
 {
     use BuatAkun;
+    use BuatKegiatan;
     use DatabaseTestTrait;
     use FeatureTestTrait;
 
@@ -27,8 +29,7 @@ final class HakAksesTest extends CIUnitTestCase
     {
         parent::setUp();
 
-        $this->db->table('kegiatan')->insert(['judul' => 'Kegiatan Uji', 'kategori' => 'Uji', 'kuota' => 10]);
-        $this->id = $this->db->insertID();
+        $this->id = $this->buatKegiatan();
     }
 
     /**
@@ -42,6 +43,10 @@ final class HakAksesTest extends CIUnitTestCase
             ['get', 'kegiatan/tambah'],
             ['get', "kegiatan/{$this->id}/edit"],
             ['get', "kegiatan/{$this->id}/foto"],
+            ['get', 'kategori'],
+            ['post', 'kategori'],
+            ['post', "kategori/{$this->idKategori()}/update"],
+            ['post', "kategori/{$this->idKategori()}/hapus"],
             ['post', 'kegiatan/simpan'],
             ['post', "kegiatan/{$this->id}/update"],
             ['post', "kegiatan/{$this->id}/foto"],
@@ -85,7 +90,7 @@ final class HakAksesTest extends CIUnitTestCase
         foreach (['admin', 'superadmin'] as $role) {
             $this->actingAs($this->buatAkun($role));
             $this->get('kegiatan/tambah')->assertOK();
-            $this->kirim('kegiatan/simpan', ['judul' => 'Buatan ' . $role, 'kategori' => 'Uji', 'kuota' => 5]);
+            $this->kirim('kegiatan/simpan', $this->isiForm(['judul' => 'Buatan ' . $role]));
             $this->seeInDatabase('kegiatan', ['judul' => 'Buatan ' . $role]);
             auth()->logout();
         }
