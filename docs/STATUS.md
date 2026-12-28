@@ -43,20 +43,22 @@ v1.7 `claude/relaxed-carson-8hsomn`: hapus foto dan poster (FR-P15). Digabung ke
 - Browser tidak lagi menyimpan gambar unggahan setahun, jadi gambar yang dihapus tidak bisa dibuka lagi dari alamat lamanya (`public/uploads/.htaccess`). Salinan yang terlanjur tersimpan sebelum versi ini hilang setelah riwayat browser dibersihkan.
 - Dicoba di Apache dan Chromium: poster, foto narasumber, dokumentasi, dan foto kampus hilang dari halaman, folder, dan alamat lamanya. Halaman poster dicek di 360, 768, 1280 px dan dua mode.
 
-## Sedang dikerjakan
-Calon v1.8 di branch `claude/relaxed-carson-8hsomn`: tanggal pendaftaran dibuka (FR-P11, FR-P12, FR-P18). **Menunggu "oke" jonjon.**
+v1.8 `claude/relaxed-carson-8hsomn`: tanggal pendaftaran dibuka (FR-P11, FR-P12, FR-P18). Digabung ke `main` 28 Desember 2026 setelah "oke" jonjon.
 - Urutan wajib: pendaftaran dibuka, lalu ditutup (harus setelahnya), lalu acara mulai, lalu acara selesai. Dicek di form dan di server.
 - Tanggal dibuka boleh kosong, artinya langsung dibuka setelah terbit. Kegiatan lama tidak berubah.
 - Status baru "Segera": sudah terlihat mahasiswa, tetapi belum bisa didaftari.
 - Perlu `php spark migrate` (kolom baru `buka_daftar`). Cadangkan database dulu.
 - Dicek di Chromium pada 360, 768, 1280 px dan dua mode.
 
+## Sedang dikerjakan
+Tidak ada.
+
 ## Pertanyaan atau tugas untuk jonjon
 - Bolehkah 3 poster lama di `public/uploads/kegiatan/` dihapus? Berkasnya ada di Git. Sekarang tombol hapus menghilangkannya dari halaman, tetapi berkasnya tetap di folder.
 
 ## Langkah berikutnya
-- Menunggu jawaban jonjon soal 3 poster lama dan laporan tim setelah mencoba v1.7.
-- Setelah "oke" v1.8: isi CHANGELOG, gabungkan ke `main`. Tag dibuat dan didorong dari laptop jonjon, karena dari sesi cloud ditolak (403).
+- Menunggu jawaban jonjon soal 3 poster lama dan laporan tim setelah mencoba v1.8.
+- Tag v1.8 dan seterusnya dibuat dan didorong dari laptop jonjon, karena dari sesi cloud ditolak (403).
 
 ## Keputusan jonjon, 28 Desember 2026
 - NIM: huruf dan angka, 8 sampai 20 karakter, otomatis huruf besar. Email bebas, labelnya "Email".
