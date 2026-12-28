@@ -35,14 +35,19 @@ Fase 3 lengkap. v1.1 sampai v1.4 digabung ke `main` 28 Desember 2026 setelah "ok
 | v1.4 | `fitur/log-aktivitas` | Log aktivitas, pemeriksaan pemantau (FR-P31, P32) |
 
 ## Sedang dikerjakan
-- Tidak ada.
+v1.5 tampilan baru di branch `fitur/desain-baru`. Baru contoh dan catatan, **aplikasi belum diubah**.
+- Acuan: `docs/desain/contoh-d.html`, buka di browser. D adalah arah yang dipilih. Halaman C hanya sumber ide grafik kotak.
+- Halaman tenang (abu dingin, font Funnel Display dan Funnel Sans dari npm `@fontsource-variable`, disimpan lokal). Warna hanya dari poster.
+- Kegiatan tanpa poster mendapat gambar yang dihitung dari judul dan kategori: Seminar medan aliran, Lomba ubin Truchet, Pelatihan quadtree, Kunjungan garis kontur. Judul sama harus selalu menghasilkan gambar sama. Kodenya ada di fungsi `gambar()`. Poster unggahan admin tetap dipakai.
+- Belum dirancang: kategori buatan admin di luar empat itu, halaman staf, login, profil, Kegiatan Saya, dan warna PDF.
+- Fitur, rute, dan data tidak berubah.
 
 ## Pertanyaan atau tugas untuk jonjon
-- Cek di Laragon: unggah foto dan unduh PDF, karena keduanya belum pernah dicoba di Windows.
+- Apakah grafik kotak dari contoh C ditaruh di halaman Statistik? (saran: ya)
 
 ## Langkah berikutnya
-- Jonjon mem-push tag v1.1 sampai v1.4, karena push tag dari sesi cloud ditolak (403).
-- Menunggu laporan tim atau perintah berikutnya.
+- Terapkan desain D ke seluruh halaman, tes, lalu minta jonjon mengecek. Unggah foto dan unduh PDF sudah jalan di Laragon jonjon.
+- Tag v1.1 sampai v1.4 di-push jonjon dari laptop, karena push tag dari sesi cloud ditolak (403).
 
 ## Keputusan jonjon, 28 Desember 2026
 - NIM: huruf dan angka, 8 sampai 20 karakter, otomatis huruf besar. Email bebas, labelnya "Email".

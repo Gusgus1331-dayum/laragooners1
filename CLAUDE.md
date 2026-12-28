@@ -29,6 +29,8 @@ Jika sumber bertentangan, urutannya: perintah terbaru jonjon, file ini, PRD, lal
 
 ## Desain
 
+**Arah baru sejak v1.5 (dipilih jonjon, 28 Desember 2026): "Poster dari kode".** Acuannya `docs/desain/contoh-d.html`, halaman D. Arah ini mengganti palet, font Literata, rak buku, dan "jangan merancang ulang" di bawah. Yang tetap berlaku: selalu pakai token, cek 360/768/1280 px pada dua mode, tanpa framework CSS, CDN, gradasi, latar putih murni, dan ikon emoji. Hapus aturan lama di bagian ini setelah v1.5 selesai.
+
 Salin pola dari halaman contoh di `docs/desain/`. Jangan merancang ulang.
 
 | Token | Terang | Gelap | Untuk |
