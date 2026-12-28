@@ -2,34 +2,231 @@
 
 namespace App\Models;
 
+use CodeIgniter\I18n\Time;
 use CodeIgniter\Model;
 
 class KegiatanModel extends Model
 {
-    protected $table = 'kegiatan';
-    protected $primaryKey = 'id';
-    protected $returnType = 'array';
-    protected $allowedFields = ['judul', 'kategori', 'kuota', 'foto'];
-    protected $useTimestamps = false;
+    protected $table         = 'kegiatan';
+    protected $returnType    = 'array';
+    protected $allowedFields = [
+        'judul', 'kategori_id', 'kuota', 'poster_kartu', 'poster_flyer', 'deskripsi', 'lokasi',
+        'tanggal_mulai', 'tanggal_selesai', 'batas_daftar', 'status',
+    ];
+    protected $useTimestamps = true;
+    protected $afterFind     = ['isiStatusTurunan'];
 
-    public function semua(): array
+    private const TERISI = "(SELECT COUNT(*) FROM pendaftaran p WHERE p.kegiatan_id = kegiatan.id AND p.status = 'terdaftar')";
+
+    /**
+     * Kegiatan beserta nama kategori, jumlah kursi terisi, dan `status_turunan`.
+     */
+    public function lengkap(bool $denganDraft): static
     {
-        return $this->orderBy('id', 'ASC')->findAll();
+        $this->select('kegiatan.*, kategori.nama AS kategori')
+            ->select(self::TERISI . ' AS terisi', false)
+            ->join('kategori', 'kategori.id = kegiatan.kategori_id');
+
+        return $denganDraft ? $this : $this->where('kegiatan.status', 'terbit');
     }
 
-    public function cari(int $id): ?array
+    /**
+     * Menambah kolom `favorit` (0 atau 1) untuk satu pengguna.
+     */
+    public function denganFavorit(int $userId, bool $hanyaFavorit = false): static
     {
-        return $this->find($id);
+        $this->select('(favorit.id IS NOT NULL) AS favorit', false)
+            ->join('favorit', "favorit.kegiatan_id = kegiatan.id AND favorit.user_id = {$userId}", $hanyaFavorit ? 'inner' : 'left');
+
+        return $this;
+    }
+
+    /**
+     * Semua kegiatan yang pernah diikuti seorang mahasiswa, termasuk yang batal atau disembunyikan panitia.
+     */
+    public function diikuti(int $userId): array
+    {
+        return $this->lengkap(true)
+            ->select('pendaftaran.status AS status_daftar, pendaftaran.hadir')
+            ->join('pendaftaran', 'pendaftaran.kegiatan_id = kegiatan.id')
+            ->where('pendaftaran.user_id', $userId)
+            ->orderBy('tanggal_mulai')
+            ->findAll();
+    }
+
+    /**
+     * Status menurut PRD 6.4. Urutan pemeriksaannya penting.
+     */
+    public static function statusTurunan(array $item): string
+    {
+        $kini = Time::now()->toDateTimeString();
+
+        return match (true) {
+            $item['status'] !== 'terbit'              => 'draft',
+            $kini > $item['tanggal_selesai']          => 'selesai',
+            $kini > $item['batas_daftar']             => 'ditutup',
+            (int) $item['terisi'] >= (int) $item['kuota'] => 'penuh',
+            default                                   => 'dibuka',
+        };
+    }
+
+    /**
+     * Saringan SQL yang hasilnya sama dengan statusTurunan(). `berjalan` berarti belum selesai.
+     */
+    public function berstatus(string $status): static
+    {
+        $kini = Time::now()->toDateTimeString();
+
+        if ($status === 'draft') {
+            return $this->where('kegiatan.status', 'draft');
+        }
+
+        $this->where('kegiatan.status', 'terbit');
+
+        return match ($status) {
+            'selesai' => $this->where('tanggal_selesai <', $kini),
+            'ditutup' => $this->where('tanggal_selesai >=', $kini)->where('batas_daftar <', $kini),
+            'penuh'   => $this->where('batas_daftar >=', $kini)->where(self::TERISI . ' >= kegiatan.kuota', null, false),
+            'dibuka'  => $this->where('batas_daftar >=', $kini)->where(self::TERISI . ' < kegiatan.kuota', null, false),
+            default   => $this->where('tanggal_selesai >=', $kini),
+        };
+    }
+
+    /**
+     * Menerapkan pencarian, saringan, dan urutan dari alamat halaman. Nilai yang tidak dikenal diabaikan.
+     *
+     * @param array{cari: string, kategori: string, status: string, urut: string} $saring
+     */
+    public function saring(array $saring): static
+    {
+        if ($saring['cari'] !== '') {
+            // like() memakai `!` sebagai penanda, tetapi tidak menandai % dan _ dari pengguna.
+            $this->like('judul', strtr($saring['cari'], ['!' => '!!', '%' => '!%', '_' => '!_']));
+        }
+
+        if (ctype_digit($saring['kategori'])) {
+            $this->where('kategori_id', $saring['kategori']);
+        }
+
+        if (in_array($saring['status'], ['berjalan', 'dibuka', 'penuh', 'ditutup', 'selesai', 'draft'], true)) {
+            $this->berstatus($saring['status']);
+        }
+
+        return match ($saring['urut']) {
+            'terbaru' => $this->orderBy('kegiatan.id', 'DESC'),
+            'judul'   => $this->orderBy('judul')->orderBy('kegiatan.id'),
+            default   => $this->orderBy('tanggal_mulai')->orderBy('kegiatan.id'),
+        };
+    }
+
+    /**
+     * Pesan galat jika urutan tanggal salah, atau null. Format tanggal harus sama supaya bisa dibandingkan.
+     */
+    public static function galatTanggal(array $data): ?string
+    {
+        return match (true) {
+            $data['tanggal_selesai'] < $data['tanggal_mulai'] => 'Tanggal selesai tidak boleh sebelum tanggal mulai.',
+            $data['batas_daftar'] > $data['tanggal_mulai']    => 'Batas daftar tidak boleh setelah tanggal mulai.',
+            default                                           => null,
+        };
+    }
+
+    /**
+     * Mengubah kegiatan. Mengembalikan pesan galat jika kuota kurang dari jumlah pendaftar.
+     */
+    public function ubah(int $id, array $data): ?string
+    {
+        $this->db->transException(true)->transStart();
+        $this->kunci($id);
+
+        $terisi = $this->db->table('pendaftaran')->where(['kegiatan_id' => $id, 'status' => 'terdaftar'])->countAllResults();
+
+        if ((int) $data['kuota'] < $terisi) {
+            $this->db->transRollback();
+
+            return "Kuota tidak boleh kurang dari {$terisi}, yaitu jumlah pendaftar saat ini.";
+        }
+
+        $this->update($id, $data);
+        $this->db->transComplete();
+
+        return null;
+    }
+
+    /**
+     * Menghapus kegiatan yang belum pernah punya pendaftar. Riwayat batal juga dihitung.
+     */
+    public function hapusJikaKosong(int $id): bool
+    {
+        $this->db->transException(true)->transStart();
+        $this->kunci($id);
+
+        if ($this->db->table('pendaftaran')->where('kegiatan_id', $id)->countAllResults() > 0) {
+            $this->db->transRollback();
+
+            return false;
+        }
+
+        $this->delete($id);
+        $this->db->transComplete();
+
+        return true;
+    }
+
+    /**
+     * Angka untuk dashboard staf (FR-P22).
+     *
+     * @return array<string, int>
+     */
+    public function ringkasan(): array
+    {
+        $kini = Time::now()->toDateTimeString();
+
+        return [
+            'berjalan'    => $this->berstatus('berjalan')->countAllResults(),
+            'draft'       => $this->berstatus('draft')->countAllResults(),
+            'selesai'     => $this->berstatus('selesai')->countAllResults(),
+            'pendaftar'   => $this->db->table('pendaftaran')->where('status', 'terdaftar')->countAllResults(),
+            'perlu_hadir' => $this->where('status', 'terbit')->where('tanggal_mulai <=', $kini)
+                ->where("EXISTS (SELECT 1 FROM pendaftaran p WHERE p.kegiatan_id = kegiatan.id AND p.status = 'terdaftar' AND p.hadir IS NULL)", null, false)
+                ->countAllResults(),
+        ];
     }
 
     public function ringkasanKategori(): array
     {
         return $this->builder()
-            ->select('kategori')
-            ->selectCount('id', 'total')
-            ->groupBy('kategori')
+            ->select('kategori.nama AS kategori')
+            ->selectCount('kegiatan.id', 'total')
+            ->join('kategori', 'kategori.id = kegiatan.kategori_id')
+            ->where('kegiatan.status', 'terbit')
+            ->groupBy('kategori.id')
             ->orderBy('total', 'DESC')
+            ->orderBy('kategori.nama')
             ->get()
             ->getResultArray();
+    }
+
+    /**
+     * Mengunci baris kegiatan sampai transaksi selesai, supaya kuota tidak berubah di tengah proses.
+     */
+    public function kunci(int $id): ?array
+    {
+        return $this->db->query('SELECT * FROM kegiatan WHERE id = ? FOR UPDATE', [$id])->getRowArray();
+    }
+
+    protected function isiStatusTurunan(array $hasil): array
+    {
+        if ($hasil['singleton'] && isset($hasil['data']['terisi'])) {
+            $hasil['data']['status_turunan'] = self::statusTurunan($hasil['data']);
+        } elseif (! $hasil['singleton']) {
+            foreach ($hasil['data'] as &$item) {
+                if (isset($item['terisi'])) {
+                    $item['status_turunan'] = self::statusTurunan($item);
+                }
+            }
+        }
+
+        return $hasil;
     }
 }

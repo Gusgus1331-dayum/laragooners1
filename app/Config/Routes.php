@@ -9,7 +9,10 @@ use CodeIgniter\Router\RouteCollection;
 $semua   = ['filter' => 'role:semua'];
 $tamu    = ['filter' => 'role:tamu'];
 $login   = ['filter' => 'role:login'];
+$siswa   = ['filter' => 'role:mahasiswa'];
+$staf    = ['filter' => 'role:admin,superadmin,pemantau'];
 $kelola  = ['filter' => 'role:admin,superadmin'];
+$super   = ['filter' => 'role:superadmin'];
 
 $routes->addRedirect('/', 'kegiatan');
 
@@ -20,15 +23,41 @@ $routes->get('daftar', 'Registrasi::form', $tamu);
 $routes->post('daftar', 'Registrasi::simpan', $tamu);
 $routes->post('logout', 'Auth::logout', $login);
 
+$routes->get('dashboard', 'Dashboard::index', $login);
+$routes->get('profil', 'Profil::index', $login);
+$routes->post('profil', 'Profil::simpan', $login);
+$routes->post('profil/password', 'Profil::password', $login);
+
+$routes->get('mahasiswa', 'Mahasiswa::index', $kelola);
+$routes->post('mahasiswa/(:num)/reset-password', 'Mahasiswa::resetPassword/$1', $kelola);
+$routes->post('mahasiswa/(:num)/status', 'Mahasiswa::status/$1', $kelola);
+
+$routes->get('akun-staf', 'AkunStaf::index', $super);
+$routes->post('akun-staf', 'AkunStaf::simpan', $super);
+$routes->post('akun-staf/(:num)/reset-password', 'AkunStaf::resetPassword/$1', $super);
+$routes->post('akun-staf/(:num)/status', 'AkunStaf::status/$1', $super);
+
 // Kegiatan
 $routes->get('kegiatan', 'Kegiatan::index', $semua);
 $routes->get('kegiatan/statistik', 'Kegiatan::statistik', $semua);
 $routes->get('kegiatan/(:num)', 'Kegiatan::detail/$1', $semua);
+
+$routes->post('kegiatan/(:num)/daftar', 'Pendaftaran::daftar/$1', $siswa);
+$routes->post('kegiatan/(:num)/batal', 'Pendaftaran::batal/$1', $siswa);
+$routes->post('kegiatan/(:num)/favorit', 'Favorit::balik/$1', $siswa);
+$routes->get('favorit', 'Favorit::index', $siswa);
+$routes->get('kegiatan-saya', 'Pendaftaran::milikSaya', $siswa);
+$routes->get('kegiatan/(:num)/pendaftar', 'Pendaftaran::pendaftar/$1', $staf);
 
 $routes->get('kegiatan/tambah', 'Kegiatan::tambah', $kelola);
 $routes->post('kegiatan/simpan', 'Kegiatan::simpan', $kelola);
 $routes->get('kegiatan/(:num)/edit', 'Kegiatan::edit/$1', $kelola);
 $routes->post('kegiatan/(:num)/update', 'Kegiatan::perbarui/$1', $kelola);
 $routes->post('kegiatan/(:num)/hapus', 'Kegiatan::hapus/$1', $kelola);
-$routes->get('kegiatan/(:num)/foto', 'FotoKegiatan::form/$1', $kelola);
-$routes->post('kegiatan/(:num)/foto', 'FotoKegiatan::simpan/$1', $kelola);
+$routes->get('kegiatan/(:num)/poster', 'PosterKegiatan::form/$1', $kelola);
+$routes->post('kegiatan/(:num)/poster', 'PosterKegiatan::simpan/$1', $kelola);
+
+$routes->get('kategori', 'Kategori::index', $kelola);
+$routes->post('kategori', 'Kategori::simpan', $kelola);
+$routes->post('kategori/(:num)/update', 'Kategori::perbarui/$1', $kelola);
+$routes->post('kategori/(:num)/hapus', 'Kategori::hapus/$1', $kelola);

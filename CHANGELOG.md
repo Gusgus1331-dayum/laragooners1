@@ -1,5 +1,96 @@
 # Catatan Versi
 
+## v1.0.1 - 28 Desember 2026
+
+**Yang perlu dilakukan tim:** cadangkan database, lalu `php spark migrate --all`.
+
+### Diperbaiki
+- Migrasi gagal dengan pesan "Duplicate column name" jika tabel kegiatan pernah ditambah kolom secara manual. Kolom itu sekarang diganti nama (misalnya `lokasi` menjadi `lokasi_lama`) dan isinya tidak dihapus. Isi lokasi dan deskripsi ikut disalin ke kolom baru.
+
+## v1.0 - 28 Desember 2026
+
+Fase 1 dan Fase 2 lengkap. Portal siap dipakai untuk demo inti.
+
+**Yang perlu dilakukan tim:** tidak ada migrasi baru di versi ini. Kalau langsung lompat dari v0.4, cadangkan database lalu jalankan `php spark migrate --all`.
+
+### Ditambah
+- Dashboard staf: jumlah kegiatan, pendaftar aktif, kegiatan yang perlu tanda hadir, dan lima kegiatan terdekat.
+- Halaman Akun staf untuk superadmin: membuat admin dan pemantau, reset kata sandi, menonaktifkan, dan mengaktifkan lagi.
+- Halaman Mahasiswa untuk admin dan superadmin: cari nama atau NIM, reset kata sandi, menonaktifkan, dan mengaktifkan lagi.
+- Halaman Profil: ubah nama dan ganti kata sandi. NIM dan email tidak bisa diubah sendiri.
+- Kata sandi sementara hanya tampil sekali dan wajib diganti saat pertama masuk.
+- Ringkasan angka di halaman Kegiatan Saya.
+
+### Diubah
+- Setelah masuk, staf langsung ke dashboard. Mahasiswa tetap ke daftar kegiatan.
+- Superadmin tidak bisa menonaktifkan dirinya sendiri, dan harus selalu ada satu superadmin aktif.
+- Reset atau ganti kata sandi ikut mematikan "Ingat saya" di semua perangkat.
+- Jarak dan tombol dirapikan supaya layar lebih tenang.
+
+### Diperbaiki
+- Kunci antrean login tidak lagi bentrok jika ada dua database portal di satu server MySQL.
+
+## v0.7 - 28 Desember 2026
+
+Mahasiswa sudah bisa mendaftar kegiatan.
+
+**Yang perlu dilakukan tim:**
+1. Cadangkan database: `mysqldump -u root --result-file=writable/backup/sebelum-v0.7.sql db_portal_kampus`
+2. `php spark migrate --all`
+
+### Ditambah
+- Tombol daftar dan batal di halaman kegiatan. Batal hanya bisa sebelum kegiatan mulai, dan boleh daftar lagi selama masih dibuka.
+- Kuota dijaga ketat. Kalau banyak orang berebut kursi terakhir, hanya satu yang berhasil.
+- Tombol hati dan halaman Favorit untuk mahasiswa.
+- Halaman Kegiatan Saya berisi kegiatan yang akan datang dan riwayat. Sertifikat menyusul di Fase 3.
+- Daftar pendaftar per kegiatan untuk admin, superadmin, dan pemantau.
+
+### Diubah
+- Menu mahasiswa menjadi Beranda, Favorit, dan Kegiatan Saya. Statistik tetap ada untuk tamu dan staf.
+
+## v0.6 - 28 Desember 2026
+
+Rak buku berisi poster sungguhan, dan kegiatan lebih mudah dicari.
+
+**Yang perlu dilakukan tim:**
+1. Cadangkan database: `mysqldump -u root --result-file=writable/backup/sebelum-v0.6.sql db_portal_kampus`
+2. `php spark migrate --all`
+
+### Ditambah
+- Unggah satu poster, lalu portal membuat ukuran kecil untuk daftar dan ukuran besar untuk halaman detail.
+- Daftar kegiatan 6 kartu per halaman, dengan saringan kategori, status, dan urutan.
+- Tautan untuk melihat poster ukuran penuh di halaman detail.
+
+### Diubah
+- Kegiatan yang sudah selesai disembunyikan dari daftar. Pilih status "Selesai" untuk melihatnya.
+- Poster lama tetap tampil. Unggah ulang supaya ukurannya ikut diperkecil.
+
+### Diperbaiki
+- Poster lama ikut terhapus saat diganti atau saat kegiatannya dihapus, jadi folder tidak menumpuk.
+- Mencari kata yang berisi `%` atau `_` sekarang menampilkan hasil yang benar.
+
+## v0.5 - 28 Desember 2026
+
+Data kegiatan sekarang lengkap: deskripsi, lokasi, tanggal, dan status.
+
+**Yang perlu dilakukan tim:**
+1. Cadangkan database: `mysqldump -u root --result-file=writable/backup/sebelum-v0.5.sql db_portal_kampus`
+2. `php spark migrate --all`
+3. Kalau mau kegiatan contoh: `php spark db:seed KegiatanSeeder`
+
+**Perhatian:** kegiatan lama menjadi draft dan hilang dulu dari halaman publik, karena belum punya tanggal. Lengkapi lewat tombol "Ubah", lalu pilih status Terbit.
+
+### Ditambah
+- Deskripsi, lokasi, tanggal mulai dan selesai, serta batas daftar.
+- Status draft dan terbit. Draft hanya terlihat oleh admin dan superadmin.
+- Status Dibuka, Penuh, Ditutup, dan Selesai yang dihitung otomatis dari tanggal dan kuota.
+- Halaman Kategori untuk menambah, mengganti nama, dan menghapus kategori.
+
+### Diubah
+- Kategori dipilih dari daftar, bukan diketik.
+- Statistik hanya menghitung kegiatan yang sudah terbit.
+- Kegiatan yang sudah punya pendaftar tidak bisa dihapus, dan kuotanya tidak bisa diturunkan di bawah jumlah pendaftar.
+
 ## v0.4 - 28 Desember 2026
 
 Login lebih aman dari orang yang mencoba menebak kata sandi. Dengan ini Fase 1 selesai.

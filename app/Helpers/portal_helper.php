@@ -21,6 +21,14 @@ function boleh_kelola(): bool
     return in_array(peran(), ['admin', 'superadmin'], true);
 }
 
+/**
+ * Halaman pertama setelah masuk: dashboard untuk staf, daftar kegiatan untuk yang lain.
+ */
+function beranda(): string
+{
+    return site_url(adalah_staf() ? 'dashboard' : 'kegiatan');
+}
+
 function layout_portal(): string
 {
     return adalah_staf() ? 'layouts/staf' : 'layouts/publik';
@@ -43,9 +51,59 @@ function menu_aktif(string $path): string
 }
 
 /**
- * URL poster kegiatan, atau gambar bawaan jika belum ada.
+ * URL poster kegiatan, atau gambar bawaan jika belum ada. Poster sebelum v0.6 ada di folder `kegiatan`.
  */
 function url_poster(?string $berkas): string
 {
-    return $berkas ? base_url('uploads/kegiatan/' . rawurlencode($berkas)) : aset('poster/placeholder.svg');
+    foreach (['poster' => config('Portal')->folderPoster, 'kegiatan' => FCPATH . 'uploads/kegiatan/'] as $folder => $lokasi) {
+        if ($berkas && is_file($lokasi . $berkas)) {
+            return base_url("uploads/{$folder}/" . rawurlencode($berkas));
+        }
+    }
+
+    return aset('poster/placeholder.svg');
+}
+
+/**
+ * Tanggal dalam bahasa Indonesia. $pola mengikuti pola ICU.
+ */
+function tanggal(?string $waktu, string $pola = 'EEE, d MMM yyyy, HH.mm'): string
+{
+    return $waktu ? CodeIgniter\I18n\Time::parse($waktu, null, 'id')->toLocalizedString($pola) : '-';
+}
+
+/**
+ * Lencana status kegiatan. Selalu berupa teks, bukan warna saja.
+ */
+function lencana(string $status): string
+{
+    return '<span class="badge badge-' . ($status === 'draft' ? 'warn' : $status) . '">' . ucfirst($status) . '</span>';
+}
+
+/**
+ * Lencana status pendaftaran seorang peserta.
+ */
+function lencana_daftar(string $status, ?string $hadir): string
+{
+    [$kelas, $teks] = match (true) {
+        $status === 'batal' => ['selesai', 'Batal'],
+        $hadir === '1'      => ['ok', 'Hadir'],
+        $hadir === '0'      => ['warn', 'Tidak hadir'],
+        default             => ['dibuka', 'Terdaftar'],
+    };
+
+    return '<span class="badge badge-' . $kelas . '">' . $teks . '</span>';
+}
+
+/**
+ * Menu sidebar sesuai role (PRD 7.3).
+ *
+ * @return array<string, string>
+ */
+function menu_staf(): array
+{
+    return ['dashboard' => 'Dashboard', 'kegiatan' => 'Kegiatan']
+        + (boleh_kelola() ? ['kategori' => 'Kategori', 'mahasiswa' => 'Mahasiswa'] : [])
+        + (peran() === 'superadmin' ? ['akun-staf' => 'Akun staf'] : [])
+        + ['kegiatan/statistik' => 'Statistik', 'profil' => 'Profil'];
 }

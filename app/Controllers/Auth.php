@@ -52,7 +52,7 @@ class Auth extends BaseController
         $sesi->remember($ingat)->login($user);
         AuditLogger::catat('masuk');
 
-        return redirect()->to(site_url('kegiatan'))->withCookies();
+        return redirect()->to(beranda())->withCookies();
     }
 
     public function logout()

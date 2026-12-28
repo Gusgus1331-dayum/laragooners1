@@ -12,11 +12,12 @@
     <?= view('partials/tombol_tema') ?>
 </header>
 <aside class="sidebar on-navy" aria-label="Navigasi staf">
-    <a class="merek" href="<?= site_url('kegiatan') ?>"><?= view('partials/merek') ?></a>
+    <a class="merek" href="<?= beranda() ?>"><?= view('partials/merek') ?></a>
     <nav aria-label="Menu staf" data-nav>
         <ul>
-            <li><a href="<?= site_url('kegiatan') ?>"<?= menu_aktif('kegiatan') ?>>Kegiatan</a></li>
-            <li><a href="<?= site_url('kegiatan/statistik') ?>"<?= menu_aktif('kegiatan/statistik') ?>>Statistik</a></li>
+            <?php foreach (menu_staf() as $path => $label): ?>
+                <li><a href="<?= site_url($path) ?>"<?= menu_aktif($path) ?>><?= $label ?></a></li>
+            <?php endforeach; ?>
         </ul>
         <p class="sidebar-judul"><?= esc(auth()->user()->nama) ?> (<?= esc(peran()) ?>)</p>
         <ul><li><?= view('partials/keluar') ?></li></ul>

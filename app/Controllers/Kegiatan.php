@@ -3,145 +3,223 @@
 namespace App\Controllers;
 
 use App\Libraries\AuditLogger;
+use App\Libraries\PengolahPoster;
+use App\Models\KategoriModel;
 use App\Models\KegiatanModel;
+use App\Models\PendaftaranModel;
 use CodeIgniter\Exceptions\PageNotFoundException;
 
 class Kegiatan extends BaseController
 {
-    private function modelKegiatan(): KegiatanModel
-    {
-        return new KegiatanModel();
-    }
+    private const FORMAT_TANGGAL = 'Y-m-d\TH:i';
 
-    private function inputKegiatan(): array
-    {
-        return [
-            'judul'    => trim((string) $this->request->getPost('judul')),
-            'kategori' => trim((string) $this->request->getPost('kategori')),
-            'kuota'    => trim((string) $this->request->getPost('kuota')),
-        ];
-    }
+    private KegiatanModel $kegiatan;
 
-    private function aturanValidasi(): array
+    public function __construct()
     {
-        return [
-            'judul'    => 'required|min_length[5]|max_length[150]',
-            'kategori' => 'required|min_length[3]|max_length[80]',
-            'kuota'    => 'required|is_natural|less_than_equal_to[1000]',
-        ];
-    }
-
-    private function pesanValidasi(): array
-    {
-        return [
-            'judul' => [
-                'required'   => 'Judul kegiatan wajib diisi.',
-                'min_length' => 'Judul minimal 5 karakter.',
-                'max_length' => 'Judul maksimal 150 karakter.',
-            ],
-            'kategori' => [
-                'required'   => 'Kategori wajib diisi.',
-                'min_length' => 'Kategori minimal 3 karakter.',
-                'max_length' => 'Kategori maksimal 80 karakter.',
-            ],
-            'kuota' => [
-                'required'           => 'Kuota wajib diisi.',
-                'is_natural'         => 'Kuota harus bilangan bulat >= 0.',
-                'less_than_equal_to' => 'Kuota maksimal 1000.',
-            ],
-        ];
-    }
-
-    private function pastikanAda(int $id): array
-    {
-        $item = $this->modelKegiatan()->cari($id);
-        if ($item === null) {
-            throw PageNotFoundException::forPageNotFound('Kegiatan tidak ditemukan.');
-        }
-        return $item;
+        $this->kegiatan = model(KegiatanModel::class);
     }
 
     public function index()
     {
-        $keyword = $this->request->getGet('cari');
+        $staf   = adalah_staf();
+        $status = ['dibuka' => 'Dibuka', 'penuh' => 'Penuh', 'ditutup' => 'Ditutup', 'selesai' => 'Selesai'];
+        $status = match (true) {
+            boleh_kelola() => ['' => 'Semua', 'draft' => 'Draft'] + $status,
+            $staf          => ['' => 'Semua'] + $status,
+            default        => ['berjalan' => 'Belum selesai'] + $status,
+        };
+        $saring = [
+            'cari'     => $this->ambil('cari'),
+            'kategori' => $this->ambil('kategori'),
+            'status'   => $this->ambil('status'),
+            'urut'     => $this->ambil('urut') ?: ($staf ? 'terbaru' : 'terdekat'),
+        ];
 
-        if ($keyword) {
-            $kegiatan = $this->modelKegiatan()->like('judul', $keyword)->findAll();
-        } else {
-            $kegiatan = $this->modelKegiatan()->semua();
+        // Kegiatan selesai disembunyikan dari halaman publik kecuali diminta (FR-P16).
+        if (! isset($status[$saring['status']])) {
+            $saring['status'] = array_key_first($status);
         }
 
-        return view(adalah_staf() ? 'kegiatan/kelola' : 'kegiatan/index', [
-            'kegiatan' => $kegiatan,
-            'keyword'  => $keyword
+        $this->kegiatan->lengkap(boleh_kelola())->saring($saring);
+        $saring['favorit'] = peran() === 'mahasiswa' && $this->ambil('favorit') === '1';
+
+        if (peran() === 'mahasiswa') {
+            $this->kegiatan->denganFavorit(auth()->id(), $saring['favorit']);
+        }
+
+        return view($staf ? 'kegiatan/kelola' : 'kegiatan/index', [
+            'kegiatan'      => $this->kegiatan->paginate($staf ? 20 : 6),
+            'pager'         => $this->kegiatan->pager,
+            'saring'        => $saring,
+            'pilihanStatus' => $status,
+            'kategori'      => model(KategoriModel::class)->orderBy('nama')->findAll(),
         ]);
     }
 
     public function detail(int $id)
     {
-        return view('kegiatan/detail', ['item' => $this->pastikanAda($id)]);
+        $siswa = peran() === 'mahasiswa';
+
+        if ($siswa) {
+            $this->kegiatan->denganFavorit(auth()->id());
+        }
+
+        return view('kegiatan/detail', [
+            'item'      => $this->pastikanAda($id),
+            'terdaftar' => $siswa && (model(PendaftaranModel::class)->cari(auth()->id(), $id)['status'] ?? '') === 'terdaftar',
+        ]);
     }
 
     public function statistik()
     {
-        return view('kegiatan/statistik', [
-            'ringkasan' => $this->modelKegiatan()->ringkasanKategori(),
-        ]);
+        return view('kegiatan/statistik', ['ringkasan' => $this->kegiatan->ringkasanKategori()]);
     }
 
     public function tambah()
     {
-        return view('kegiatan/form', [
-            'mode'   => 'tambah',
-            'action' => site_url('kegiatan/simpan'),
-            'item'   => [],
-        ]);
+        return $this->form('Kegiatan baru', 'kegiatan/simpan');
     }
 
     public function simpan()
     {
-        $data = $this->inputKegiatan();
-        if (! $this->validateData($data, $this->aturanValidasi(), $this->pesanValidasi())) {
-            return redirect()->back()->withInput()
-                ->with('errors', $this->validator->getErrors());
+        $data = $this->input();
+
+        if ($galat = $this->periksa($data)) {
+            return $this->ulangi($galat);
         }
-        $id = $this->modelKegiatan()->insert($data);
+
+        $id = $this->kegiatan->insert($this->siapSimpan($data));
         AuditLogger::catat('tambah kegiatan', 'kegiatan ' . $id);
-        return redirect()->to(site_url('kegiatan'))
-            ->with('success', 'Kegiatan berhasil ditambahkan.');
+
+        return redirect()->to(site_url('kegiatan'))->with('success', 'Kegiatan sudah ditambahkan.');
     }
 
     public function edit(int $id)
     {
-        return view('kegiatan/form', [
-            'mode'   => 'edit',
-            'action' => site_url('kegiatan/' . $id . '/update'),
-            'item'   => $this->pastikanAda($id),
-        ]);
+        return $this->form('Ubah kegiatan', "kegiatan/{$id}/update", $this->pastikanAda($id));
     }
 
     public function perbarui(int $id)
     {
         $this->pastikanAda($id);
-        $data = $this->inputKegiatan();
+        $data = $this->input();
 
-        if (! $this->validateData($data, $this->aturanValidasi(), $this->pesanValidasi())) {
-            return redirect()->back()->withInput()
-                ->with('errors', $this->validator->getErrors());
+        if ($galat = $this->periksa($data)) {
+            return $this->ulangi($galat);
         }
 
-        $this->modelKegiatan()->update($id, $data);
+        if ($galat = $this->kegiatan->ubah($id, $this->siapSimpan($data))) {
+            return $this->ulangi([$galat]);
+        }
+
         AuditLogger::catat('ubah kegiatan', 'kegiatan ' . $id);
-        return redirect()->to(site_url('kegiatan'))
-            ->with('success', 'Kegiatan berhasil diubah.');
+
+        return redirect()->to(site_url('kegiatan'))->with('success', 'Perubahan kegiatan sudah disimpan.');
     }
 
     public function hapus(int $id)
     {
-        $this->pastikanAda($id);
-        $this->modelKegiatan()->delete($id);
+        $item = $this->pastikanAda($id);
+
+        if (! $this->kegiatan->hapusJikaKosong($id)) {
+            return redirect()->to(site_url('kegiatan'))
+                ->with('error', 'Kegiatan ini sudah punya pendaftar, jadi tidak bisa dihapus. Ubah statusnya menjadi draft untuk menyembunyikannya.');
+        }
+
+        (new PengolahPoster())->hapus([$item['poster_kartu'], $item['poster_flyer']]);
         AuditLogger::catat('hapus kegiatan', 'kegiatan ' . $id);
-        return redirect()->to(site_url('kegiatan'))
-            ->with('success', 'Kegiatan berhasil dihapus.');
+
+        return redirect()->to(site_url('kegiatan'))->with('success', 'Kegiatan sudah dihapus.');
+    }
+
+    private function ambil(string $kunci): string
+    {
+        $nilai = $this->request->getGet($kunci);
+
+        return is_string($nilai) ? trim($nilai) : '';
+    }
+
+    private function pastikanAda(int $id): array
+    {
+        return $this->kegiatan->lengkap(boleh_kelola())->find($id)
+            ?? throw PageNotFoundException::forPageNotFound('Kegiatan tidak ditemukan.');
+    }
+
+    private function form(string $judul, string $tujuan, array $item = [])
+    {
+        return view('kegiatan/form', [
+            'judulHalaman' => $judul,
+            'action'       => site_url($tujuan),
+            'item'         => $item,
+            'kategori'     => model(KategoriModel::class)->orderBy('nama')->findAll(),
+        ]);
+    }
+
+    private function input(): array
+    {
+        $data = [];
+
+        foreach (['judul', 'kategori_id', 'kuota', 'deskripsi', 'lokasi', 'tanggal_mulai', 'tanggal_selesai', 'batas_daftar', 'status'] as $kolom) {
+            $nilai        = $this->request->getPost($kolom);
+            $data[$kolom] = is_string($nilai) ? trim($nilai) : '';
+        }
+
+        return $data;
+    }
+
+    /**
+     * @return array Daftar pesan galat, kosong jika semua isian sah.
+     */
+    private function periksa(array $data): array
+    {
+        $tanggal = 'required|valid_date[' . self::FORMAT_TANGGAL . ']';
+        $aturan  = [
+            'judul'           => 'required|min_length[5]|max_length[150]',
+            'kategori_id'     => 'required|is_natural_no_zero|is_not_unique[kategori.id]',
+            'kuota'           => 'required|is_natural|less_than_equal_to[1000]',
+            'deskripsi'       => 'max_length[5000]',
+            'lokasi'          => 'max_length[150]',
+            'tanggal_mulai'   => $tanggal,
+            'tanggal_selesai' => $tanggal,
+            'batas_daftar'    => $tanggal,
+            'status'          => 'in_list[draft,terbit]',
+        ];
+        $isiTanggal = static fn (string $nama): array => array_fill_keys(['required', 'valid_date'], "Isi {$nama} dengan tanggal dan jam.");
+        $pesan      = [
+            'judul' => [
+                'required'   => 'Isi judul kegiatan.',
+                'min_length' => 'Judul minimal 5 karakter.',
+                'max_length' => 'Judul maksimal 150 karakter.',
+            ],
+            'kategori_id' => array_fill_keys(['required', 'is_natural_no_zero', 'is_not_unique'], 'Pilih kategori dari daftar.'),
+            'kuota'       => array_fill_keys(['required', 'is_natural', 'less_than_equal_to'], 'Isi kuota dengan angka 0 sampai 1000.'),
+            'deskripsi'       => ['max_length' => 'Deskripsi maksimal 5000 karakter.'],
+            'lokasi'          => ['max_length' => 'Lokasi maksimal 150 karakter.'],
+            'tanggal_mulai'   => $isiTanggal('tanggal mulai'),
+            'tanggal_selesai' => $isiTanggal('tanggal selesai'),
+            'batas_daftar'    => $isiTanggal('batas daftar'),
+            'status'          => ['in_list' => 'Pilih status draft atau terbit.'],
+        ];
+
+        if (! $this->validateData($data, $aturan, $pesan)) {
+            return $this->validator->getErrors();
+        }
+
+        return array_filter([KegiatanModel::galatTanggal($data)]);
+    }
+
+    private function siapSimpan(array $data): array
+    {
+        foreach (['tanggal_mulai', 'tanggal_selesai', 'batas_daftar'] as $kolom) {
+            $data[$kolom] = str_replace('T', ' ', $data[$kolom]) . ':00';
+        }
+
+        return $data;
+    }
+
+    private function ulangi(array $galat)
+    {
+        return redirect()->back()->withInput()->with('errors', $galat);
     }
 }

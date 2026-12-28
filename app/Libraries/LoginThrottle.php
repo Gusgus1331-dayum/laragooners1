@@ -43,7 +43,9 @@ class LoginThrottle
     {
         // Percobaan untuk email yang sama diproses bergantian, supaya kiriman serentak tidak lolos hitungan.
         // Kunci ini lepas sendiri saat koneksi database ditutup.
-        $antre = $this->catatan->db->query('SELECT GET_LOCK(?, 5) AS dapat', ['login:' . md5($email)])->getRow();
+        // Namanya memuat nama database, karena GET_LOCK berlaku untuk seluruh server MySQL.
+        $db    = $this->catatan->db;
+        $antre = $db->query('SELECT GET_LOCK(?, 5) AS dapat', ['login:' . md5($db->getDatabase() . $email)])->getRow();
 
         if ((int) $antre->dapat !== 1) {
             return true;

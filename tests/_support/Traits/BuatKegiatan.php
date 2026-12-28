@@ -1,0 +1,91 @@
+<?php
+
+namespace Tests\Support\Traits;
+
+use App\Models\KategoriModel;
+use App\Models\KegiatanModel;
+use CodeIgniter\I18n\Time;
+
+trait BuatKegiatan
+{
+    /**
+     * Dipanggil otomatis. Poster dari tes tidak boleh masuk ke folder asli.
+     */
+    protected function setUpBuatKegiatan(): void
+    {
+        config('Portal')->folderPoster = sys_get_temp_dir() . '/poster-uji-' . bin2hex(random_bytes(6)) . '/';
+        mkdir(config('Portal')->folderPoster);
+    }
+
+    protected function tearDownBuatKegiatan(): void
+    {
+        array_map(unlink(...), $this->berkasPoster());
+        rmdir(config('Portal')->folderPoster);
+    }
+
+    /**
+     * @return list<string> Lokasi semua berkas di folder poster tes.
+     */
+    protected function berkasPoster(): array
+    {
+        return glob(config('Portal')->folderPoster . '*');
+    }
+
+    /**
+     * Kegiatan terbit yang dibuka: mulai 7 hari lagi, ditutup 5 hari lagi.
+     */
+    protected function buatKegiatan(array $ganti = []): int
+    {
+        return model(KegiatanModel::class)->insert($ganti + [
+            'judul'           => 'Kegiatan Uji',
+            'kategori_id'     => $this->idKategori(),
+            'kuota'           => 10,
+            'tanggal_mulai'   => $this->jam(7 * 24),
+            'tanggal_selesai' => $this->jam(8 * 24),
+            'batas_daftar'    => $this->jam(5 * 24),
+            'status'          => 'terbit',
+        ]);
+    }
+
+    protected function idKategori(string $nama = 'Uji'): int
+    {
+        $model = model(KategoriModel::class);
+
+        return (int) ($model->where('nama', $nama)->first()['id'] ?? $model->insert(['nama' => $nama]));
+    }
+
+    /**
+     * Waktu sekian jam dari sekarang.
+     */
+    protected function jam(int $jam): string
+    {
+        return Time::now()->addHours($jam)->toDateTimeString();
+    }
+
+    protected function isiForm(array $ganti = []): array
+    {
+        return $ganti + [
+            'judul'           => 'Kegiatan dari Form',
+            'kategori_id'     => (string) $this->idKategori(),
+            'kuota'           => '5',
+            'deskripsi'       => 'Isi',
+            'lokasi'          => 'Aula',
+            'tanggal_mulai'   => '2027-02-10T09:00',
+            'tanggal_selesai' => '2027-02-10T12:00',
+            'batas_daftar'    => '2027-02-08T23:59',
+            'status'          => 'terbit',
+        ];
+    }
+
+    protected function daftarkan(int $userId, int $kegiatanId, string $status = 'terdaftar'): int
+    {
+        $this->db->table('pendaftaran')->insert([
+            'user_id'      => $userId,
+            'kegiatan_id'  => $kegiatanId,
+            'status'       => $status,
+            'waktu_daftar' => $this->jam(0),
+        ]);
+
+        return $this->db->insertID();
+    }
+}

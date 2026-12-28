@@ -8,6 +8,7 @@ use CodeIgniter\Test\CIUnitTestCase;
 use CodeIgniter\Test\DatabaseTestTrait;
 use CodeIgniter\Test\FeatureTestTrait;
 use Config\Database;
+use Tests\Support\Traits\BuatAkun;
 
 /**
  * FR-P35: AC-P35.1, AC-P35.2, AC-P35.3.
@@ -16,6 +17,7 @@ use Config\Database;
  */
 final class FondasiTest extends CIUnitTestCase
 {
+    use BuatAkun;
     use DatabaseTestTrait;
     use FeatureTestTrait;
 

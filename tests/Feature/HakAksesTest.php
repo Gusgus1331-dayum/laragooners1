@@ -7,6 +7,7 @@ use CodeIgniter\Test\CIUnitTestCase;
 use CodeIgniter\Test\DatabaseTestTrait;
 use CodeIgniter\Test\FeatureTestTrait;
 use Tests\Support\Traits\BuatAkun;
+use Tests\Support\Traits\BuatKegiatan;
 
 /**
  * FR-P07: AC-P07.1 sampai AC-P07.4.
@@ -16,6 +17,7 @@ use Tests\Support\Traits\BuatAkun;
 final class HakAksesTest extends CIUnitTestCase
 {
     use BuatAkun;
+    use BuatKegiatan;
     use DatabaseTestTrait;
     use FeatureTestTrait;
 
@@ -27,8 +29,7 @@ final class HakAksesTest extends CIUnitTestCase
     {
         parent::setUp();
 
-        $this->db->table('kegiatan')->insert(['judul' => 'Kegiatan Uji', 'kategori' => 'Uji', 'kuota' => 10]);
-        $this->id = $this->db->insertID();
+        $this->id = $this->buatKegiatan();
     }
 
     /**
@@ -41,10 +42,17 @@ final class HakAksesTest extends CIUnitTestCase
         return [
             ['get', 'kegiatan/tambah'],
             ['get', "kegiatan/{$this->id}/edit"],
-            ['get', "kegiatan/{$this->id}/foto"],
+            ['get', "kegiatan/{$this->id}/poster"],
+            ['get', 'kategori'],
+            ['get', 'mahasiswa'],
+            ['post', 'mahasiswa/1/reset-password'],
+            ['post', 'mahasiswa/1/status'],
+            ['post', 'kategori'],
+            ['post', "kategori/{$this->idKategori()}/update"],
+            ['post', "kategori/{$this->idKategori()}/hapus"],
             ['post', 'kegiatan/simpan'],
             ['post', "kegiatan/{$this->id}/update"],
-            ['post', "kegiatan/{$this->id}/foto"],
+            ['post', "kegiatan/{$this->id}/poster"],
             ['post', "kegiatan/{$this->id}/hapus"],
         ];
     }
@@ -70,6 +78,54 @@ final class HakAksesTest extends CIUnitTestCase
         $this->seeInDatabase('kegiatan', ['id' => $this->id]);
     }
 
+    // AC-P18.5, AC-P20.2, AC-P29.1
+    public function testRuteMahasiswaDanRutePendaftar(): void
+    {
+        $siswa = [['get', 'favorit'], ['get', 'kegiatan-saya'], ['post', "kegiatan/{$this->id}/daftar"], ['post', "kegiatan/{$this->id}/batal"], ['post', "kegiatan/{$this->id}/favorit"]];
+        $staf  = [['get', "kegiatan/{$this->id}/pendaftar"]];
+
+        foreach ([...$siswa, ...$staf] as [$metode, $url]) {
+            $this->buka($metode, $url)->assertRedirectTo(site_url('login'));
+        }
+
+        foreach (['admin', 'superadmin', 'pemantau', 'mahasiswa'] as $role) {
+            $this->actingAs($this->buatAkun($role));
+
+            foreach ($role === 'mahasiswa' ? $staf : $siswa as [$metode, $url]) {
+                $this->buka($metode, $url)->assertStatus(403);
+            }
+
+            if ($role !== 'mahasiswa') {
+                $this->get($staf[0][1])->assertOK();
+            }
+            auth()->logout();
+        }
+
+        $this->seeNumRecords(0, 'pendaftaran', []);
+        $this->seeNumRecords(0, 'favorit', []);
+    }
+
+    // AC-P08.1
+    public function testAkunStafHanyaUntukSuperadmin(): void
+    {
+        $rute = [['get', 'akun-staf'], ['post', 'akun-staf'], ['post', 'akun-staf/1/reset-password'], ['post', 'akun-staf/1/status']];
+
+        foreach (['', 'mahasiswa', 'pemantau', 'admin'] as $role) {
+            if ($role !== '') {
+                $this->actingAs($this->buatAkun($role));
+            }
+
+            foreach ($rute as [$metode, $url]) {
+                $hasil = $this->buka($metode, $url);
+                $role === '' ? $hasil->assertRedirectTo(site_url('login')) : $hasil->assertStatus(403);
+            }
+            auth()->logout();
+        }
+
+        $this->actingAs($this->buatAkun('superadmin'));
+        $this->get('akun-staf')->assertOK();
+    }
+
     // AC-P07.3
     public function testTamuDiarahkanKeLogin(): void
     {
@@ -85,7 +141,7 @@ final class HakAksesTest extends CIUnitTestCase
         foreach (['admin', 'superadmin'] as $role) {
             $this->actingAs($this->buatAkun($role));
             $this->get('kegiatan/tambah')->assertOK();
-            $this->kirim('kegiatan/simpan', ['judul' => 'Buatan ' . $role, 'kategori' => 'Uji', 'kuota' => 5]);
+            $this->kirim('kegiatan/simpan', $this->isiForm(['judul' => 'Buatan ' . $role]));
             $this->seeInDatabase('kegiatan', ['judul' => 'Buatan ' . $role]);
             auth()->logout();
         }

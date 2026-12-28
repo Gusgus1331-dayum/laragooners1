@@ -12,16 +12,27 @@ Fase 1 lengkap. v0.1 sampai v0.4 sudah ada di `main` (v0.4 digabung 28 Desember 
 | v0.3 | `fitur/akun` | Akun, login, hak akses, pencatat aktivitas (FR-P01, P02, P05, P06, P07) |
 | v0.4 | `fitur/pengaman-login` | Kunci bertahap, batas IP, "Ingat saya" (FR-P03, P04) |
 
-- AC-P34.3: daftar, detail, dan login sudah dicek di 360, 768, 1280 px pada dua mode. Profil dan dashboard di Fase 2.
+Fase 2 lengkap. v0.5 sampai v1.0.1 digabung ke `main` 28 Desember 2026 setelah "ok" jonjon:
+
+| Versi | Branch | Isi |
+|---|---|---|
+| v0.5 | `fitur/data-kegiatan` | Data kegiatan, kategori, status, statistik (FR-P11 sampai P14, P33) |
+| v0.6 | `fitur/poster` | Poster, daftar publik, detail (FR-P15 sampai P17) |
+| v0.7 | `fitur/pendaftaran` | Daftar, batal, favorit, Kegiatan Saya, pendaftar (FR-P18 sampai P21, P29) |
+| v1.0 | `fitur/akun-dashboard` | Akun staf, mahasiswa, profil, dashboard, polesan (FR-P08 sampai P10, P22) |
+
+- AC-P34.3: daftar, detail, login, profil, dan dashboard sudah dicek di 360, 768, 1280 px pada dua mode.
+- Migrasi sudah berhasil di Laragon jonjon. Unggah poster di sana belum dilaporkan hasilnya.
+- v1.0.1 (branch yang sama): migrasi tahan terhadap kolom `kegiatan` yang ditambah manual. Ditemukan jonjon di Laragon.
 
 ## Sedang dikerjakan
 - Tidak ada.
 
 ## Pertanyaan atau tugas untuk jonjon
-- Tag `v0.1` sampai `v0.4` belum ada di GitHub: push tag dari sesi cloud ditolak (403), jadi perlu di-push jonjon. Commit-nya: `938c4b8`, `7c68235`, `33eb8e5`, `eaa2f80`.
+- Tag v0.5, v0.6, v0.7, v1.0, dan v1.0.1 perlu di-push jonjon, karena push tag dari sesi cloud ditolak (403).
 
 ## Langkah berikutnya
-- Fase 2 setelah jonjon meminta, mulai dari data kegiatan dan kategori (FR-P11 sampai FR-P14).
+- Fase 3 (sertifikat, tandai hadir, narasumber, galeri, laporan, audit log) menunggu perintah jonjon.
 
 ## Keputusan jonjon, 28 Desember 2026
 - NIM: huruf dan angka, 8 sampai 20 karakter, otomatis huruf besar. Email bebas, labelnya "Email".
@@ -32,7 +43,17 @@ Fase 1 lengkap. v0.1 sampai v0.4 sudah ada di `main` (v0.4 digabung 28 Desember 
 - Ditunda ke Fase 2: pemindahan kategori (sebagian AC-P35.4), serta cek halaman profil dan dashboard (sebagian AC-P34.3). Selama Fase 1 semua role masuk ke `/kegiatan`.
 - Fase 1 dibagi menjadi v0.1 sampai v0.4. Target demo 30 Januari 2027.
 
+## Keputusan Fase 2
+- Kegiatan lama menjadi draft sampai dilengkapi admin. Pemantau tidak melihat draft.
+- Mahasiswa yang batal boleh daftar lagi selama masih dibuka dan ada kuota.
+- Admin mereset kata sandi mahasiswa, superadmin mereset kata sandi staf. Kata sandi sementara wajib diganti saat masuk.
+- Semua dikerjakan di branch, satu per versi. Jonjon mengecek di akhir.
+
 ## Pilihan teknis
+- Ringkasan mahasiswa ada di Kegiatan Saya. Alamat `/dashboard` untuk mahasiswa diarahkan ke sana.
+- Kata sandi superadmin tidak bisa direset dari Akun staf, dan akun superadmin hanya dibuat lewat seeder.
+- Satu unggahan poster menghasilkan ukuran kartu (400 px) dan flyer (1200 px).
+- Poster lama di `public/uploads/kegiatan/` tetap dibaca dan tidak dihapus, karena berkasnya ada di Git.
 - Setelah daftar akun, mahasiswa diarahkan ke halaman login.
 - Shield memakai tabel `akun`. Tabel `users` lama tetap utuh sebagai cadangan.
 - `login_attempts` di PRD digantikan `auth_logins`, dan `remember_tokens` digantikan `auth_remember_tokens`, keduanya bawaan Shield.

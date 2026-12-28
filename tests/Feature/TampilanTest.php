@@ -2,11 +2,11 @@
 
 namespace Tests\Feature;
 
-use App\Database\Seeds\KegiatanSeeder;
 use CodeIgniter\Test\CIUnitTestCase;
 use CodeIgniter\Test\DatabaseTestTrait;
 use CodeIgniter\Test\FeatureTestTrait;
 use Tests\Support\Traits\BuatAkun;
+use Tests\Support\Traits\BuatKegiatan;
 
 /**
  * FR-P34: AC-P34.1, AC-P34.2, dan pemisahan tampilan mahasiswa dan staf.
@@ -16,11 +16,11 @@ use Tests\Support\Traits\BuatAkun;
 final class TampilanTest extends CIUnitTestCase
 {
     use BuatAkun;
+    use BuatKegiatan;
     use DatabaseTestTrait;
     use FeatureTestTrait;
 
     protected $namespace;
-    protected $seed      = KegiatanSeeder::class;
 
     public function testTokenWarnaSesuaiPrd(): void
     {
@@ -37,10 +37,11 @@ final class TampilanTest extends CIUnitTestCase
 
     public function testTamuMelihatRakTanpaTombolStaf(): void
     {
+        $this->buatKegiatan();
         $hasil = $this->get('kegiatan');
 
         $hasil->assertOK();
-        $hasil->assertSee('Workshop Web');
+        $hasil->assertSee('Kegiatan Uji');
         $this->assertStringContainsString('class="rak', $hasil->response()->getBody());
         $this->assertStringNotContainsString('class="sidebar', $hasil->response()->getBody());
         $hasil->assertDontSee('Hapus');
@@ -48,6 +49,7 @@ final class TampilanTest extends CIUnitTestCase
 
     public function testAdminMelihatTabelDanSidebar(): void
     {
+        $this->buatKegiatan();
         $hasil = $this->actingAs($this->buatAkun('admin'))->get('kegiatan');
 
         $hasil->assertOK();
@@ -58,8 +60,14 @@ final class TampilanTest extends CIUnitTestCase
 
     public function testJudulKegiatanDiEscape(): void
     {
-        $this->db->table('kegiatan')->insert(['judul' => '<script>alert(1)</script>', 'kategori' => '"><b>x', 'kuota' => 1]);
-        $id = $this->db->insertID();
+        $id = $this->buatKegiatan([
+            'judul'         => '<script>alert(1)</script>',
+            'deskripsi'     => '<script>alert(1)</script>',
+            'lokasi'        => '"><b>x',
+            'kategori_id'   => $this->idKategori('"><b>x'),
+            'tanggal_mulai' => $this->jam(1),
+            'batas_daftar'  => $this->jam(0),
+        ]);
 
         foreach (['kegiatan', 'kegiatan/' . $id] as $url) {
             $isi = $this->get($url)->response()->getBody();

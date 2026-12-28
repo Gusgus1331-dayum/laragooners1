@@ -13,24 +13,16 @@
         <div class="kosong">
             <div class="poster"><img src="<?= aset('poster/placeholder.svg') ?>" alt="" width="300" height="400"></div>
             <h2>Kegiatan tidak ditemukan</h2>
-            <p><?= $keyword ? 'Coba kata kunci lain, atau lihat semua kegiatan.' : 'Belum ada kegiatan. Coba lihat lagi nanti.' ?></p>
+            <p>Belum ada kegiatan yang cocok. Coba kata kunci atau saringan lain.</p>
             <a class="btn" href="<?= site_url('kegiatan') ?>">Lihat semua kegiatan</a>
         </div>
     <?php else: ?>
         <h2 class="sr-only">Daftar kegiatan</h2>
         <ul class="rak">
             <?php foreach ($kegiatan as $item): ?>
-                <li class="kartu">
-                    <div class="kartu-rak"><div class="poster">
-                        <img src="<?= url_poster($item['foto']) ?>" alt="" width="300" height="400" loading="lazy">
-                    </div></div>
-                    <div class="kartu-info">
-                        <h3 class="kartu-judul"><a href="<?= site_url('kegiatan/' . (int) $item['id']) ?>"><?= esc($item['judul']) ?></a></h3>
-                        <p class="kartu-meta"><?= esc($item['kategori']) ?></p>
-                        <p class="kartu-meta">Kuota <?= (int) $item['kuota'] ?> orang</p>
-                    </div>
-                </li>
+                <?= view('kegiatan/_kartu', ['item' => $item]) ?>
             <?php endforeach; ?>
         </ul>
+        <?= $pager->links('default', 'portal') ?>
     <?php endif; ?>
 <?php $this->endSection() ?>

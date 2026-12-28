@@ -27,12 +27,18 @@ class RoleFilter implements FilterInterface
             auth()->logout();
         }
 
+        // Kata sandi sementara wajib diganti sebelum membuka halaman lain (AP-04).
+        if (auth()->loggedIn() && ! in_array(trim(uri_string(), '/'), ['profil', 'profil/password', 'logout'], true)
+            && auth()->user()->requiresPasswordReset()) {
+            return redirect()->to(site_url('profil'))->withCookies();
+        }
+
         if (in_array('semua', $daftar, true)) {
             return;
         }
 
         if (in_array('tamu', $daftar, true)) {
-            return auth()->loggedIn() ? redirect()->to(site_url('kegiatan'))->withCookies() : null;
+            return auth()->loggedIn() ? redirect()->to(beranda())->withCookies() : null;
         }
 
         if (! auth()->loggedIn()) {
