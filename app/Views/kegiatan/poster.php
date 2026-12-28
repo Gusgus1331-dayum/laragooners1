@@ -10,14 +10,14 @@
     <?= csrf_field() ?>
     <div class="field">
         <label for="poster">Berkas poster</label>
-        <span class="petunjuk" id="h-poster">JPG, PNG, atau WebP. Maksimal 2 MB. Rasio 3:4 paling pas.</span>
+        <span class="petunjuk" id="h-poster">JPG, PNG, atau WebP. Maksimal 2 MB. Posternya tampil utuh, rasio 3:4 paling pas.</span>
         <div class="unggah-info">
-            <div class="poster"><img src="<?= url_poster($item['poster_flyer']) ?>" alt="Poster saat ini" width="300" height="400"></div>
+            <div class="poster"><?= gambar_kegiatan($item, 'Poster saat ini') ?></div>
             <input id="poster" name="poster" type="file" accept="image/jpeg,image/png,image/webp" required aria-describedby="h-poster">
         </div>
     </div>
     <div class="baris">
-        <button class="btn" type="submit">Unggah</button>
+        <button class="btn" type="submit"><?= ikon('unggah') ?>Unggah</button>
         <a class="btn btn-tenang" href="<?= site_url('kegiatan/' . (int) $item['id']) ?>">Batal</a>
     </div>
 </form>

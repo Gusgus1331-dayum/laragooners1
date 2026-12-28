@@ -13,6 +13,9 @@ class Portal extends BaseConfig
 
     public string $folderNarasumber = FCPATH . 'uploads/narasumber/';
 
+    /** Hanya berisi satu foto kampus. Halaman memakai berkas yang ada di sini, jadi tidak perlu tabel. */
+    public string $folderKampus = FCPATH . 'uploads/kampus/';
+
     /**
      * Di luar folder publik. Foto hanya bisa dibuka lewat controller Dokumentasi setelah login.
      */

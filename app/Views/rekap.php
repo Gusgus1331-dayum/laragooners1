@@ -2,7 +2,7 @@
 <?php $this->section('judul') ?>Rekap<?php $this->endSection() ?>
 
 <?php $this->section('konten') ?>
-<div class="baris-sebar"><h1>Rekap</h1><a class="btn btn-tenang" href="<?= site_url('rekap/kegiatan.csv') ?>">Ekspor CSV</a></div>
+<div class="baris-sebar"><h1>Rekap</h1><a class="btn btn-tenang" href="<?= site_url('rekap/kegiatan.csv') ?>"><?= ikon('unduh') ?>Ekspor CSV</a></div>
 <div class="statistik">
     <div class="stat"><p class="stat-angka"><?= $total['kegiatan'] ?></p><p class="stat-label">Kegiatan</p></div>
     <div class="stat"><p class="stat-angka"><?= $total['terdaftar'] ?></p><p class="stat-label">Terdaftar</p></div>
@@ -30,7 +30,7 @@
                     <td class="angka" data-label="Terdaftar"><?= (int) $item['terisi'] ?>/<?= (int) $item['kuota'] ?></td>
                     <td class="angka" data-label="Batal"><?= (int) $item['batal'] ?></td>
                     <td class="angka" data-label="Hadir"><?= (int) $item['hadir'] ?></td>
-                    <td data-label="Aksi"><a class="btn btn-tenang btn-kecil" href="<?= site_url('kegiatan/' . (int) $item['id'] . '/laporan') ?>" aria-label="Unduh laporan <?= esc($item['judul'], 'attr') ?>">Laporan PDF</a></td>
+                    <td data-label="Aksi"><a class="btn btn-tenang btn-kecil" href="<?= site_url('kegiatan/' . (int) $item['id'] . '/laporan') ?>" aria-label="Unduh laporan <?= esc($item['judul'], 'attr') ?>"><?= ikon('unduh') ?>Laporan PDF</a></td>
                 </tr>
             <?php endforeach; ?>
         </tbody>

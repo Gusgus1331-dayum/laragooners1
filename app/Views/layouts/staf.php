@@ -6,12 +6,12 @@
 <body>
 <a class="lewati" href="#isi">Lewati ke konten</a>
 <div class="app-staf">
-<header class="topbar-staf on-navy">
+<header class="topbar-staf">
     <?= view('partials/tombol_menu') ?>
     <span class="merek"><?= view('partials/merek') ?></span>
     <?= view('partials/tombol_tema') ?>
 </header>
-<aside class="sidebar on-navy" aria-label="Navigasi staf">
+<aside class="sidebar" aria-label="Navigasi staf">
     <a class="merek" href="<?= beranda() ?>"><?= view('partials/merek') ?></a>
     <nav aria-label="Menu staf" data-nav>
         <ul>

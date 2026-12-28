@@ -15,7 +15,7 @@ trait BuatKegiatan
     {
         $folder = sys_get_temp_dir() . '/portal-uji-' . bin2hex(random_bytes(6));
 
-        foreach (['Poster', 'Narasumber', 'Dokumentasi'] as $jenis) {
+        foreach (['Poster', 'Narasumber', 'Dokumentasi', 'Kampus'] as $jenis) {
             config('Portal')->{'folder' . $jenis} = "{$folder}/{$jenis}/";
             mkdir("{$folder}/{$jenis}", 0777, true);
         }

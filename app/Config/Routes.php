@@ -38,6 +38,10 @@ $routes->post('akun-staf', 'AkunStaf::simpan', $super);
 $routes->post('akun-staf/(:num)/reset-password', 'AkunStaf::resetPassword/$1', $super);
 $routes->post('akun-staf/(:num)/status', 'AkunStaf::status/$1', $super);
 
+$routes->get('foto-kampus', 'FotoKampus::form', $kelola);
+$routes->post('foto-kampus', 'FotoKampus::simpan', $kelola);
+$routes->post('foto-kampus/hapus', 'FotoKampus::hapus', $kelola);
+
 // Kegiatan
 $routes->get('kegiatan', 'Kegiatan::index', $semua);
 $routes->get('kegiatan/statistik', 'Kegiatan::statistik', $semua);

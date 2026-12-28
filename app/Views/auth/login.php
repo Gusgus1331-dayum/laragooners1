@@ -1,10 +1,11 @@
 <?php $this->extend('layouts/publik') ?>
 <?php $this->section('judul') ?>Masuk<?php $this->endSection() ?>
 
-<?php $this->section('kelas') ?>auth wadah-sempit<?php $this->endSection() ?>
+<?php $this->section('kelas') ?>wadah halaman auth<?php $this->endSection() ?>
 
 <?php $this->section('konten') ?>
-    <div class="kartu-umum">
+    <?= foto_kampus() ?>
+    <div class="auth-isi">
         <h1>Masuk</h1>
         <?= view('partials/pesan') ?>
         <form data-validasi method="post" action="<?= site_url('login') ?>">

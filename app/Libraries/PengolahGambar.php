@@ -38,6 +38,11 @@ class PengolahGambar
         return new self(config('Portal')->folderNarasumber, ['foto' => [240, 30 * 1024]]);
     }
 
+    public static function kampus(): self
+    {
+        return new self(config('Portal')->folderKampus, ['foto' => [1400, 250 * 1024]]);
+    }
+
     public static function dokumentasi(): self
     {
         return new self(config('Portal')->folderDokumentasi, ['thumbnail' => [400, 50 * 1024], 'berkas' => [1600, 400 * 1024]]);
@@ -143,8 +148,8 @@ class PengolahGambar
         $tinggi = max(1, (int) round(imagesy($gambar) * $lebar / imagesx($gambar)));
         $hasil  = imagecreatetruecolor($lebar, $tinggi);
 
-        // Bagian transparan diisi warna --cream-card.
-        imagefill($hasil, 0, 0, imagecolorallocate($hasil, 0xF3, 0xEB, 0xDC));
+        // Bagian transparan diisi warna --muka.
+        imagefill($hasil, 0, 0, imagecolorallocate($hasil, 0xF3, 0xF5, 0xF8));
         imagecopyresampled($hasil, $gambar, 0, 0, 0, 0, $lebar, $tinggi, imagesx($gambar), imagesy($gambar));
 
         return $hasil;

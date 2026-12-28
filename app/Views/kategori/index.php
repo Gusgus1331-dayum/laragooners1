@@ -11,7 +11,7 @@
         <input id="nama" name="nama" minlength="3" maxlength="80" required data-error="e-nama">
         <span id="e-nama" class="galat">Isi nama, minimal 3 karakter.</span>
     </div>
-    <button class="btn" type="submit">Tambah</button>
+    <button class="btn" type="submit"><?= ikon('tambah') ?>Tambah</button>
 </form>
 
 <?php if ($kategori === []): ?>
@@ -39,7 +39,7 @@
                     <td data-label="Aksi">
                         <?php if ((int) $item['dipakai'] === 0): ?>
                             <button type="button" class="btn btn-bahaya btn-kecil" data-dialog="hapus" data-nama="<?= $nama ?>"
-                                data-aksi="<?= site_url("kategori/{$id}/hapus") ?>" aria-label="Hapus <?= $nama ?>">Hapus</button>
+                                data-aksi="<?= site_url("kategori/{$id}/hapus") ?>" aria-label="Hapus <?= $nama ?>"><?= ikon('hapus') ?>Hapus</button>
                         <?php else: ?>
                             <span class="muted">Sedang dipakai</span>
                         <?php endif; ?>

@@ -1,11 +1,33 @@
-<li class="kartu" id="kegiatan-<?= (int) $item['id'] ?>">
-    <div class="kartu-rak"><div class="poster">
-        <img src="<?= url_poster($item['poster_kartu'] ?? $item['poster_flyer']) ?>" alt="" width="300" height="400" loading="lazy">
-    </div></div>
-    <div class="kartu-info">
-        <h3 class="kartu-judul"><a href="<?= site_url('kegiatan/' . (int) $item['id']) ?>"><?= esc($item['judul']) ?></a></h3>
-        <p class="kartu-meta"><?= tanggal($item['tanggal_mulai']) ?></p>
-        <?php if ($item['lokasi']): ?><p class="kartu-meta"><?= esc($item['lokasi']) ?></p><?php endif; ?>
-        <div class="kartu-baris"><?= lencana($item['status_turunan']) ?><?= view('kegiatan/_favorit', ['item' => $item]) ?></div>
+<?php
+// Satu baris kegiatan. $berbulan: bulannya sudah tertulis di judul kelompok. `status_daftar` ada di halaman Kegiatan saya.
+$url   = site_url('kegiatan/' . (int) $item['id']);
+$saya  = isset($item['status_daftar']);
+$draft = $item['status_turunan'] === 'draft';
+?>
+<li class="jalur <?= warna_kategori($item['kategori']) ?>" id="kegiatan-<?= (int) $item['id'] ?>">
+    <p class="jalur-tanggal"><b><?= tanggal($item['tanggal_mulai'], 'd') ?></b> <small><?= tanggal($item['tanggal_mulai'], ($berbulan ?? false) ? 'EEEE' : 'MMM yyyy') ?></small></p>
+    <div class="jalur-isi">
+        <?php if ($draft): ?>
+            <h3 class="kartu-judul"><?= esc($item['judul']) ?></h3>
+            <p class="muted">Sedang disembunyikan panitia</p>
+        <?php else: ?>
+            <h3 class="kartu-judul"><a href="<?= $url ?>"><?= esc($item['judul']) ?></a></h3>
+            <p class="muted"><?= tanggal($item['tanggal_mulai'], 'HH.mm') ?><?= $item['lokasi'] ? ', ' . esc($item['lokasi']) : '' ?><?= $saya ? '' : '. ' . sisa_kursi($item) ?></p>
+        <?php endif; ?>
+        <?php if ($saya): ?>
+            <div class="baris">
+                <?= lencana_daftar($item['status_daftar'], $item['hadir']) ?>
+                <?php if ($item['status_daftar'] === 'terdaftar' && App\Models\PendaftaranModel::bisaBatal($item)): ?>
+                    <button type="button" class="btn btn-bahaya btn-kecil" data-dialog="batal" data-nama="<?= esc($item['judul'], 'attr') ?>"
+                        data-aksi="<?= $url ?>/batal" aria-label="Batalkan <?= esc($item['judul'], 'attr') ?>">Batalkan</button>
+                <?php endif; ?>
+            </div>
+        <?php else: ?>
+            <div class="baris">
+                <span class="btn btn-kecil <?= $item['status_turunan'] === 'dibuka' ? '' : 'btn-tenang' ?>" aria-hidden="true"><?= $item['status_turunan'] === 'dibuka' ? 'Lihat dan daftar' : 'Lihat detail' ?></span>
+                <?= view('kegiatan/_favorit', ['item' => $item]) ?>
+            </div>
+        <?php endif; ?>
     </div>
+    <div class="jalur-gambar"><?= gambar_kegiatan($item, kecil: true) ?></div>
 </li>

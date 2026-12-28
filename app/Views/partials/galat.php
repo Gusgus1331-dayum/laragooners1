@@ -5,9 +5,9 @@
 <?php $judul = $judulGalat; include __DIR__ . '/head.php'; ?>
 <meta name="robots" content="noindex">
 </head>
-<body>
-<main class="wadah-sempit halaman">
-    <div class="kartu-umum">
+<body class="layar-penuh">
+<main class="wadah halaman auth">
+    <div class="auth-isi">
         <h1><?= esc($judulGalat) ?></h1>
         <p><?= esc($pesanGalat) ?></p>
         <a class="btn" href="<?= site_url('kegiatan') ?>">Kembali ke daftar kegiatan</a>

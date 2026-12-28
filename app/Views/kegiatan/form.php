@@ -12,7 +12,8 @@ $tanggal = static fn (string $kolom): string => esc(old($kolom, isset($item[$kol
 <?php if ($kategori === []): ?>
     <div class="alert alert-warn"><div><strong>Belum ada kategori</strong><p><a href="<?= site_url('kategori') ?>">Tambahkan kategori</a> dulu sebelum menyimpan kegiatan.</p></div></div>
 <?php endif; ?>
-<form class="wadah-form" data-validasi method="post" action="<?= esc($action, 'attr') ?>">
+<div class="coba">
+<form data-validasi method="post" action="<?= esc($action, 'attr') ?>">
     <?= csrf_field() ?>
     <div class="field">
         <label for="judul">Judul <span class="wajib">(wajib)</span></label>
@@ -72,8 +73,18 @@ $tanggal = static fn (string $kolom): string => esc(old($kolom, isset($item[$kol
         <button class="btn" type="submit">Simpan</button>
         <a class="btn btn-tenang" href="<?= site_url('kegiatan') ?>">Batal</a>
         <?php if (isset($item['id'])): ?>
-            <a href="<?= site_url('kegiatan/' . (int) $item['id'] . '/poster') ?>">Ganti poster</a>
+            <a class="btn btn-tenang" href="<?= site_url('kegiatan/' . (int) $item['id'] . '/poster') ?>"><?= ikon('unggah') ?>Ganti poster</a>
         <?php endif; ?>
     </div>
 </form>
+<div class="coba-gambar">
+    <?php if ($poster = url_poster($item['poster_flyer'] ?? null)): ?>
+        <img src="<?= $poster ?>" alt="Poster saat ini" width="300" height="400">
+        <p class="muted teks-kecil">Kegiatan ini memakai poster yang diunggah.</p>
+    <?php else: ?>
+        <div class="slot"><?= ikon('gambar') ?><span>Belum ada poster</span></div>
+        <p class="muted teks-kecil"><?= isset($item['id']) ? 'Unggah lewat tombol Ganti poster.' : 'Simpan kegiatan dulu, lalu unggah posternya. Rasio 3:4 paling pas.' ?></p>
+    <?php endif; ?>
+</div>
+</div>
 <?php $this->endSection() ?>

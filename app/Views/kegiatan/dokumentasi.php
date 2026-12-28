@@ -19,7 +19,7 @@
             <label for="keterangan">Keterangan</label>
             <input id="keterangan" name="keterangan" maxlength="150" value="<?= esc(old('keterangan', '', false), 'attr') ?>">
         </div>
-        <button class="btn" type="submit">Unggah foto</button>
+        <button class="btn" type="submit"><?= ikon('unggah') ?>Unggah foto</button>
     </form>
 <?php endif; ?>
 <?php if ($foto === []): ?>
@@ -33,8 +33,8 @@
                 <a href="<?= $url ?>/full"><img src="<?= $url ?>/thumb" alt="<?= esc($teks, 'attr') ?>, lihat ukuran penuh" width="400" height="300" loading="lazy"></a>
                 <?php if ($satu['keterangan']): ?><p class="teks-kecil"><?= esc($satu['keterangan']) ?></p><?php endif; ?>
                 <?php if (boleh_kelola()): ?>
-                    <button type="button" class="btn btn-tenang btn-kecil" data-dialog="hapus" data-nama="Foto <?= $nomor + 1 ?>"
-                        data-aksi="<?= $url ?>/hapus" aria-label="Hapus foto <?= $nomor + 1 ?>">Hapus</button>
+                    <button type="button" class="btn btn-bahaya btn-kecil" data-dialog="hapus" data-nama="Foto <?= $nomor + 1 ?>"
+                        data-aksi="<?= $url ?>/hapus" aria-label="Hapus foto <?= $nomor + 1 ?>"><?= ikon('hapus') ?>Hapus</button>
                 <?php endif; ?>
             </li>
         <?php endforeach; ?>

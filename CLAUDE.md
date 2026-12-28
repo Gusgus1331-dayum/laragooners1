@@ -29,22 +29,23 @@ Jika sumber bertentangan, urutannya: perintah terbaru jonjon, file ini, PRD, lal
 
 ## Desain
 
-**Arah baru sejak v1.5 (dipilih jonjon, 28 Desember 2026): "Poster dari kode".** Acuannya `docs/desain/contoh-d.html`, halaman D. Arah ini mengganti palet, font Literata, rak buku, dan "jangan merancang ulang" di bawah. Yang tetap berlaku: selalu pakai token, cek 360/768/1280 px pada dua mode, tanpa framework CSS, CDN, gradasi, latar putih murni, dan ikon emoji. Hapus aturan lama di bagian ini setelah v1.5 selesai.
-
-Salin pola dari halaman contoh di `docs/desain/`. Jangan merancang ulang.
+Tampilan v1.5. Aturannya `docs/desain/desain.md`. Jangan merancang ulang. Palet, rak buku, dan font di PRD (K-17, AC-P34.1, AC-P16.2) sudah tidak berlaku.
 
 | Token | Terang | Gelap | Untuk |
 |---|---|---|---|
-| `--cream` | `#EDE4D3` | `#111A2E` | Latar, 60% |
-| `--cream-card` | `#F3EBDC` | `#1A2540` | Kartu, panel, input |
-| `--navy` | `#1B2A49` | `#0A1020` | Navbar, sidebar, 30% |
-| `--ink` | `#1B2A49` | `#EDE4D3` | Teks dan garis |
-| `--rose` | `#B83B5E` | `#B83B5E` | Hanya yang bisa diklik, 10% |
+| `--latar` | `#E3E6EB` | `#1A1D24` | Halaman |
+| `--muka` | `#F3F5F8` | `#242831` | Input, dialog, menu geser |
+| `--tinta` | `#1C212B` | `#ECEEF3` | Teks |
+| `--redup` | `#4C5361` | `#A9B0BE` | Teks sekunder |
+| `--aksi` | `#2A45D0` | `#9DB2FF` | Tombol utama, pilihan aktif, angka penting |
+| `--sisi` | `#17256B` | `#131C4D` | Sidebar staf |
+| `--kepala` | `#17256B` | `#2B3A7D` | Kepala tabel |
 
-- Selalu pakai token, bukan hex langsung. Rose dilarang untuk teks kecil.
-- Judul memakai font Literata (file lokal), isi memakai font sistem.
-- Mahasiswa: navbar atas dan kartu poster di rak buku. Staf: sidebar kiri dan tabel.
-- Efek buku miring hanya di perangkat yang punya hover.
+- Latar halaman tetap abu. Tombol utama biru dan selalu berisi penuh. Tiap kategori punya warna sendiri (`warna_kategori()`), dipakai di blok tanggal, tabel, kegiatan utama, dan panel pendaftaran. Hijau dan jingga hanya untuk kotak Statistik. Hijau, kuning, dan merah status hanya untuk pesan dan lencana.
+- Jangan membuat gambar atau poster lewat kode (keputusan jonjon). Kegiatan tanpa poster menampilkan tempat kosong 3:4. Poster dan foto unggahan tidak pernah dipotong.
+- Foto kampus diunggah admin lewat `/foto-kampus`, tampil di dashboard, halaman masuk, dan halaman buat akun.
+- Selalu pakai token, bukan hex langsung. Judul memakai Funnel Display, isi memakai Funnel Sans, keduanya file lokal.
+- Mahasiswa: menu atas dan daftar kegiatan per bulan. Staf: sidebar kiri dan tabel.
 - Wajib benar di 360, 768, dan 1280 px, pada mode terang dan gelap.
 - Dilarang: framework CSS, CDN, gradasi, latar putih murni, ikon emoji.
 
@@ -101,6 +102,6 @@ Berlaku saat jonjon menulis "mode malam". Dia sedang tidur dan tidak bisa menjaw
 
 - **ponytail**: saat menulis kode. Kode harus sesederhana mungkin, tetapi AC, keamanan, dan tes tidak boleh dipangkas.
 - **modern-web-guidance**: saat membuat HTML, CSS, atau JavaScript.
-- **unslop**: sekali di akhir Fase 2 untuk memoles. Palet, font, tata letak, dan rak buku tidak boleh diubah.
+- **unslop**: sekali di akhir Fase 2 untuk memoles. Palet, font, dan tata letak tidak boleh diubah.
 
 Jika sebuah skill tidak terpasang, lanjut tanpa skill itu dan beri tahu jonjon.

@@ -1,0 +1,24 @@
+<?php $this->extend('layouts/staf') ?>
+<?php $this->section('judul') ?>Foto kampus<?php $this->endSection() ?>
+
+<?php $this->section('konten') ?>
+<h1>Foto kampus</h1>
+<p>Tampil di dashboard, halaman masuk, dan halaman buat akun.</p>
+<?= view('partials/pesan') ?>
+<form class="wadah-form" method="post" enctype="multipart/form-data" action="<?= site_url('foto-kampus') ?>">
+    <?= csrf_field() ?>
+    <div class="field">
+        <label for="foto">Berkas foto</label>
+        <span class="petunjuk" id="h-foto">JPG, PNG, atau WebP. Maksimal 2 MB. Foto melebar paling pas. Ukurannya dikecilkan otomatis dan fotonya tidak dipotong.</span>
+        <input id="foto" name="foto" type="file" accept="image/jpeg,image/png,image/webp" required aria-describedby="h-foto">
+    </div>
+    <div class="baris">
+        <button class="btn" type="submit"><?= ikon('unggah') ?>Unggah foto</button>
+        <?php if (berkas_foto_kampus() !== []): ?>
+            <button type="button" class="btn btn-bahaya" data-dialog="hapus" data-nama="Foto kampus" data-aksi="<?= site_url('foto-kampus/hapus') ?>"><?= ikon('hapus') ?>Hapus foto</button>
+        <?php endif; ?>
+        <a class="btn btn-tenang" href="<?= site_url('dashboard') ?>">Batal</a>
+    </div>
+</form>
+<?= view('partials/dialog', ['id' => 'hapus', 'judul' => 'Hapus foto kampus?', 'awal' => 'Foto ini', 'lanjutan' => 'akan dihapus dari semua halaman.', 'tombol' => 'Hapus foto']) ?>
+<?php $this->endSection() ?>

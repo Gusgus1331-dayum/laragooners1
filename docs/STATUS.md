@@ -34,20 +34,17 @@ Fase 3 lengkap. v1.1 sampai v1.4 digabung ke `main` 28 Desember 2026 setelah "ok
 | v1.3 | `fitur/laporan` | Laporan PDF, rekap, riwayat, CSV (FR-P28, P30) |
 | v1.4 | `fitur/log-aktivitas` | Log aktivitas, pemeriksaan pemantau (FR-P31, P32) |
 
+v1.5 `fitur/desain-baru`: tampilan baru, tempat poster 3:4, foto kampus, kotak statistik per hari (FR-P34, P33, P22, P15). Digabung ke `main` 28 Desember 2026 setelah "ok" jonjon. Dicek otomatis di Chromium pada 360, 768, 1280 px dan dua mode. Belum dicek di Firefox, Safari, dan HP sungguhan.
+
 ## Sedang dikerjakan
-v1.5 tampilan baru di branch `fitur/desain-baru`. Baru contoh dan catatan, **aplikasi belum diubah**.
-- Acuan: `docs/desain/contoh-d.html`, buka di browser. D adalah arah yang dipilih. Halaman C hanya sumber ide grafik kotak.
-- Halaman tenang (abu dingin, font Funnel Display dan Funnel Sans dari npm `@fontsource-variable`, disimpan lokal). Warna hanya dari poster.
-- Kegiatan tanpa poster mendapat gambar yang dihitung dari judul dan kategori: Seminar medan aliran, Lomba ubin Truchet, Pelatihan quadtree, Kunjungan garis kontur. Judul sama harus selalu menghasilkan gambar sama. Kodenya ada di fungsi `gambar()`. Poster unggahan admin tetap dipakai.
-- Belum dirancang: kategori buatan admin di luar empat itu, halaman staf, login, profil, Kegiatan Saya, dan warna PDF.
-- Fitur, rute, dan data tidak berubah.
+Tidak ada.
 
 ## Pertanyaan atau tugas untuk jonjon
-- Apakah grafik kotak dari contoh C ditaruh di halaman Statistik? (saran: ya)
+- Usul: bagian "Perlu dikerjakan" di dashboard (belum ada poster, masih draft, belum ditandai hadir). Mau dibuat?
 
 ## Langkah berikutnya
-- Terapkan desain D ke seluruh halaman, tes, lalu minta jonjon mengecek. Unggah foto dan unduh PDF sudah jalan di Laragon jonjon.
-- Tag v1.1 sampai v1.4 di-push jonjon dari laptop, karena push tag dari sesi cloud ditolak (403).
+- Menunggu laporan tim setelah mencoba v1.5.
+- Tag dari sesi cloud pernah ditolak (403). Jika terjadi lagi, jonjon mendorongnya dari laptop.
 
 ## Keputusan jonjon, 28 Desember 2026
 - NIM: huruf dan angka, 8 sampai 20 karakter, otomatis huruf besar. Email bebas, labelnya "Email".

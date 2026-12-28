@@ -8,7 +8,7 @@
     <?php if ($id === (int) auth()->id()): ?>
         <span class="muted">Akunmu</span>
     <?php elseif ($orang['active']): ?>
-        <button type="button" class="btn btn-tenang btn-kecil" data-dialog="nonaktif" data-nama="<?= $nama ?>"
+        <button type="button" class="btn btn-bahaya btn-kecil" data-dialog="nonaktif" data-nama="<?= $nama ?>"
             data-aksi="<?= site_url("{$url}/{$id}/status") ?>" aria-label="Nonaktifkan <?= $nama ?>">Nonaktifkan</button>
     <?php else: ?>
         <form method="post" action="<?= site_url("{$url}/{$id}/status") ?>">

@@ -29,6 +29,6 @@
         <span class="petunjuk" id="h-foto">Boleh kosong. JPG, PNG, atau WebP, maksimal 2 MB. Fotonya terlihat semua orang, jadi minta izin dulu.</span>
         <input id="foto" name="foto" type="file" accept="image/jpeg,image/png,image/webp" aria-describedby="h-foto" data-maks-satu="<?= 2 * 1024 * 1024 ?>">
     </div>
-    <button class="btn" type="submit">Tambah</button>
+    <button class="btn" type="submit"><?= ikon('tambah') ?>Tambah</button>
 </form>
 <?php $this->endSection() ?>

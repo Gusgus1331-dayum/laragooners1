@@ -2,27 +2,32 @@
 <?php $this->section('judul') ?>Kegiatan<?php $this->endSection() ?>
 
 <?php $this->section('konten') ?>
-    <div class="hero">
-        <h1>Kegiatan kampus</h1>
-        <p>Seminar, lomba, dan pelatihan di kampus. Pilih satu untuk melihat detailnya.</p>
-    </div>
     <?= view('partials/pesan') ?>
+    <?php if ($utama): ?>
+        <section class="utama <?= warna_kategori($utama['kategori']) ?>" aria-labelledby="judul-utama">
+            <?php if (url_poster($utama['poster_flyer']) !== null): ?><div class="utama-gambar"><?= gambar_kegiatan($utama) ?></div><?php endif; ?>
+            <div class="utama-isi">
+                <p>Berikutnya, masih dibuka</p>
+                <h1 id="judul-utama"><?= esc($utama['judul']) ?></h1>
+                <p class="kapan"><?= tanggal($utama['tanggal_mulai'], 'EEEE, d MMMM yyyy, HH.mm') ?></p>
+                <p><?= $utama['lokasi'] ? esc($utama['lokasi']) . '. ' : '' ?><?= sisa_kursi($utama) ?></p>
+                <a class="btn" href="<?= site_url('kegiatan/' . (int) $utama['id']) ?>">Lihat dan daftar</a>
+            </div>
+        </section>
+    <?php else: ?>
+        <h1>Kegiatan kampus</h1>
+    <?php endif; ?>
     <?= view('kegiatan/_cari') ?>
 
     <?php if ($kegiatan === []): ?>
         <div class="kosong">
-            <div class="poster"><img src="<?= aset('poster/placeholder.svg') ?>" alt="" width="300" height="400"></div>
             <h2>Kegiatan tidak ditemukan</h2>
             <p>Belum ada kegiatan yang cocok. Coba kata kunci atau saringan lain.</p>
             <a class="btn" href="<?= site_url('kegiatan') ?>">Lihat semua kegiatan</a>
         </div>
     <?php else: ?>
-        <h2 class="sr-only">Daftar kegiatan</h2>
-        <ul class="rak">
-            <?php foreach ($kegiatan as $item): ?>
-                <?= view('kegiatan/_kartu', ['item' => $item]) ?>
-            <?php endforeach; ?>
-        </ul>
+        <?php if ($saring['urut'] !== 'terdekat'): ?><h2 class="sr-only">Daftar kegiatan</h2><?php endif; ?>
+        <?= view('kegiatan/_daftar', ['kegiatan' => $kegiatan, 'berbulan' => $saring['urut'] === 'terdekat']) ?>
         <?= $pager->links('default', 'portal') ?>
     <?php endif; ?>
 <?php $this->endSection() ?>
