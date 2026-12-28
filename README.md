@@ -1,69 +1,85 @@
-# CodeIgniter 4 Application Starter
+# Portal Kegiatan Kampus
 
-## What is CodeIgniter?
+Portal kegiatan kampus STMIK Palangka Raya. Dibuat dengan CodeIgniter 4.7, PHP 8.2+, dan MySQL. Berjalan di komputer sendiri lewat Laragon.
 
-CodeIgniter is a PHP full-stack web framework that is light, fast, flexible and secure.
-More information can be found at the [official site](https://codeigniter.com).
+Semua perintah di bawah diketik di **Terminal Laragon**, di dalam folder proyek.
 
-This repository holds a composer-installable app starter.
-It has been built from the
-[development repository](https://github.com/codeigniter4/CodeIgniter4).
+## Memasang pertama kali
 
-More information about the plans for version 4 can be found in [CodeIgniter 4](https://forum.codeigniter.com/forumdisplay.php?fid=28) on the forums.
+1. Buka Laragon, klik **Start All**.
+2. Ambil proyek:
 
-You can read the [user guide](https://codeigniter.com/user_guide/)
-corresponding to the latest version of the framework.
+   ```bash
+   cd C:\laragon\www
+   git clone https://github.com/Gusgus1331-dayum/laragooners1.git
+   cd laragooners1
+   composer install
+   ```
 
-## Installation & updates
+3. Buat file pengaturan:
 
-`composer create-project codeigniter4/appstarter` then `composer update` whenever
-there is a new release of the framework.
+   ```bash
+   copy .env.example .env
+   ```
 
-When updating, check the release notes to see if there are any changes you might need to apply
-to your `app` folder. The affected files can be copied or merged from
-`vendor/codeigniter4/framework/app`.
+4. Buka `.env` dengan Notepad, lalu isi:
+   - `database.default.username` dan `database.tests.username`: di Laragon biasanya `root`.
+   - Kedua `password` database: di Laragon biasanya dikosongkan.
+   - `seed.demo.password`: pilih sendiri kata sandi untuk akun demo.
+5. Siapkan database dan akun demo:
 
-## Setup
+   ```bash
+   php spark db:create db_portal_kampus
+   php spark db:create db_portal_test
+   php spark migrate
+   php spark db:seed DemoUsersSeeder
+   php spark db:seed KegiatanSeeder
+   ```
 
-Copy `env` to `.env` and tailor for your app, specifically the baseURL
-and any database settings.
+   Jalankan `KegiatanSeeder` sekali saja. Kalau diulang, contoh kegiatannya jadi dobel.
+6. Jalankan portal, lalu buka <http://localhost:8080>:
 
-## Important Change with index.php
+   ```bash
+   php spark serve
+   ```
 
-`index.php` is no longer in the root of the project! It has been moved inside the *public* folder,
-for better security and separation of components.
+Akun demo: `admin@kelas.test` (admin) dan `viewer@kelas.test` (mahasiswa). Kata sandinya yang kamu isi di `.env`.
 
-This means that you should configure your web server to "point" to your project's *public* folder, and
-not to the project root. A better practice would be to configure a virtual host to point there. A poor practice would be to point your web server to the project root and expect to enter *public/...*, as the rest of your logic and the
-framework are exposed.
+## Memperbarui ke versi terbaru
 
-**Please** read the user guide for a better explanation of how CI4 works!
+1. Baca `CHANGELOG.md` di GitHub. Di sana tertulis kalau ada langkah tambahan.
+2. Jalankan:
 
-## Repository Management
+   ```bash
+   git pull
+   composer install
+   ```
 
-We use GitHub issues, in our main repository, to track **BUGS** and to track approved **DEVELOPMENT** work packages.
-We use our [forum](http://forum.codeigniter.com) to provide SUPPORT and to discuss
-FEATURE REQUESTS.
+3. Jalankan `php spark migrate` hanya jika CHANGELOG memintanya. Cadangkan database dulu.
 
-This repository is a "distribution" one, built by our release preparation script.
-Problems with it can be raised on our forum, or as issues in the main repository.
+## Mengetes otomatis
 
-## Server Requirements
+```bash
+composer test
+```
 
-PHP version 8.2 or higher is required, with the following extensions installed:
+Tes memakai `db_portal_test`, yang isinya dihapus setiap kali tes berjalan. Jangan menyimpan data penting di sana.
 
-- [intl](http://php.net/manual/en/intl.requirements.php)
-- [mbstring](http://php.net/manual/en/mbstring.installation.php)
+## Melaporkan bug
 
-> [!WARNING]
-> - The end of life date for PHP 7.4 was November 28, 2022.
-> - The end of life date for PHP 8.0 was November 26, 2023.
-> - The end of life date for PHP 8.1 was December 31, 2025.
-> - If you are still using below PHP 8.2, you should upgrade immediately.
-> - The end of life date for PHP 8.2 will be December 31, 2026.
+Kirim ke jonjon dengan isi berikut:
 
-Additionally, make sure that the following extensions are enabled in your PHP:
+- **Versi**: angka paling atas di `CHANGELOG.md`.
+- **Halaman**: alamat yang dibuka.
+- **Akun**: admin, mahasiswa, atau tanpa login.
+- **Langkah**: apa yang diklik, berurutan.
+- **Yang terjadi** dan **yang seharusnya terjadi**.
+- **Tangkapan layar**, plus ukuran layar (HP atau laptop) dan mode terang atau gelap.
 
-- json (enabled by default - don't turn it off)
-- [mysqlnd](http://php.net/manual/en/mysqlnd.install.php) if you plan to use MySQL
-- [libcurl](http://php.net/manual/en/curl.requirements.php) if you plan to use the HTTP\CURLRequest library
+Jangan mengirim kata sandi atau isi file `.env`.
+
+## Dokumen
+
+- `docs/STATUS.md`: posisi kerja terakhir
+- `docs/PRD-Portal-Kegiatan-Kampus.MD`: fitur dan aturan
+- `docs/desain/desain.md`: aturan tampilan
