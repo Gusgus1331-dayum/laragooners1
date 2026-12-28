@@ -54,17 +54,22 @@ v1.9 `claude/relaxed-carson-8hsomn`: masuk dengan NIM (FR-P02, FR-P03). Digabung
 - Mahasiswa bisa masuk dengan NIM atau email. Staf tetap memakai email. Tidak perlu migrasi.
 - NIM dan email dari akun yang sama berbagi hitungan gagal login, jadi kunci bertahap tidak bisa diakali.
 - Akun lama tanpa NIM, termasuk Mahasiswa Demo, hanya bisa masuk dengan email.
-- Pengunjung luar tidak punya akun. Mereka melihat kegiatan tanpa login (PRD, role Tamu).
 - 3 poster lama di `public/uploads/kegiatan/` dihapus dari Git setelah disetujui jonjon.
 
 ## Sedang dikerjakan
-Tidak ada.
+Calon v1.10 di branch `claude/relaxed-carson-8hsomn` (FR-P01, P09, P10, P18, P26, P29). **Menunggu "oke" jonjon.** Perlu `php spark migrate`.
+- Dua jenis akun peserta. Mahasiswa: NIM dan prodi (TI, SI, MI). Pengunjung luar: asal, tanpa NIM. Nomor telepon diisi di profil dan boleh kosong.
+- Role baru `pengunjung`, permintaan jonjon. Ini mengubah AC-P18.5: pengunjung boleh mendaftar, tetapi hanya di kegiatan yang dicentang "Terbuka untuk umum". Bawaannya khusus mahasiswa, termasuk semua kegiatan lama.
+- Menu "Mahasiswa" untuk admin menjadi "Peserta", berisi kedua jenis akun. Nomor telepon hanya terlihat admin dan pemiliknya.
+- Tombol "Tandai semua hadir", cari pendaftar, dan petunjuk lupa kata sandi. Yang sudah ditandai tidak hadir tidak ikut berubah.
+- NIM tidak dicocokkan dengan data kampus, jadi orang luar masih bisa mengaku mahasiswa dengan NIM karangan. Admin bisa menonaktifkannya.
+- Dicek di Chromium pada 360, 768, 1280 px dan dua mode.
 
 ## Pertanyaan atau tugas untuk jonjon
 Tidak ada.
 
 ## Langkah berikutnya
-- Menunggu laporan tim setelah mencoba v1.9.
+- Setelah "oke" v1.10: isi CHANGELOG dan gabungkan ke `main`. Setelah itu berhenti menambah fitur dan fokus tes sampai demo.
 - Tag v1.9 dan seterusnya dibuat dan didorong dari laptop jonjon, karena dari sesi cloud ditolak (403).
 
 ## Keputusan jonjon, 28 Desember 2026

@@ -45,9 +45,9 @@ class Kegiatan extends BaseController
         }
 
         $this->kegiatan->lengkap(boleh_kelola())->saring($saring);
-        $saring['favorit'] = peran() === 'mahasiswa' && $this->ambil('favorit') === '1';
+        $saring['favorit'] = adalah_peserta() && $this->ambil('favorit') === '1';
 
-        if (peran() === 'mahasiswa') {
+        if (adalah_peserta()) {
             $this->kegiatan->denganFavorit(auth()->id(), $saring['favorit']);
         }
 
@@ -67,7 +67,7 @@ class Kegiatan extends BaseController
 
     public function detail(int $id)
     {
-        $siswa = peran() === 'mahasiswa';
+        $siswa = adalah_peserta();
 
         if ($siswa) {
             $this->kegiatan->denganFavorit(auth()->id());
@@ -199,7 +199,7 @@ class Kegiatan extends BaseController
     {
         $data = [];
 
-        foreach (['judul', 'kategori_id', 'kuota', 'deskripsi', 'lokasi', 'tanggal_mulai', 'tanggal_selesai', 'buka_daftar', 'batas_daftar', 'status'] as $kolom) {
+        foreach (['judul', 'kategori_id', 'kuota', 'deskripsi', 'lokasi', 'tanggal_mulai', 'tanggal_selesai', 'buka_daftar', 'batas_daftar', 'status', 'untuk_umum'] as $kolom) {
             $nilai        = $this->request->getPost($kolom);
             $data[$kolom] = is_string($nilai) ? trim($nilai) : '';
         }
@@ -224,6 +224,7 @@ class Kegiatan extends BaseController
             'buka_daftar'     => str_replace('required', 'permit_empty', $tanggal),
             'batas_daftar'    => $tanggal,
             'status'          => 'in_list[draft,terbit]',
+            'untuk_umum'      => 'permit_empty|in_list[0,1]',
         ];
         $isiTanggal = static fn (string $nama): array => array_fill_keys(['required', 'valid_date'], "Isi {$nama} dengan tanggal dan jam.");
         $pesan      = [
@@ -255,6 +256,8 @@ class Kegiatan extends BaseController
         foreach (['tanggal_mulai', 'tanggal_selesai', 'buka_daftar', 'batas_daftar'] as $kolom) {
             $data[$kolom] = $data[$kolom] === '' ? null : str_replace('T', ' ', $data[$kolom]) . ':00';
         }
+
+        $data['untuk_umum'] = (int) $data['untuk_umum'];
 
         return $data;
     }

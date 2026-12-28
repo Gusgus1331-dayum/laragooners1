@@ -74,14 +74,14 @@ class Rekap extends BaseController
         $this->kegiatanTerlihat($id);
 
         $baris = array_map(static fn (array $orang): array => [
-            $orang['nama'], $orang['nim'], ucfirst($orang['status']), match ($orang['hadir']) {
+            $orang['nama'], $orang['nim'], asal_peserta($orang), ucfirst($orang['status']), match ($orang['hadir']) {
                 '1'     => 'Ya',
                 '0'     => 'Tidak',
                 default => '',
             },
         ], model(PendaftaranModel::class)->pendaftar($id)->findAll());
 
-        return $this->kirimCsv('peserta-kegiatan-' . $id, ['Nama', 'NIM', 'Status', 'Hadir'], $baris, 'peserta kegiatan ' . $id);
+        return $this->kirimCsv('peserta-kegiatan-' . $id, ['Nama', 'NIM', 'Prodi atau asal', 'Status', 'Hadir'], $baris, 'peserta kegiatan ' . $id);
     }
 
     private function kirimCsv(string $nama, array $judul, array $baris, string $target)

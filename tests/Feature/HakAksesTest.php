@@ -52,6 +52,7 @@ final class HakAksesTest extends CIUnitTestCase
             ['post', 'mahasiswa/1/reset-password'],
             ['post', 'mahasiswa/1/status'],
             ['post', 'pendaftaran/1/hadir'],
+            ['post', "kegiatan/{$this->id}/hadir-semua"],
             ['post', "kegiatan/{$this->id}/catatan"],
             ['get', "kegiatan/{$this->id}/narasumber"],
             ['post', "kegiatan/{$this->id}/narasumber"],
@@ -77,7 +78,7 @@ final class HakAksesTest extends CIUnitTestCase
     // AC-P07.2, AC-P07.4
     public function testMahasiswaDanPemantauDitolakDiRuteKelola(): void
     {
-        foreach (['mahasiswa', 'pemantau'] as $role) {
+        foreach (['mahasiswa', 'pengunjung', 'pemantau'] as $role) {
             $this->actingAs($this->buatAkun($role));
 
             foreach ($this->ruteKelola() as [$metode, $url]) {

@@ -9,7 +9,7 @@ use CodeIgniter\Router\RouteCollection;
 $semua   = ['filter' => 'role:semua'];
 $tamu    = ['filter' => 'role:tamu'];
 $login   = ['filter' => 'role:login'];
-$siswa   = ['filter' => 'role:mahasiswa'];
+$siswa   = ['filter' => 'role:mahasiswa,pengunjung'];
 $staf    = ['filter' => 'role:admin,superadmin,pemantau'];
 $kelola  = ['filter' => 'role:admin,superadmin'];
 $super   = ['filter' => 'role:superadmin'];
@@ -58,6 +58,7 @@ $routes->get('rekap/([a-z]+)\.csv', 'Rekap::csv/$1', $staf);
 $routes->get('kegiatan/(:num)/laporan', 'Rekap::laporan/$1', $staf);
 $routes->get('sertifikat/(:num)', 'Sertifikat::unduh/$1', $siswa);
 $routes->post('pendaftaran/(:num)/hadir', 'Pendaftaran::hadir/$1', $kelola);
+$routes->post('kegiatan/(:num)/hadir-semua', 'Pendaftaran::hadirSemua/$1', $kelola);
 $routes->get('kegiatan/(:num)/pendaftar', 'Pendaftaran::pendaftar/$1', $staf);
 
 $routes->post('kegiatan/(:num)/catatan', 'Kegiatan::catatan/$1', $kelola);

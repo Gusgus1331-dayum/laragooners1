@@ -309,6 +309,11 @@ input[type="checkbox"] { flex: none; inline-size: 1.25rem; block-size: 1.25rem; 
 
 .field input + .petunjuk { margin-block: var(--s1) 0; }
 
+/* Pilihan jenis akun di halaman daftar */
+.pilih-jenis { display: flex; gap: var(--s2); margin-block-end: var(--s5); }
+.pilih-jenis a { flex: 1; padding: var(--s2) var(--s3); min-block-size: var(--tap); display: grid; place-items: center; text-align: center; font-weight: 600; text-decoration: none; color: var(--tinta); border: 1px solid var(--batas); border-radius: var(--radius); }
+.pilih-jenis [aria-current] { border: 2px solid var(--aksi); color: var(--aksi); }
+
 /* Galat tampil setelah pengguna selesai mengisi, atau setelah kirim gagal */
 .galat { display: none; margin-block-start: var(--s1); color: var(--bad); font-size: .9375rem; font-weight: 600; }
 .galat::before { content: "Perbaiki: "; }

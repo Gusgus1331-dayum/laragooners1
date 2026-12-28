@@ -77,9 +77,9 @@ final class FondasiTest extends CIUnitTestCase
         $this->setPassword('SuperBaru2', 'DemoBaru2');
         $this->seed(DemoUsersSeeder::class);
 
-        $this->seeNumRecords(4, 'akun', []);
+        $this->seeNumRecords(5, 'akun', []);
 
-        foreach (['superadmin' => 'SuperBaru2', 'admin' => 'DemoBaru2', 'pemantau' => 'DemoBaru2', 'viewer' => 'DemoBaru2'] as $nama => $password) {
+        foreach (['superadmin' => 'SuperBaru2', 'admin' => 'DemoBaru2', 'pemantau' => 'DemoBaru2', 'viewer' => 'DemoBaru2', 'pengunjung' => 'DemoBaru2'] as $nama => $password) {
             $user = model(UserModel::class)->findByCredentials(['email' => $nama . '@kelas.test']);
             $this->assertTrue(password_verify($password, $user->password_hash));
             $this->assertSame([$nama === 'viewer' ? 'mahasiswa' : $nama], $user->getGroups());

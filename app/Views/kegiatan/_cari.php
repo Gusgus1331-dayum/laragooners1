@@ -30,7 +30,7 @@ $tab    = array_column($kategori, 'nama', 'id');
                 <?php endforeach; ?>
             </select>
         </label>
-        <?php if (peran() === 'mahasiswa'): ?>
+        <?php if (adalah_peserta()): ?>
             <label for="favorit"><input id="favorit" name="favorit" type="checkbox" value="1"<?= $saring['favorit'] ? ' checked' : '' ?>> Hanya favorit</label>
         <?php endif; ?>
         <button class="btn btn-tenang btn-kecil" type="submit">Terapkan</button>

@@ -24,6 +24,10 @@ class PendaftaranModel extends Model
                 return null;
             }
 
+            if (! $kegiatan['untuk_umum'] && $this->db->table('auth_groups_users')->where(['user_id' => $userId, 'group' => 'pengunjung'])->countAllResults() > 0) {
+                return 'Kegiatan ini khusus untuk mahasiswa.';
+            }
+
             $kegiatan['terisi'] = $this->where(['kegiatan_id' => $kegiatan['id'], 'status' => 'terdaftar'])->countAllResults();
             $galat              = match (KegiatanModel::statusTurunan($kegiatan)) {
                 'dibuka'  => null,
@@ -95,6 +99,22 @@ class PendaftaranModel extends Model
         });
     }
 
+    /**
+     * Menandai hadir semua peserta yang belum ditandai. Yang sudah ditandai tidak hadir dibiarkan.
+     */
+    public function tandaiSemuaHadir(int $kegiatanId): ?string
+    {
+        return $this->sambilMengunci($kegiatanId, function (array $kegiatan): ?string {
+            if (! self::bisaTandaiHadir($kegiatan)) {
+                return 'Kehadiran baru bisa ditandai setelah kegiatan mulai.';
+            }
+
+            $this->builder()->where(['kegiatan_id' => $kegiatan['id'], 'status' => 'terdaftar', 'hadir' => null])->update(['hadir' => 1]);
+
+            return null;
+        });
+    }
+
     public static function bisaTandaiHadir(array $kegiatan): bool
     {
         return $kegiatan['tanggal_mulai'] !== null && ! self::bisaBatal($kegiatan);
@@ -111,11 +131,16 @@ class PendaftaranModel extends Model
     }
 
     /**
-     * Pendaftar satu kegiatan dengan nama, NIM, dan email (FR-P29).
+     * Pendaftar satu kegiatan dengan nama, NIM, prodi atau asal, dan email (FR-P29).
      */
-    public function pendaftar(int $kegiatanId): static
+    public function pendaftar(int $kegiatanId, string $cari = ''): static
     {
-        return $this->select('pendaftaran.*, akun.nama, akun.nim, auth_identities.secret AS email')
+        if ($cari !== '') {
+            $cari = strtr($cari, ['!' => '!!', '%' => '!%', '_' => '!_']);
+            $this->groupStart()->like('akun.nama', $cari)->orLike('akun.nim', $cari)->groupEnd();
+        }
+
+        return $this->select('pendaftaran.*, akun.nama, akun.nim, akun.prodi, akun.asal, auth_identities.secret AS email')
             ->join('akun', 'akun.id = pendaftaran.user_id')
             ->join('auth_identities', "auth_identities.user_id = akun.id AND auth_identities.type = 'email_password'", 'left')
             ->where('kegiatan_id', $kegiatanId)

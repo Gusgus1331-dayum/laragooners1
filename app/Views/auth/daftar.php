@@ -9,14 +9,28 @@
     <div class="auth-isi">
         <h1>Buat akun</h1>
         <?= view('partials/pesan') ?>
+        <nav class="pilih-jenis" aria-label="Jenis akun">
+            <a href="<?= site_url('daftar') ?>"<?= $pengunjung ? '' : ' aria-current="true"' ?>>Mahasiswa</a>
+            <a href="<?= site_url('daftar') ?>?jenis=pengunjung"<?= $pengunjung ? ' aria-current="true"' : '' ?>>Pengunjung luar</a>
+        </nav>
         <form data-validasi method="post" action="<?= site_url('daftar') ?>">
             <?= csrf_field() ?>
+            <input type="hidden" name="jenis" value="<?= $pengunjung ? 'pengunjung' : 'mahasiswa' ?>">
             <div class="field">
                 <label for="nama">Nama lengkap</label>
                 <input id="nama" name="nama" autocomplete="name" maxlength="100" required data-error="e-nama"
                     value="<?= esc($isian['nama'] ?? '', 'attr') ?>">
                 <span id="e-nama" class="galat">Isi nama lengkap.</span>
             </div>
+            <?php if ($pengunjung): ?>
+            <div class="field">
+                <label for="asal">Asal</label>
+                <span class="petunjuk" id="h-asal">Sekolah, kampus, atau instansi. Tulis Umum kalau tidak ada.</span>
+                <input id="asal" name="asal" autocomplete="organization" maxlength="100" required data-error="e-asal" aria-describedby="h-asal"
+                    value="<?= esc($isian['asal'] ?? '', 'attr') ?>">
+                <span id="e-asal" class="galat">Isi asalmu, atau tulis Umum.</span>
+            </div>
+            <?php else: ?>
             <div class="field">
                 <label for="nim">NIM</label>
                 <span class="petunjuk" id="h-nim">Huruf dan angka, tanpa spasi.</span>
@@ -25,6 +39,17 @@
                     value="<?= esc($isian['nim'] ?? '', 'attr') ?>">
                 <span id="e-nim" class="galat">NIM berisi 8 sampai 20 huruf atau angka.</span>
             </div>
+            <div class="field">
+                <label for="prodi">Program studi</label>
+                <select id="prodi" name="prodi" required data-error="e-prodi">
+                    <option value="">Pilih program studi</option>
+                    <?php foreach (App\Models\UserModel::PRODI as $kode => $namaProdi): ?>
+                        <option value="<?= $kode ?>"<?= ($isian['prodi'] ?? '') === $kode ? ' selected' : '' ?>><?= $namaProdi ?></option>
+                    <?php endforeach; ?>
+                </select>
+                <span id="e-prodi" class="galat">Pilih program studi.</span>
+            </div>
+            <?php endif; ?>
             <div class="field">
                 <label for="email">Email</label>
                 <input id="email" name="email" type="email" autocomplete="username" spellcheck="false" maxlength="190" required data-error="e-email"

@@ -58,6 +58,16 @@ final class DataKegiatanTest extends CIUnitTestCase
         }
     }
 
+    public function testKegiatanUntukUmumHarusDipilih(): void
+    {
+        $this->actingAs($this->buatAkun('admin'));
+        $this->kirim('kegiatan/simpan', $this->isiForm());
+        $this->kirim('kegiatan/simpan', $this->isiForm(['untuk_umum' => '1']));
+        $this->kirim('kegiatan/simpan', $this->isiForm(['untuk_umum' => '2']))->assertSessionHas('errors');
+        $this->seeNumRecords(1, 'kegiatan', ['untuk_umum' => 0]);
+        $this->seeNumRecords(1, 'kegiatan', ['untuk_umum' => 1]);
+    }
+
     public function testBukaDaftarDisimpanDanBolehKosong(): void
     {
         $this->actingAs($this->buatAkun('admin'));

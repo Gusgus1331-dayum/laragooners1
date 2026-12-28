@@ -147,7 +147,7 @@ final class KelolaAkunTest extends CIUnitTestCase
         $this->seeInDatabase('auth_identities', ['user_id' => $super->id, 'force_reset' => 0]);
     }
 
-    public function testCariMahasiswaHanyaMenampilkanMahasiswa(): void
+    public function testCariPesertaTidakMenampilkanStaf(): void
     {
         $siswa = $this->buatAkun('mahasiswa');
         $this->db->table('akun')->where('id', $siswa->id)->update(['nim' => 'C2024000001', 'nama' => '<i>Rina</i>']);
@@ -156,7 +156,7 @@ final class KelolaAkunTest extends CIUnitTestCase
         $isi = $this->get('mahasiswa', ['cari' => '2024'])->response()->getBody();
         $this->assertStringContainsString('&lt;i&gt;Rina', $isi);
         $this->assertStringNotContainsString('admin@uji.test', $isi);
-        $this->get('mahasiswa', ['cari' => '%'])->assertSee('Mahasiswa tidak ditemukan');
+        $this->get('mahasiswa', ['cari' => '%'])->assertSee('Peserta tidak ditemukan');
     }
 
     // AC-P10.1
@@ -173,15 +173,39 @@ final class KelolaAkunTest extends CIUnitTestCase
     }
 
     // AC-P10.2
-    public function testProfilHanyaMengubahNama(): void
+    public function testProfilTidakMengubahNimDanEmail(): void
     {
         $user = $this->masukSebagai('mahasiswa');
         $this->db->table('akun')->where('id', $user->id)->update(['nim' => 'C2024000001']);
 
-        $this->kirim('profil', ['nama' => 'Nama Baru', 'nim' => 'X9999999999', 'email' => 'x@uji.test', 'active' => 0, 'id' => 99])->assertSessionHas('success');
+        $this->kirim('profil', ['nama' => 'Nama Baru', 'prodi' => 'MI', 'telepon' => '0812-3456 7890', 'asal' => 'X', 'nim' => 'X9999999999', 'email' => 'x@uji.test', 'active' => 0, 'id' => 99])->assertSessionHas('success');
 
-        $this->seeInDatabase('akun', ['id' => $user->id, 'nama' => 'Nama Baru', 'nim' => 'C2024000001', 'active' => 1]);
+        $this->seeInDatabase('akun', ['id' => $user->id, 'nama' => 'Nama Baru', 'nim' => 'C2024000001', 'prodi' => 'MI', 'telepon' => '081234567890', 'asal' => null, 'active' => 1]);
         $this->seeInDatabase('auth_identities', ['user_id' => $user->id, 'secret' => 'mahasiswa@uji.test']);
+    }
+
+    public function testProfilPengunjungBerisiAsalTanpaProdi(): void
+    {
+        $user = $this->masukSebagai('pengunjung');
+
+        foreach ([['asal' => ''], ['asal' => 'SMA Uji', 'telepon' => 'abc'], ['asal' => 'SMA Uji', 'telepon' => '123']] as $salah) {
+            $this->kirim('profil', $salah + ['nama' => 'Tamu'])->assertSessionHas('errors');
+        }
+
+        $this->kirim('profil', ['nama' => 'Tamu', 'asal' => 'SMA Uji', 'telepon' => '', 'prodi' => 'TI'])->assertSessionHas('success');
+        $this->seeInDatabase('akun', ['id' => $user->id, 'nama' => 'Tamu', 'asal' => 'SMA Uji', 'telepon' => null, 'prodi' => null]);
+        $this->assertStringNotContainsString('name="prodi"', $this->get('profil')->response()->getBody());
+    }
+
+    public function testAdminMengelolaPengunjungDanMencariLewatEmail(): void
+    {
+        $tamu = $this->buatAkun('pengunjung', 'tamu@luar.test');
+        $this->masukSebagai('admin');
+
+        $this->get('mahasiswa', ['cari' => 'tamu@luar'])->assertSee('Pengunjung Uji');
+        $this->get("mahasiswa/{$tamu->id}")->assertSee('Pengunjung luar');
+        $this->kirim("mahasiswa/{$tamu->id}/status")->assertSessionHas('success');
+        $this->seeInDatabase('akun', ['id' => $tamu->id, 'active' => 0]);
     }
 
     // AC-P22.1

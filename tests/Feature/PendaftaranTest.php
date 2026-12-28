@@ -145,6 +145,23 @@ final class PendaftaranTest extends CIUnitTestCase
         }
     }
 
+    public function testPengunjungLuarHanyaBisaDaftarKegiatanUmum(): void
+    {
+        $khusus = $this->buatKegiatan();
+        $umum   = $this->buatKegiatan(['untuk_umum' => 1]);
+        auth()->logout();
+        $this->actingAs($this->buatAkun('pengunjung'));
+
+        $this->assertStringNotContainsString('Daftar kegiatan ini', $this->get("kegiatan/{$khusus}")->response()->getBody());
+        $this->kirim("kegiatan/{$khusus}/daftar")->assertSessionHas('error');
+        $this->seeNumRecords(0, 'pendaftaran', []);
+
+        $this->assertStringContainsString('Daftar kegiatan ini', $this->get("kegiatan/{$umum}")->response()->getBody());
+        $this->kirim("kegiatan/{$umum}/daftar")->assertSessionHas('success');
+        $this->seeNumRecords(1, 'pendaftaran', ['kegiatan_id' => $umum]);
+        $this->get('kegiatan-saya')->assertSee('Kegiatan Uji');
+    }
+
     // AC-P19.2
     public function testBatalPadaSaatMulaiDitolak(): void
     {

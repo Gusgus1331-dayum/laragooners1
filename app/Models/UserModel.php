@@ -21,17 +21,19 @@ class UserModel extends ShieldUserModel
         'regex_match' => 'Kata sandi harus berisi huruf dan angka.',
     ];
 
+    public const PRODI = ['TI' => 'Teknik Informatika', 'SI' => 'Sistem Informasi', 'MI' => 'Manajemen Informatika'];
+
     protected function initialize(): void
     {
         parent::initialize();
 
-        $this->allowedFields = [...$this->allowedFields, 'nama', 'nim'];
+        $this->allowedFields = [...$this->allowedFields, 'nama', 'nim', 'prodi', 'asal', 'telepon'];
     }
 
     /**
      * Membuat akun aktif dengan satu role. Semua baris tersimpan, atau tidak sama sekali.
      *
-     * @param array{nama: string, email: string, password: string, nim?: string} $data
+     * @param array{nama: string, email: string, password: string, nim?: string, prodi?: string, asal?: string} $data
      */
     public function buatAkun(array $data, string $role): User
     {
@@ -136,7 +138,7 @@ class UserModel extends ShieldUserModel
     public function berperan(array $role, string $cari = ''): static
     {
         $this->asArray()
-            ->select('akun.id, akun.nama, akun.nim, akun.active, g.group AS role, i.secret AS email')
+            ->select('akun.id, akun.nama, akun.nim, akun.prodi, akun.asal, akun.active, g.group AS role, i.secret AS email')
             ->join('auth_groups_users g', 'g.user_id = akun.id')
             ->join('auth_identities i', "i.user_id = akun.id AND i.type = 'email_password'")
             ->whereIn('g.group', $role)
@@ -145,7 +147,7 @@ class UserModel extends ShieldUserModel
 
         if ($cari !== '') {
             $cari = strtr($cari, ['!' => '!!', '%' => '!%', '_' => '!_']);
-            $this->groupStart()->like('akun.nama', $cari)->orLike('akun.nim', $cari)->groupEnd();
+            $this->groupStart()->like('akun.nama', $cari)->orLike('akun.nim', $cari)->orLike('i.secret', $cari)->groupEnd();
         }
 
         return $this;

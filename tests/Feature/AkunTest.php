@@ -26,6 +26,7 @@ final class AkunTest extends CIUnitTestCase
     private const DAFTAR = [
         'nama'       => 'Peserta Uji',
         'nim'        => 'c2024000001',
+        'prodi'      => 'TI',
         'email'      => 'Peserta@Uji.test',
         'password'   => 'Rahasia123',
         'konfirmasi' => 'Rahasia123',
@@ -44,6 +45,19 @@ final class AkunTest extends CIUnitTestCase
         $this->assertStringStartsWith('$2y$', $user->password_hash);
         $this->assertTrue(password_verify('Rahasia123', $user->password_hash));
         $this->seeInDatabase('log_aktivitas', ['aksi' => 'daftar akun', 'user_id' => $user->id]);
+    }
+
+    public function testPengunjungLuarDaftarTanpaNim(): void
+    {
+        $this->kirim('daftar', ['jenis' => 'pengunjung', 'asal' => 'SMA Uji', 'nim' => 'C2024000009'] + self::DAFTAR)->assertRedirectTo(site_url('login'));
+        $user = model(UserModel::class)->findByCredentials(['email' => 'peserta@uji.test']);
+
+        $this->assertSame(['pengunjung'], $user->getGroups());
+        $this->assertSame(['SMA Uji', null, null], [$user->asal, $user->nim, $user->prodi]);
+
+        $this->kirim('login', ['email' => 'peserta@uji.test', 'password' => 'Rahasia123', 'ingat' => '1'])->assertRedirectTo(site_url('kegiatan'));
+        $this->assertTrue(auth()->loggedIn());
+        $this->seeNumRecords(0, 'auth_remember_tokens', []);
     }
 
     // AC-P01.2
@@ -78,6 +92,9 @@ final class AkunTest extends CIUnitTestCase
             ['password' => '1234567890', 'konfirmasi' => '1234567890'],
             ['konfirmasi' => 'Berbeda123'],
             ['nim' => '12345'],
+            ['prodi' => ''],
+            ['prodi' => 'XX'],
+            ['jenis' => 'pengunjung', 'asal' => ' '],
             ['nim' => 'C2024 00001'],
             ['email' => 'bukan-email'],
             ['nama' => ' '],

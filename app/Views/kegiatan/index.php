@@ -11,7 +11,7 @@
                 <h1 id="judul-utama"><?= esc($utama['judul']) ?></h1>
                 <p class="kapan"><?= tanggal($utama['tanggal_mulai'], 'EEEE, d MMMM yyyy, HH.mm') ?></p>
                 <p><?= $utama['lokasi'] ? esc($utama['lokasi']) . '. ' : '' ?><?= sisa_kursi($utama) ?></p>
-                <a class="btn" href="<?= site_url('kegiatan/' . (int) $utama['id']) ?>">Lihat dan daftar</a>
+                <a class="btn" href="<?= site_url('kegiatan/' . (int) $utama['id']) ?>"><?= khusus_mahasiswa($utama) ? 'Lihat detail' : 'Lihat dan daftar' ?></a>
             </div>
         </section>
     <?php else: ?>

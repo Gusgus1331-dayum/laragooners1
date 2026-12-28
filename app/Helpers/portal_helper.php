@@ -14,6 +14,30 @@ function adalah_staf(): bool
 }
 
 /**
+ * Yang bisa mengikuti kegiatan: mahasiswa dan pengunjung luar.
+ */
+function adalah_peserta(): bool
+{
+    return in_array(peran(), ['mahasiswa', 'pengunjung'], true);
+}
+
+/**
+ * Pengunjung luar hanya bisa mendaftar kegiatan untuk umum. Pengamanannya ada di PendaftaranModel.
+ */
+function khusus_mahasiswa(array $item): bool
+{
+    return peran() === 'pengunjung' && ! $item['untuk_umum'];
+}
+
+/**
+ * Nama prodi mahasiswa, atau asal pengunjung luar.
+ */
+function asal_peserta(array $orang): string
+{
+    return App\Models\UserModel::PRODI[$orang['prodi']] ?? $orang['asal'] ?? '-';
+}
+
+/**
  * Hanya untuk menampilkan tombol. Pengamanannya ada di filter role pada Routes.php.
  */
 function boleh_kelola(): bool
@@ -151,6 +175,10 @@ function ikon(string $nama): string
  */
 function sisa_kursi(array $item): string
 {
+    if (khusus_mahasiswa($item)) {
+        return 'Khusus mahasiswa';
+    }
+
     return match ($item['status_turunan']) {
         'dibuka'  => 'Sisa ' . ((int) $item['kuota'] - (int) $item['terisi']) . ' dari ' . (int) $item['kuota'] . ' kursi',
         'segera'  => 'Pendaftaran dibuka ' . tanggal($item['buka_daftar'], 'd MMMM, HH.mm'),
@@ -198,7 +226,7 @@ function lencana_daftar(string $status, ?string $hadir): string
 function menu_staf(): array
 {
     return ['dashboard' => 'Dashboard', 'kegiatan' => 'Kegiatan']
-        + (boleh_kelola() ? ['kategori' => 'Kategori', 'mahasiswa' => 'Mahasiswa'] : [])
+        + (boleh_kelola() ? ['kategori' => 'Kategori', 'mahasiswa' => 'Peserta'] : [])
         + (peran() === 'superadmin' ? ['akun-staf' => 'Akun staf', 'log' => 'Log aktivitas'] : [])
         + ['rekap' => 'Rekap', 'kegiatan/statistik' => 'Statistik', 'profil' => 'Profil'];
 }

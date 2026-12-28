@@ -5,11 +5,14 @@ namespace App\Controllers;
 use App\Models\KegiatanModel;
 use App\Models\UserModel;
 
+/**
+ * Akun peserta: mahasiswa dan pengunjung luar.
+ */
 class Mahasiswa extends KelolaAkun
 {
     protected const HALAMAN    = 'mahasiswa';
-    protected const ROLE       = ['mahasiswa'];
-    protected const ROLE_RESET = ['mahasiswa'];
+    protected const ROLE       = ['mahasiswa', 'pengunjung'];
+    protected const ROLE_RESET = self::ROLE;
 
     public function index()
     {
@@ -25,7 +28,7 @@ class Mahasiswa extends KelolaAkun
     }
 
     /**
-     * Kegiatan yang pernah diikuti satu mahasiswa (FR-P30). Pemantau tidak mendapat rute ini.
+     * Kegiatan yang pernah diikuti satu peserta (FR-P30). Pemantau tidak mendapat rute ini.
      */
     public function riwayat(int $id)
     {

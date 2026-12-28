@@ -74,6 +74,11 @@ $tanggal = static fn (string $kolom): string => esc(old($kolom, isset($item[$kol
             <?php endforeach; ?>
         </select>
     </div>
+    <input type="hidden" name="untuk_umum" value="0">
+    <div class="cek">
+        <input id="untuk_umum" name="untuk_umum" type="checkbox" value="1"<?= $nilai('untuk_umum', '0') === '1' ? ' checked' : '' ?>>
+        <label for="untuk_umum">Terbuka untuk umum, jadi pengunjung luar juga bisa mendaftar</label>
+    </div>
     <div class="baris">
         <button class="btn" type="submit">Simpan</button>
         <a class="btn btn-tenang" href="<?= site_url('kegiatan') ?>">Batal</a>
