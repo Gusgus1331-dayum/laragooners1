@@ -88,12 +88,7 @@ class Registrasi extends BaseController
                 'max_length'  => 'Email maksimal 190 karakter.',
                 'is_unique'   => 'Email ini sudah terdaftar.',
             ],
-            'password' => [
-                'required'    => 'Isi kata sandi.',
-                'min_length'  => 'Kata sandi minimal 8 karakter.',
-                'max_byte'    => 'Kata sandi terlalu panjang.',
-                'regex_match' => 'Kata sandi harus berisi huruf dan angka.',
-            ],
+            'password'   => UserModel::PESAN_SANDI,
             'konfirmasi' => ['matches' => 'Ulangi kata sandi yang sama.'],
         ];
     }

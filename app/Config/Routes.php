@@ -12,6 +12,7 @@ $login   = ['filter' => 'role:login'];
 $siswa   = ['filter' => 'role:mahasiswa'];
 $staf    = ['filter' => 'role:admin,superadmin,pemantau'];
 $kelola  = ['filter' => 'role:admin,superadmin'];
+$super   = ['filter' => 'role:superadmin'];
 
 $routes->addRedirect('/', 'kegiatan');
 
@@ -21,6 +22,20 @@ $routes->post('login', 'Auth::proses', $tamu);
 $routes->get('daftar', 'Registrasi::form', $tamu);
 $routes->post('daftar', 'Registrasi::simpan', $tamu);
 $routes->post('logout', 'Auth::logout', $login);
+
+$routes->get('dashboard', 'Dashboard::index', $login);
+$routes->get('profil', 'Profil::index', $login);
+$routes->post('profil', 'Profil::simpan', $login);
+$routes->post('profil/password', 'Profil::password', $login);
+
+$routes->get('mahasiswa', 'Mahasiswa::index', $kelola);
+$routes->post('mahasiswa/(:num)/reset-password', 'Mahasiswa::resetPassword/$1', $kelola);
+$routes->post('mahasiswa/(:num)/status', 'Mahasiswa::status/$1', $kelola);
+
+$routes->get('akun-staf', 'AkunStaf::index', $super);
+$routes->post('akun-staf', 'AkunStaf::simpan', $super);
+$routes->post('akun-staf/(:num)/reset-password', 'AkunStaf::resetPassword/$1', $super);
+$routes->post('akun-staf/(:num)/status', 'AkunStaf::status/$1', $super);
 
 // Kegiatan
 $routes->get('kegiatan', 'Kegiatan::index', $semua);

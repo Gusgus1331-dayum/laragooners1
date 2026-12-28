@@ -4,6 +4,11 @@
 <?php $this->section('konten') ?>
     <h1>Kegiatan saya</h1>
     <?= view('partials/pesan') ?>
+    <div class="statistik">
+        <div class="stat"><p class="stat-angka"><?= count($akanDatang) ?></p><p class="stat-label">Akan datang</p></div>
+        <div class="stat"><p class="stat-angka"><?= count(array_filter($riwayat, static fn ($item) => $item['hadir'] === '1')) ?></p><p class="stat-label">Pernah dihadiri</p></div>
+        <div class="stat"><p class="stat-angka"><?= $favorit ?></p><p class="stat-label">Favorit</p></div>
+    </div>
     <div data-tabs>
         <div class="tablist" role="tablist" aria-label="Isi Kegiatan Saya">
             <button type="button" role="tab" id="t1" aria-selected="true" aria-controls="p-datang" data-panel="p-datang">Akan datang</button>

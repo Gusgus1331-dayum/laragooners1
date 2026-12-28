@@ -18,6 +18,7 @@
                 <?php else: ?>
                     <li><a href="<?= site_url('favorit') ?>"<?= menu_aktif('favorit') ?>>Favorit</a></li>
                     <li><a href="<?= site_url('kegiatan-saya') ?>"<?= menu_aktif('kegiatan-saya') ?>>Kegiatan saya</a></li>
+                    <li><a href="<?= site_url('profil') ?>"<?= menu_aktif('profil') ?>>Profil</a></li>
                     <li><?= view('partials/keluar') ?></li>
                 <?php endif; ?>
             </ul>

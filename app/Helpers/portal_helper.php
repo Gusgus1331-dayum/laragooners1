@@ -21,6 +21,14 @@ function boleh_kelola(): bool
     return in_array(peran(), ['admin', 'superadmin'], true);
 }
 
+/**
+ * Halaman pertama setelah masuk: dashboard untuk staf, daftar kegiatan untuk yang lain.
+ */
+function beranda(): string
+{
+    return site_url(adalah_staf() ? 'dashboard' : 'kegiatan');
+}
+
 function layout_portal(): string
 {
     return adalah_staf() ? 'layouts/staf' : 'layouts/publik';
@@ -85,4 +93,17 @@ function lencana_daftar(string $status, ?string $hadir): string
     };
 
     return '<span class="badge badge-' . $kelas . '">' . $teks . '</span>';
+}
+
+/**
+ * Menu sidebar sesuai role (PRD 7.3).
+ *
+ * @return array<string, string>
+ */
+function menu_staf(): array
+{
+    return ['dashboard' => 'Dashboard', 'kegiatan' => 'Kegiatan']
+        + (boleh_kelola() ? ['kategori' => 'Kategori', 'mahasiswa' => 'Mahasiswa'] : [])
+        + (peran() === 'superadmin' ? ['akun-staf' => 'Akun staf'] : [])
+        + ['kegiatan/statistik' => 'Statistik', 'profil' => 'Profil'];
 }

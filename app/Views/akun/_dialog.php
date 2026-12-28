@@ -1,0 +1,2 @@
+<?= view('partials/dialog', ['id' => 'reset', 'judul' => 'Reset kata sandi?', 'awal' => 'Akun ini', 'lanjutan' => 'akan mendapat kata sandi sementara. Kata sandi lamanya langsung tidak berlaku.', 'tombol' => 'Reset kata sandi']) ?>
+<?= view('partials/dialog', ['id' => 'nonaktif', 'judul' => 'Nonaktifkan akun?', 'awal' => 'Akun ini', 'lanjutan' => 'akan dikeluarkan dan tidak bisa masuk sampai diaktifkan lagi. Datanya tidak dihapus.', 'tombol' => 'Nonaktifkan']) ?>

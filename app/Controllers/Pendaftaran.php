@@ -3,6 +3,7 @@
 namespace App\Controllers;
 
 use App\Libraries\AuditLogger;
+use App\Models\FavoritModel;
 use App\Models\KegiatanModel;
 use App\Models\PendaftaranModel;
 use CodeIgniter\Exceptions\PageNotFoundException;
@@ -35,6 +36,7 @@ class Pendaftaran extends BaseController
         $datang = static fn (array $item): bool => $item['status_daftar'] === 'terdaftar' && $item['tanggal_selesai'] >= $kini;
 
         return view('kegiatan/saya', [
+            'favorit'    => model(FavoritModel::class)->jumlah(auth()->id()),
             'akanDatang' => array_filter($semua, $datang),
             'riwayat'    => array_reverse(array_filter($semua, static fn (array $item): bool => ! $datang($item))),
         ]);

@@ -24,4 +24,14 @@ class FavoritModel extends Model
             $this->ignore()->insert($data + ['created_at' => Time::now()->toDateTimeString()]);
         }
     }
+
+    /**
+     * Jumlah favorit yang tampil di halaman Favorit, jadi draft tidak dihitung.
+     */
+    public function jumlah(int $userId): int
+    {
+        return $this->join('kegiatan', 'kegiatan.id = favorit.kegiatan_id')
+            ->where(['favorit.user_id' => $userId, 'kegiatan.status' => 'terbit'])
+            ->countAllResults();
+    }
 }

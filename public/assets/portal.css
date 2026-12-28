@@ -577,6 +577,15 @@ td[data-label="Tanggal"], td[data-label="Terisi"] { white-space: nowrap; }
   .filter-lengkap .field:first-child { grid-column: auto; }
 }
 .detail-poster:has(p)::after { display: none; }
-.filter-lengkap:has(.cek) .cek { min-block-size: 0; align-items: center; grid-column: 1 / -1; }
+.filter-lengkap .cek { align-items: center; }
+.filter-lengkap .cek + .btn { grid-column: -2 / -1; }
+@media (min-width: 640px) { .filter-lengkap .cek { grid-column: 1 / -2; } }
+@media (max-width: 639px) { .filter-lengkap .cek + .btn { grid-column: 1 / -1; } }
+h1:not(:has(+ p)) { margin-block-end: var(--s5); }
 .kartu, .detail [id^="kegiatan-"] { scroll-margin-block-start: calc(var(--nav-h) + var(--s4)); }
 .patah { overflow-wrap: anywhere; }
+td.patah { min-inline-size: 11rem; }
+[hidden] { display: none !important; }
+.jarak-atas-besar { margin-block-start: var(--s7); }
+.sandi-sementara { font-family: ui-monospace, Consolas, monospace; font-size: 1.25rem; font-weight: 700; letter-spacing: .04em; user-select: all; }
+.konten-staf .wadah-form, .halaman > .wadah-form { inline-size: min(100%, 44rem); }

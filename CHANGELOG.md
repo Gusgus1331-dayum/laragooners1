@@ -1,5 +1,28 @@
 # Catatan Versi
 
+## v1.0 - 28 Desember 2026
+
+Fase 1 dan Fase 2 lengkap. Portal siap dipakai untuk demo inti.
+
+**Yang perlu dilakukan tim:** tidak ada migrasi baru di versi ini. Kalau langsung lompat dari v0.4, cadangkan database lalu jalankan `php spark migrate --all`.
+
+### Ditambah
+- Dashboard staf: jumlah kegiatan, pendaftar aktif, kegiatan yang perlu tanda hadir, dan lima kegiatan terdekat.
+- Halaman Akun staf untuk superadmin: membuat admin dan pemantau, reset kata sandi, menonaktifkan, dan mengaktifkan lagi.
+- Halaman Mahasiswa untuk admin dan superadmin: cari nama atau NIM, reset kata sandi, menonaktifkan, dan mengaktifkan lagi.
+- Halaman Profil: ubah nama dan ganti kata sandi. NIM dan email tidak bisa diubah sendiri.
+- Kata sandi sementara hanya tampil sekali dan wajib diganti saat pertama masuk.
+- Ringkasan angka di halaman Kegiatan Saya.
+
+### Diubah
+- Setelah masuk, staf langsung ke dashboard. Mahasiswa tetap ke daftar kegiatan.
+- Superadmin tidak bisa menonaktifkan dirinya sendiri, dan harus selalu ada satu superadmin aktif.
+- Reset atau ganti kata sandi ikut mematikan "Ingat saya" di semua perangkat.
+- Jarak dan tombol dirapikan supaya layar lebih tenang.
+
+### Diperbaiki
+- Kunci antrean login tidak lagi bentrok jika ada dua database portal di satu server MySQL.
+
 ## v0.7 - 28 Desember 2026
 
 Mahasiswa sudah bisa mendaftar kegiatan.

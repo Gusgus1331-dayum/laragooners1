@@ -173,6 +173,26 @@ class KegiatanModel extends Model
         return true;
     }
 
+    /**
+     * Angka untuk dashboard staf (FR-P22).
+     *
+     * @return array<string, int>
+     */
+    public function ringkasan(): array
+    {
+        $kini = Time::now()->toDateTimeString();
+
+        return [
+            'berjalan'    => $this->berstatus('berjalan')->countAllResults(),
+            'draft'       => $this->berstatus('draft')->countAllResults(),
+            'selesai'     => $this->berstatus('selesai')->countAllResults(),
+            'pendaftar'   => $this->db->table('pendaftaran')->where('status', 'terdaftar')->countAllResults(),
+            'perlu_hadir' => $this->where('status', 'terbit')->where('tanggal_mulai <=', $kini)
+                ->where("EXISTS (SELECT 1 FROM pendaftaran p WHERE p.kegiatan_id = kegiatan.id AND p.status = 'terdaftar' AND p.hadir IS NULL)", null, false)
+                ->countAllResults(),
+        ];
+    }
+
     public function ringkasanKategori(): array
     {
         return $this->builder()
