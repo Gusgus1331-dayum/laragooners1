@@ -35,7 +35,7 @@ Nilai gelap ditulis dua kali di `portal.css` (ikut sistem dan dipaksa tombol). K
 
 - Portal tidak membuat gambar sendiri. Tampilkan poster lewat `gambar_kegiatan($item, $alt, kecil: true)`. Tanpa poster, helper memberi tempat kosong `.slot` berukuran 3:4.
 - Poster dan foto unggahan tidak pernah dipotong. Di daftar, poster utuh di dalam bingkai 3:4.
-- Foto profil lewat `foto_profil()`. Yang kecil bulat dan menampilkan bagian tengah, yang besar utuh. Tanpa foto memakai huruf awal nama. Hanya terlihat pemilik dan admin.
+- Foto profil lewat `foto_profil()`. Selalu bulat. Pemiliknya mengatur sendiri bagian yang tampil lewat dialog "Atur foto" (`input[data-potong]`), jadi foto ini boleh terpotong. Tanpa foto memakai huruf awal nama. Hanya terlihat pemilik dan admin.
 - Foto kampus memenuhi latar halaman masuk dan buat akun, jadi tepinya boleh terpotong di sana saja (permintaan jonjon, v1.13).
 - Foto kampus lewat `foto_kampus($alt)`. Satu berkas di `public/uploads/kampus/`, lebar maksimal 1400 px, sekitar 250 KB.
 - Di daftar, poster hanya hiasan karena judulnya sudah tertulis. Di detail wajib ada `$alt`.

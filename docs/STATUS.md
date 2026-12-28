@@ -82,7 +82,7 @@ v1.12 `claude/relaxed-carson-8hsomn`: laporan PDF disusun ulang (FR-P28). Digabu
 
 ## Sedang dikerjakan
 Calon v1.13 `claude/jolly-einstein-4f2yto` (FR-P01, P08, P09, P10, P30, P34). Menunggu "oke" jonjon. Perlu `php spark migrate` (kolom baru `akun.foto`).
-- Foto profil untuk semua role, boleh kosong, bisa diisi saat daftar atau di Profil. Berkas di `writable/uploads/profil/`, hanya terlihat pemilik, admin, dan superadmin. Pemantau tidak.
+- Foto profil untuk semua role, boleh kosong, bisa diisi saat daftar atau di Profil. Setelah memilih foto, posisinya bisa digeser dan diperbesar supaya pas di lingkaran. Berkas di `writable/uploads/profil/`, hanya terlihat pemilik, admin, dan superadmin. Pemantau tidak.
 - Akun staf: superadmin mengetik kata sandinya. Staf tetap wajib menggantinya saat pertama masuk (AC-P08.6). Tombol Reset sandi tetap memakai kata sandi acak.
 - Foto kampus menjadi latar halaman masuk dan buat akun, dan punya menu sendiri. Tepinya boleh terpotong di sana saja.
 - CSV: keterangan di atas tabel, nomor, tanggal berbahasa Indonesia, lokasi, persentase kehadiran, dan baris total. NIM yang mirip angka tetap utuh di Excel.

@@ -14,8 +14,8 @@
             <?= csrf_field() ?>
             <div class="field">
                 <label for="foto">Foto profil</label>
-                <span class="petunjuk" id="h-foto">JPG, PNG, atau WebP. Maksimal 2 MB. Hanya terlihat olehmu dan admin.</span>
-                <input id="foto" name="foto" type="file" accept="image/jpeg,image/png,image/webp" required data-error="e-foto" aria-describedby="h-foto" data-maks-satu="<?= 2 * 1024 * 1024 ?>">
+                <span class="petunjuk" id="h-foto">JPG, PNG, atau WebP. Setelah memilih, kamu bisa menggeser dan memperbesarnya. Hanya terlihat olehmu dan admin.</span>
+                <input id="foto" name="foto" type="file" accept="image/jpeg,image/png,image/webp" required data-error="e-foto" aria-describedby="h-foto" data-potong="Simpan foto" data-kirim data-maks-satu="<?= 2 * 1024 * 1024 ?>">
                 <span id="e-foto" class="galat">Pilih foto paling besar 2 MB.</span>
             </div>
             <div class="baris">

@@ -98,6 +98,86 @@
     d.addEventListener('click', e => { if (e.target === d) d.close(); });
   });
 
+  /* Atur foto profil: input[data-potong] membuka dialog untuk menggeser dan memperbesar, lalu isinya diganti hasil potongan.
+     Tanpa skrip, foto tetap terkirim apa adanya. */
+  document.querySelectorAll('input[data-potong]').forEach(input => {
+    const d = document.createElement('dialog');
+    d.className = 'dialog potong';
+    d.setAttribute('aria-labelledby', 'potong-j');
+    d.innerHTML = '<h2 id="potong-j">Atur foto</h2><p id="potong-p">Geser fotonya sampai wajahmu pas di lingkaran.</p>' +
+      '<button type="button" class="potong-bidang" aria-label="Posisi foto. Geser dengan tombol panah." autofocus><img alt="" draggable="false"></button>' +
+      '<label for="potong-z">Perbesar</label><input id="potong-z" type="range" min="1" max="4" step="0.01">' +
+      '<div class="dialog-aksi"><button type="button" class="btn btn-tenang">Batal</button><button type="button" class="btn">' + input.dataset.potong + '</button></div>';
+    document.body.append(d);
+    const bidang = d.querySelector('.potong-bidang');
+    const img = d.querySelector('img');
+    const zum = d.querySelector('input');
+    const [batal, pakai] = d.querySelectorAll('.dialog-aksi button');
+    let x, y, awal, siap = false;                       // x, y: titik foto yang ada di tengah lingkaran
+    const skala = () => bidang.clientWidth / Math.min(img.naturalWidth, img.naturalHeight) * zum.value;
+    const gambar = () => {
+      const k = skala(), t = bidang.clientWidth / 2;
+      const jepit = (v, maks) => Math.max(t / k, Math.min(v, maks - t / k));   // foto selalu menutup lingkaran
+      x = jepit(x, img.naturalWidth);
+      y = jepit(y, img.naturalHeight);
+      img.style.width = img.naturalWidth * k + 'px';
+      img.style.translate = `${t - x * k}px ${t - y * k}px`;
+    };
+    const geser = (dx, dy) => { x -= dx / skala(); y -= dy / skala(); gambar(); };
+    const teruskan = () => { siap = true; input.dispatchEvent(new Event('change', { bubbles: true })); siap = false; };
+
+    // Terdaftar sebelum pemeriksaan ukuran, jadi foto HP di atas 2 MB masih bisa dipilih lalu dikecilkan di sini.
+    input.addEventListener('change', e => {
+      if (siap) return;
+      input.parentElement.querySelector('.potong-hasil')?.remove();
+      if (!input.files[0]) return;
+      e.stopImmediatePropagation();
+      URL.revokeObjectURL(img.src);
+      img.src = URL.createObjectURL(input.files[0]);
+      img.decode().then(() => {
+        d.returnValue = '';
+        d.showModal();
+        zum.value = 1;
+        x = img.naturalWidth / 2;
+        y = img.naturalHeight / 2;
+        gambar();
+      }, teruskan);                                     // bukan gambar: server dan pemeriksaan biasa yang menolak
+    });
+    bidang.addEventListener('pointerdown', e => { if (e.button === 0) { bidang.setPointerCapture(e.pointerId); awal = [e.clientX, e.clientY]; } });
+    bidang.addEventListener('pointermove', e => {
+      if (!e.isPrimary || !bidang.hasPointerCapture(e.pointerId)) return;
+      geser(e.clientX - awal[0], e.clientY - awal[1]);
+      awal = [e.clientX, e.clientY];
+    });
+    bidang.addEventListener('keydown', e => {
+      const arah = { ArrowLeft: [-15, 0], ArrowRight: [15, 0], ArrowUp: [0, -15], ArrowDown: [0, 15] }[e.key];
+      if (arah) { e.preventDefault(); geser(...arah); }
+    });
+    bidang.addEventListener('wheel', e => { e.preventDefault(); zum.value = +zum.value - Math.sign(e.deltaY) * .1; gambar(); }, { passive: false });
+    zum.addEventListener('input', gambar);
+    addEventListener('resize', () => { if (d.open) gambar(); });
+    batal.addEventListener('click', () => d.close());
+    d.addEventListener('close', () => { if (!d.returnValue) { input.value = ''; teruskan(); } });
+    pakai.addEventListener('click', () => {
+      const sisi = bidang.clientWidth / skala();
+      const kanvas = Object.assign(document.createElement('canvas'), { width: 800, height: 800 });
+      const c = kanvas.getContext('2d');
+      c.fillStyle = '#F3F5F8';                          // bagian transparan, sama dengan PengolahGambar
+      c.fillRect(0, 0, 800, 800);
+      c.drawImage(img, x - sisi / 2, y - sisi / 2, sisi, sisi, 0, 0, 800, 800);
+      kanvas.toBlob(isi => {
+        const berkas = new DataTransfer();
+        berkas.items.add(new File([isi], 'foto-profil.jpg', { type: 'image/jpeg' }));
+        input.files = berkas.files;
+        d.close('pakai');
+        teruskan();
+        if ('kirim' in input.dataset) { input.form.requestSubmit(); return; }
+        input.insertAdjacentHTML('beforebegin', '<img class="avatar avatar-besar potong-hasil" alt="Foto yang akan dipakai">');
+        input.previousElementSibling.src = kanvas.toDataURL('image/jpeg');
+      }, 'image/jpeg', .9);
+    });
+  });
+
   /* Batas unggah dicek sebelum dikirim, karena server PHP membuang kiriman yang terlalu besar tanpa pesan. */
   document.querySelectorAll('input[data-maks-satu]').forEach(el => {
     el.addEventListener('change', () => {

@@ -70,8 +70,8 @@
             </div>
             <div class="field">
                 <label for="foto">Foto profil <span class="wajib">(boleh kosong)</span></label>
-                <span class="petunjuk" id="h-foto">JPG, PNG, atau WebP. Maksimal 2 MB. Hanya terlihat olehmu dan admin.</span>
-                <input id="foto" name="foto" type="file" accept="image/jpeg,image/png,image/webp" data-error="e-foto" aria-describedby="h-foto" data-maks-satu="<?= 2 * 1024 * 1024 ?>">
+                <span class="petunjuk" id="h-foto">JPG, PNG, atau WebP. Setelah memilih, kamu bisa menggeser dan memperbesarnya. Hanya terlihat olehmu dan admin.</span>
+                <input id="foto" name="foto" type="file" accept="image/jpeg,image/png,image/webp" data-error="e-foto" aria-describedby="h-foto" data-potong="Pakai foto" data-maks-satu="<?= 2 * 1024 * 1024 ?>">
                 <span id="e-foto" class="galat">Pilih foto paling besar 2 MB.</span>
             </div>
             <p class="muted">Periksa lagi <?= $pengunjung ? 'namamu' : 'nama, NIM, dan prodimu' ?>. Setelah akun jadi, mengubahnya perlu persetujuan admin.</p>

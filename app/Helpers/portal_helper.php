@@ -120,7 +120,7 @@ function foto_kampus(string $alt = ''): string
 }
 
 /**
- * Foto profil bulat kecil, atau huruf awal nama jika belum ada. Yang besar menampilkan foto utuh.
+ * Foto profil bulat, atau huruf awal nama jika belum ada.
  */
 function foto_profil(int|string $id, string $nama, ?string $foto, bool $besar = false): string
 {
@@ -132,7 +132,7 @@ function foto_profil(int|string $id, string $nama, ?string $foto, bool $besar = 
     $url = site_url('foto-profil/' . (int) $id) . '?v=' . substr($foto, 0, 8);
 
     return $besar
-        ? '<img class="foto-diri" src="' . $url . '" alt="Foto ' . esc($nama, 'attr') . '">'
+        ? '<img class="avatar avatar-besar" src="' . $url . '" alt="Foto ' . esc($nama, 'attr') . '" width="144" height="144">'
         : '<img class="avatar" src="' . $url . '" alt="" width="40" height="40">';
 }
 

@@ -247,8 +247,18 @@ a.slot:hover { color: var(--tinta); border-color: currentColor; }
 /* Foto profil. Kecil: bulat, tengahnya saja. Besar: utuh. Tanpa foto: huruf awal nama. */
 .avatar { display: inline-grid; place-items: center; flex: none; inline-size: 2.5rem; block-size: 2.5rem; border-radius: 50%; object-fit: cover; background: var(--kepala); color: var(--di-kepala); font: 600 1.0625rem/1 var(--font-judul); }
 .sidebar .avatar { background: var(--garis); }
-.avatar-besar { inline-size: 8rem; block-size: 8rem; font-size: 3rem; }
-.foto-diri { flex: none; inline-size: auto; max-inline-size: 10rem; max-block-size: 13rem; border-radius: var(--radius-gambar); }
+.avatar-besar { inline-size: 9rem; block-size: 9rem; font-size: 3rem; }
+/* Dialog atur foto profil. Yang di luar lingkaran digelapkan, tetapi masih terlihat. */
+.potong-bidang {
+  position: relative; display: block; inline-size: min(18rem, 100%); aspect-ratio: 1; margin: 0 auto var(--s4); padding: 0; overflow: hidden;
+  background: var(--latar); border: 0; border-radius: var(--radius); cursor: grab; touch-action: none; -webkit-user-select: none; user-select: none;
+}
+.potong-bidang:active { cursor: grabbing; }
+.potong-bidang img { position: absolute; inset: 0 auto auto 0; max-inline-size: none; pointer-events: none; }
+.potong-bidang::after { content: ""; position: absolute; inset: 0; border-radius: 50%; outline: 2px solid var(--di-kepala); outline-offset: -2px; box-shadow: 0 0 0 10rem #0A0C1099; }
+.potong label { font-weight: 600; }
+input[type="range"] { padding: 0; border: 0; background: none; accent-color: var(--aksi); }
+.potong-hasil { display: block; margin-block-end: var(--s3); }
 .orang { display: flex; align-items: center; gap: var(--s3); }
 .orang > :last-child { min-inline-size: 0; overflow-wrap: anywhere; }
 .kenalan { display: flex; flex-wrap: wrap; gap: var(--s5); align-items: flex-start; margin-block-end: var(--s6); }
