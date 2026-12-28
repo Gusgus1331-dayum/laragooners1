@@ -1,5 +1,17 @@
 # Catatan Versi
 
+## v1.7 - 28 Desember 2026
+
+Poster bisa dihapus, dan foto yang dihapus benar-benar hilang.
+
+Tim tidak perlu menjalankan `composer install` atau `migrate`. Cukup `git pull`.
+
+### Ditambah
+- Tombol "Hapus poster" di halaman Ganti poster, untuk admin dan superadmin. Kegiatannya tetap ada.
+
+### Diperbaiki
+- Poster, foto narasumber, dan foto kampus yang sudah dihapus tidak bisa dibuka lagi dari alamat lamanya. Browser yang pernah membukanya sebelum versi ini mungkin masih menyimpan salinannya sampai riwayatnya dibersihkan.
+
 ## v1.6 - 28 Desember 2026
 
 Dashboard admin menunjukkan apa yang perlu diurus.
