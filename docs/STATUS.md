@@ -81,10 +81,18 @@ v1.12 `claude/relaxed-carson-8hsomn`: laporan PDF disusun ulang (FR-P28). Digabu
 - "Alur waktu" berasal dari tanggal pendaftaran dan acara. Belum ada isian khusus untuk susunan acara.
 
 ## Sedang dikerjakan
-Tidak ada.
+Calon v1.13 `claude/jolly-einstein-4f2yto` (FR-P01, P08, P09, P10, P30, P34). Menunggu "oke" jonjon. Perlu `php spark migrate` (kolom baru `akun.foto`).
+- Foto profil untuk semua role, boleh kosong, bisa diisi saat daftar atau di Profil. Berkas di `writable/uploads/profil/`, hanya terlihat pemilik, admin, dan superadmin. Pemantau tidak.
+- Akun staf: superadmin mengetik kata sandinya. Staf tetap wajib menggantinya saat pertama masuk (AC-P08.6). Tombol Reset sandi tetap memakai kata sandi acak.
+- Foto kampus menjadi latar halaman masuk dan buat akun, dan punya menu sendiri. Tepinya boleh terpotong di sana saja.
+- CSV: keterangan di atas tabel, nomor, tanggal berbahasa Indonesia, lokasi, persentase kehadiran, dan baris total. NIM yang mirip angka tetap utuh di Excel.
+- Warna mode gelap diganti ke biru malam, di commit terpisah supaya mudah dibatalkan.
+- Tes tidak lagi menghapus `public/uploads` yang asli kalau database tes bermasalah.
+- Dicek di Chromium pada 360, 768, 1280 px dan dua mode. Belum dicek di Excel, Firefox, Safari, dan HP sungguhan.
 
 ## Pertanyaan atau tugas untuk jonjon
-Tidak ada.
+- Apakah warna mode gelap yang baru sudah cocok?
+- CSV tidak bisa menyimpan warna atau lebar kolom. Kalau mau, rekap bisa dibuat juga sebagai berkas Excel (.xlsx).
 
 ## Langkah berikutnya
 - Menunggu laporan tim setelah mencoba v1.10 sampai v1.12. Saran: berhenti menambah fitur dan fokus tes sampai demo.
