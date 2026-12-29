@@ -38,6 +38,14 @@ function asal_peserta(array $orang): string
 }
 
 /**
+ * Email akun, atau null jika mahasiswa belum menambahkannya. Tanpa email, kolomnya berisi NIM (UserModel::buatAkun()).
+ */
+function email_akun(?string $email): ?string
+{
+    return str_contains((string) $email, '@') ? $email : null;
+}
+
+/**
  * Hanya untuk menampilkan tombol. Pengamanannya ada di filter role pada Routes.php.
  */
 function boleh_kelola(): bool

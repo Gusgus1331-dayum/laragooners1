@@ -40,7 +40,7 @@
             <?php foreach ($log as $baris): ?>
                 <tr>
                     <th scope="row" class="sebaris"><?= tanggal($baris['waktu'], 'd MMM yyyy, HH.mm') ?></th>
-                    <td data-label="Pengguna" class="patah"><?= esc($baris['nama'] ?? '-') ?><?php if ($baris['email']): ?><br><span class="muted teks-kecil"><?= esc($baris['email']) ?></span><?php endif; ?></td>
+                    <td data-label="Pengguna" class="patah"><?= esc($baris['nama'] ?? '-') ?><?php if (email_akun($baris['email'])): ?><br><span class="muted teks-kecil"><?= esc($baris['email']) ?></span><?php endif; ?></td>
                     <td data-label="Aksi"><?= esc(ucfirst($baris['aksi'])) ?></td>
                     <td data-label="Target"><?= esc($baris['target'] ?: '-') ?></td>
                     <td data-label="Alamat IP"><?= esc($baris['ip']) ?></td>

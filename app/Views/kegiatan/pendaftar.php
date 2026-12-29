@@ -46,7 +46,7 @@
                     <th scope="row"><?= esc($orang['nama']) ?></th>
                     <td data-label="NIM"><?= esc($orang['nim'] ?? '-') ?></td>
                     <td data-label="Prodi atau asal"><?= esc(asal_peserta($orang)) ?></td>
-                    <td data-label="Email" class="patah"><?= esc($orang['email'] ?? '-') ?></td>
+                    <td data-label="Email" class="patah"><?= esc(email_akun($orang['email']) ?? '-') ?></td>
                     <td data-label="Daftar pada"><?= tanggal($orang['waktu_daftar'], 'd MMM yyyy, HH.mm') ?></td>
                     <td data-label="Status"><?= lencana_daftar($orang['status'], $orang['hadir']) ?></td>
                     <?php if ($tandai): ?>

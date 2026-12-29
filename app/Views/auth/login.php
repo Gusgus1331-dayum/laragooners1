@@ -11,7 +11,7 @@
             <?= csrf_field() ?>
             <div class="field">
                 <label for="email">NIM atau email</label>
-                <span class="petunjuk" id="h-email">Mahasiswa memakai NIM atau email. Dosen, staf, dan pengunjung luar memakai email.</span>
+                <span class="petunjuk" id="h-email">Mahasiswa cukup memakai NIM. Dosen, staf, dan pengunjung luar memakai email.</span>
                 <input id="email" name="email" autocomplete="username" autocapitalize="none" autocorrect="off" aria-describedby="h-email" spellcheck="false" required data-error="e-email"
                     value="<?= esc(session('email') ?? '', 'attr') ?>">
                 <span id="e-email" class="galat">Isi NIM atau email.</span>
@@ -27,8 +27,8 @@
             </div>
             <button class="btn btn-penuh" type="submit">Masuk</button>
         </form>
-        <p class="jarak-atas">Belum punya akun? <a href="<?= site_url('daftar') ?>">Daftar</a></p>
-        <p class="muted teks-kecil">Lupa kata sandi? Hubungi admin kampus untuk mendapat kata sandi sementara.</p>
+        <p class="jarak-atas">Dari luar kampus? <a href="<?= site_url('daftar') ?>">Daftar di sini</a></p>
+        <p class="muted teks-kecil">Lupa atau belum tahu kata sandi? Hubungi admin kampus untuk mendapat kata sandi sementara.</p>
     </div>
     <?= view('auth/_samping', ['mendatang' => $mendatang]) ?>
 <?php $this->endSection() ?>

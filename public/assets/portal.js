@@ -168,7 +168,6 @@
     // Terdaftar sebelum pemeriksaan ukuran, jadi foto HP di atas 2 MB masih bisa dipilih lalu dikecilkan di sini.
     input.addEventListener('change', e => {
       if (siap) return;
-      input.parentElement.querySelector('.potong-hasil')?.remove();
       if (!input.files[0]) return;
       e.stopImmediatePropagation();
       URL.revokeObjectURL(img.src);
@@ -182,7 +181,7 @@
         gambar();
       }, () => {                                        // bukan gambar: server yang menolak dan memberi tahu
         teruskan();
-        if ('kirim' in input.dataset && input.checkValidity()) input.form.requestSubmit();
+        if (input.checkValidity()) input.form.requestSubmit();
       });
     });
     bidang.addEventListener('pointerdown', e => { if (e.button === 0) { bidang.setPointerCapture(e.pointerId); awal = [e.clientX, e.clientY]; } });
@@ -213,9 +212,7 @@
         input.files = berkas.files;
         d.close('pakai');
         teruskan();
-        if ('kirim' in input.dataset) { input.form.requestSubmit(); return; }
-        input.insertAdjacentHTML('beforebegin', '<img class="avatar avatar-besar potong-hasil" alt="Foto yang akan dipakai">');
-        input.previousElementSibling.src = kanvas.toDataURL('image/jpeg');
+        input.form.requestSubmit();
       }, 'image/jpeg', .9);
     });
   });

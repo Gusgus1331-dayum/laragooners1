@@ -1,4 +1,4 @@
-<?php // Daftar tugas admin di dashboard. $perlu dari KegiatanModel::perluDikerjakan(), $ajuan dari PengajuanDataModel::menunggu().
+<?php // Daftar tugas admin di dashboard. $perlu dari KegiatanModel::perluDikerjakan().
 $tugas = [];
 $beres = [];
 
@@ -15,17 +15,6 @@ foreach (['hadir' => ['Tandai hadir', 'pendaftar'], 'poster' => ['Pasang poster'
         'total' => $perlu[$kunci]['total'],
         'isi'   => array_map(static fn (array $item): array => [site_url("kegiatan/{$item['id']}/{$halaman}"), $item['judul'], $item['tanggal_mulai']], $perlu[$kunci]['kegiatan']),
         'lain'  => $sisa === 0 ? '' : ($kunci === 'draft' ? '<a href="' . site_url('kegiatan') . '?status=draft">Lihat semua draft</a>' : "dan {$sisa} kegiatan lainnya"),
-    ];
-}
-
-if ($ajuan === []) {
-    $beres[] = 'Cek ubah data';
-} else {
-    $tugas[] = [
-        'nama'  => 'Cek ubah data',
-        'total' => count($ajuan),
-        'isi'   => array_map(static fn (array $item): array => [site_url("mahasiswa/{$item['user_id']}"), $item['nama'], $item['created_at']], array_slice($ajuan, 0, 3)),
-        'lain'  => count($ajuan) > 3 ? '<a href="' . site_url('mahasiswa') . '">Lihat semua permintaan</a>' : '',
     ];
 }
 ?>

@@ -25,7 +25,7 @@ class UserModel extends ShieldUserModel
     public const PRODI = ['TI' => 'Teknik Informatika', 'SI' => 'Sistem Informasi', 'MI' => 'Manajemen Informatika'];
 
     /**
-     * Data diri yang tercetak di sertifikat dan laporan. Setelah akun dibuat, perubahannya lewat PengajuanDataModel.
+     * Data mahasiswa dari kampus, dimasukkan lewat MahasiswaSeeder. Pemiliknya tidak bisa mengubahnya.
      */
     public const ATURAN_DATA = [
         'nama'  => 'required|max_length[100]',
@@ -35,12 +35,6 @@ class UserModel extends ShieldUserModel
 
     public const PESAN_DATA = [
         'nama'  => ['required' => 'Isi nama lengkap.', 'max_length' => 'Nama maksimal 100 karakter.'],
-        'nim'   => [
-            'required'    => 'Isi NIM.',
-            'regex_match' => 'NIM berisi 8 sampai 20 huruf atau angka, tanpa spasi.',
-            'is_unique'   => 'NIM ini sudah terdaftar.',
-        ],
-        'prodi' => ['required' => 'Pilih program studi.', 'in_list' => 'Pilih program studi.'],
     ];
 
     public const ATURAN_EMAIL = 'required|valid_email|max_length[190]|is_unique[auth_identities.secret]';
@@ -56,16 +50,19 @@ class UserModel extends ShieldUserModel
     {
         parent::initialize();
 
-        $this->allowedFields = [...$this->allowedFields, 'nama', 'nim', 'prodi', 'asal', 'telepon', 'foto'];
+        $this->allowedFields = [...$this->allowedFields, 'nama', 'nim', 'prodi', 'asal', 'alamat', 'telepon', 'foto'];
     }
 
     /**
      * Membuat akun aktif dengan satu role. Semua baris tersimpan, atau tidak sama sekali.
      *
-     * @param array{nama: string, email: string, password: string, nim?: string, prodi?: string, asal?: string} $data
+     * Mahasiswa dari data kampus belum punya email. Shield mewajibkan isinya, jadi NIM dipakai sebagai gantinya.
+     *
+     * @param array{nama: string, password: string, email?: string, nim?: string, prodi?: string, asal?: string} $data
      */
     public function buatAkun(array $data, string $role): User
     {
+        $data['email'] ??= strtolower($data['nim']);
         $this->db->transException(true)->transStart();
 
         try {
@@ -149,6 +146,9 @@ class UserModel extends ShieldUserModel
         return null;
     }
 
+    /**
+     * Yang dipakai akun ini untuk masuk: emailnya, atau NIM huruf kecil jika email belum ditambahkan.
+     */
     public function emailDariNim(string $nim): ?string
     {
         return $this->asArray()

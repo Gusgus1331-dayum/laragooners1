@@ -114,7 +114,7 @@ final class KeamananTest extends CIUnitTestCase
 
     public function testHalamanProfilTerpisahDanSesuaiRole(): void
     {
-        foreach (['profil', 'profil/keamanan', 'profil/ubah-data'] as $url) {
+        foreach (['profil', 'profil/keamanan', 'profil/kontak'] as $url) {
             $this->get($url)->assertRedirectTo(site_url('login'));
         }
 
@@ -123,7 +123,7 @@ final class KeamananTest extends CIUnitTestCase
             $this->actingAs($this->buatAkun($role));
             $this->assertStringNotContainsString('name="lama"', $this->get('profil')->response()->getBody());
             $this->assertStringContainsString('name="lama"', $this->get('profil/keamanan')->response()->getBody());
-            $this->assertSame($status, $this->get('profil/ubah-data')->response()->getStatusCode(), $role);
+            $this->assertSame($status, $this->get('profil/kontak')->response()->getStatusCode(), $role);
         }
     }
 

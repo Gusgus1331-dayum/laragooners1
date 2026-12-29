@@ -24,36 +24,24 @@ final class AkunTest extends CIUnitTestCase
     protected $namespace;
 
     private const DAFTAR = [
-        'nama'       => 'Peserta Uji',
-        'nim'        => 'c2024000001',
-        'prodi'      => 'TI',
-        'email'      => 'Peserta@Uji.test',
-        'password'   => 'Rahasia123',
-        'konfirmasi' => 'Rahasia123',
+        'nama'     => 'Peserta Uji',
+        'asal'     => 'SMA Uji',
+        'email'    => 'Peserta@Uji.test',
+        'password' => 'Rahasia123',
     ];
 
     // AC-P01.1, AC-P01.3, AC-P06.2
-    public function testRegistrasiMembuatMahasiswaWalauRoleDikirim(): void
+    public function testPendaftaranSelaluMenjadiPengunjungLuar(): void
     {
-        $this->kirim('daftar', self::DAFTAR + ['role' => 'superadmin', 'group' => 'superadmin', 'active' => 1])
+        $this->kirim('daftar', self::DAFTAR + ['jenis' => 'mahasiswa', 'nim' => 'C2024000009', 'prodi' => 'TI', 'role' => 'superadmin', 'group' => 'superadmin', 'active' => 1])
             ->assertRedirectTo(site_url('login'));
-
-        $user = model(UserModel::class)->findByCredentials(['email' => 'peserta@uji.test']);
-
-        $this->assertSame(['mahasiswa'], $user->getGroups());
-        $this->assertSame('C2024000001', $user->nim);
-        $this->assertStringStartsWith('$2y$', $user->password_hash);
-        $this->assertTrue(password_verify('Rahasia123', $user->password_hash));
-        $this->seeInDatabase('log_aktivitas', ['aksi' => 'daftar akun', 'user_id' => $user->id]);
-    }
-
-    public function testPengunjungLuarDaftarTanpaNim(): void
-    {
-        $this->kirim('daftar', ['jenis' => 'pengunjung', 'asal' => 'SMA Uji', 'nim' => 'C2024000009'] + self::DAFTAR)->assertRedirectTo(site_url('login'));
         $user = model(UserModel::class)->findByCredentials(['email' => 'peserta@uji.test']);
 
         $this->assertSame(['pengunjung'], $user->getGroups());
         $this->assertSame(['SMA Uji', null, null], [$user->asal, $user->nim, $user->prodi]);
+        $this->assertStringStartsWith('$2y$', $user->password_hash);
+        $this->assertTrue(password_verify('Rahasia123', $user->password_hash));
+        $this->seeInDatabase('log_aktivitas', ['aksi' => 'daftar akun', 'user_id' => $user->id]);
 
         $this->kirim('login', ['email' => 'peserta@uji.test', 'password' => 'Rahasia123', 'ingat' => '1'])->assertRedirectTo(site_url('kegiatan'));
         $this->assertTrue(auth()->loggedIn());
@@ -61,11 +49,10 @@ final class AkunTest extends CIUnitTestCase
     }
 
     // AC-P01.2
-    public function testEmailAtauNimGandaDitolak(): void
+    public function testEmailGandaDitolak(): void
     {
         $this->kirim('daftar', self::DAFTAR);
-        $this->kirim('daftar', ['nim' => 'C2024000002'] + self::DAFTAR)->assertSessionHas('errors');
-        $this->kirim('daftar', ['email' => 'lain@uji.test'] + self::DAFTAR)->assertSessionHas('errors');
+        $this->kirim('daftar', self::DAFTAR)->assertSessionHas('errors');
 
         $this->seeNumRecords(1, 'akun', []);
     }
@@ -87,15 +74,10 @@ final class AkunTest extends CIUnitTestCase
     public function testIsianTidakSahDitolak(): void
     {
         $salah = [
-            ['password' => 'abc1234', 'konfirmasi' => 'abc1234'],
-            ['password' => 'hanyahuruf', 'konfirmasi' => 'hanyahuruf'],
-            ['password' => '1234567890', 'konfirmasi' => '1234567890'],
-            ['konfirmasi' => 'Berbeda123'],
-            ['nim' => '12345'],
-            ['prodi' => ''],
-            ['prodi' => 'XX'],
-            ['jenis' => 'pengunjung', 'asal' => ' '],
-            ['nim' => 'C2024 00001'],
+            ['password' => 'abc1234'],
+            ['password' => 'hanyahuruf'],
+            ['password' => '1234567890'],
+            ['asal' => ' '],
             ['email' => 'bukan-email'],
             ['nama' => ' '],
         ];
@@ -121,8 +103,8 @@ final class AkunTest extends CIUnitTestCase
 
     public function testMahasiswaMasukDenganNim(): void
     {
-        $this->kirim('daftar', self::DAFTAR);
-        $id = model(UserModel::class)->findByCredentials(['email' => 'peserta@uji.test'])->id;
+        $id = $this->buatAkun('mahasiswa', 'peserta@uji.test')->id;
+        $this->db->table('akun')->where('id', $id)->update(['nim' => 'C2024000001']);
 
         foreach (['C2024000001', ' c2024000001 ', 'peserta@uji.test'] as $isian) {
             $this->kirim('login', ['email' => $isian, 'password' => 'Rahasia123'])->assertRedirectTo(site_url('kegiatan'));

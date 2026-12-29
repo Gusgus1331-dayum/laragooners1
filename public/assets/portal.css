@@ -293,7 +293,6 @@ a.slot:hover { color: var(--tinta); border-color: currentColor; }
 .potong-bidang::after { content: ""; position: absolute; inset: 0; border-radius: 50%; outline: 2px solid var(--di-kepala); outline-offset: -2px; box-shadow: 0 0 0 10rem #0A0C1099; }
 .potong label { font-weight: 600; }
 input[type="range"] { padding: 0; border: 0; background: none; accent-color: var(--aksi); }
-.potong-hasil { display: block; margin-block-end: var(--s3); }
 .orang { display: flex; align-items: center; gap: var(--s3); }
 .orang > :last-child { min-inline-size: 0; overflow-wrap: anywhere; }
 .kenalan { display: flex; flex-wrap: wrap; gap: var(--s5); align-items: flex-start; margin-block-end: var(--s6); }
@@ -382,11 +381,6 @@ input[type="checkbox"] { flex: none; inline-size: 1.25rem; block-size: 1.25rem; 
   .pilih-foto input:focus-visible + label { outline: 3px solid var(--aksi); outline-offset: 3px; }
 }
 @media (scripting: none) { .pilih-foto label { display: none; } }
-
-/* Pilihan jenis akun di halaman daftar */
-.pilih-jenis { display: flex; gap: var(--s2); margin-block-end: var(--s5); }
-.pilih-jenis a { flex: 1; padding: var(--s2) var(--s3); min-block-size: var(--tap); display: grid; place-items: center; text-align: center; font-weight: 600; text-decoration: none; color: var(--tinta); border: 1px solid var(--batas); border-radius: var(--radius); }
-.pilih-jenis [aria-current] { border: 2px solid var(--aksi); color: var(--aksi); }
 
 /* Galat tampil setelah pengguna selesai mengisi, atau setelah kirim gagal */
 .galat { display: none; margin-block-start: var(--s1); color: var(--bad); font-size: .9375rem; font-weight: 600; }

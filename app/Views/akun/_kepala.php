@@ -1,6 +1,5 @@
 <?php // Kepala halaman profil: tombol keluar dari halaman, foto, nama, dan submenu. ?>
-<?php $menu = ['profil' => 'Data diri'] + (adalah_peserta() ? ['profil/ubah-data' => 'Ubah data'] : []) + ['profil/keamanan' => 'Email dan sandi']; ?>
-<?php if (! adalah_peserta()) { $menu['profil/keamanan'] = 'Kata sandi'; } ?>
+<?php $menu = ['profil' => 'Data diri'] + match (peran()) { 'mahasiswa' => ['profil/kontak' => 'Kontak'], 'pengunjung' => ['profil/kontak' => 'Ubah profil'], default => [] } + ['profil/keamanan' => 'Kata sandi']; ?>
 <header class="profil-kepala">
     <?= foto_profil($user->id, $user->nama, $user->foto, besar: true) ?>
     <div>

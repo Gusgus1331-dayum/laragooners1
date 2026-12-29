@@ -11,7 +11,7 @@
 </div>
 <?= view('partials/pesan') ?>
 <div class="<?= $perlu === null ? '' : 'dua-sisi' ?>">
-    <?php if ($perlu !== null): ?><?= view('_perlu', ['perlu' => $perlu, 'ajuan' => $ajuan]) ?><?php endif; ?>
+    <?php if ($perlu !== null): ?><?= view('_perlu', ['perlu' => $perlu]) ?><?php endif; ?>
     <section aria-labelledby="judul-angka">
         <h2 id="judul-angka">Ringkasan</h2>
         <dl class="angka-daftar">

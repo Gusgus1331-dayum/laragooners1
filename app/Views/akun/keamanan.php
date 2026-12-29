@@ -14,7 +14,7 @@
 <div><h2 id="j-sandi">Ganti kata sandi</h2><p class="muted">Perangkat lain yang masih masuk akan ikut dikeluarkan.</p></div>
 <form class="wadah-form" data-validasi method="post" action="<?= site_url('profil/password') ?>">
     <?= csrf_field() ?>
-    <input type="email" name="username" value="<?= esc($user->email, 'attr') ?>" autocomplete="username" hidden>
+    <input type="text" name="username" value="<?= esc($user->email, 'attr') ?>" autocomplete="username" hidden>
     <div class="field">
         <label for="lama"><?= $wajibGanti ? 'Kata sandi sementara' : 'Kata sandi lama' ?></label>
         <input id="lama" name="lama" type="password" autocomplete="current-password" required data-error="e-lama">
@@ -35,25 +35,5 @@
     <button class="btn" type="submit">Ganti kata sandi</button>
 </form>
 </section>
-<?php if (! $wajibGanti && adalah_peserta()): ?>
-    <section class="lembar-bagian" aria-labelledby="j-email">
-        <div><h2 id="j-email">Ganti email</h2><p class="muted patah">Sekarang <?= esc($user->email) ?></p></div>
-        <form class="wadah-form" data-validasi method="post" action="<?= site_url('profil/email') ?>">
-            <?= csrf_field() ?>
-            <div class="field">
-                <label for="email">Email baru</label>
-                <input id="email" name="email" type="email" autocomplete="email" spellcheck="false" maxlength="190" required data-error="e-email">
-                <span id="e-email" class="galat">Isi email dengan format nama@contoh.com.</span>
-            </div>
-            <div class="field">
-                <label for="sandi">Kata sandi sekarang</label>
-                <span class="petunjuk" id="h-sandi">Untuk memastikan ini memang kamu.</span>
-                <input id="sandi" name="sandi" type="password" autocomplete="current-password" required data-error="e-sandi" aria-describedby="h-sandi">
-                <span id="e-sandi" class="galat">Isi kata sandi yang sekarang.</span>
-            </div>
-            <button class="btn" type="submit">Ganti email</button>
-        </form>
-    </section>
-<?php endif; ?>
 </div>
 <?php $this->endSection() ?>

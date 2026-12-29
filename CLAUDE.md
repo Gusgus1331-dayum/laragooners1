@@ -22,6 +22,7 @@ Jika sumber bertentangan, urutannya: perintah terbaru jonjon, file ini, PRD, lal
 - **Tabel `users` lama bisa bentrok dengan milik Shield.** Pindahkan akun lama tanpa kehilangan baris.
 - **Kunci login per akun, bertahap.** Gagal ke-5: 30 detik. Ke-6: 2 menit. Ke-7: 5 menit. Ke-8 dan seterusnya: 15 menit. Hitungan reset setelah login berhasil atau 24 jam tanpa gagal. Batas per IP dan pesan generik tetap mengikuti PRD. Ini mengganti AC-P03.1 dan AC-P03.2.
 - **"Ingat saya" 7 hari, hanya untuk mahasiswa.** Staf tidak mendapat opsi ini.
+- **Akun mahasiswa berasal dari data kampus** (`MahasiswaSeeder`), masuk dengan NIM. Nama, NIM, dan prodi tidak bisa diubah pemiliknya. Pendaftaran hanya untuk pengunjung luar. Ini mengganti FR-P01 untuk mahasiswa.
 - **Tidak ada tiket, pembagian 4 orang, atau peninjau pull request.** Gantinya adalah alur Git di bawah.
 - **AdminLTE dan Bootstrap dicopot**, diganti `portal.css`. Nama `app.css` di PRD berarti `portal.css`. Keputusan ini sudah final, walau desain.md masih menulis perlu persetujuan.
 - **Poster disimpan di `public/uploads/poster/`** sesuai PRD, bukan `writable/` seperti di desain.md. Dokumentasi acara tetap di `writable/`.

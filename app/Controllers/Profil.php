@@ -4,27 +4,25 @@ namespace App\Controllers;
 
 use App\Libraries\AuditLogger;
 use App\Libraries\LoginThrottle;
-use App\Models\PengajuanDataModel;
 use App\Models\UserModel;
 use SensitiveParameter;
 
 class Profil extends BaseController
 {
     private const KEAMANAN = 'profil/keamanan';
+    private const KONTAK   = 'profil/kontak';
     private const TUNGGU   = 'Kalau sudah beberapa kali gagal, tunggu sebentar lalu coba lagi.';
     private const TELEPON  = 'permit_empty|regex_match[/\A\+?[0-9]{8,15}\z/]';
+    private const ALAMAT   = 'max_length[200]';
 
     public function index()
     {
-        return view('akun/profil', [
-            'user'  => auth()->user(),
-            'ajuan' => adalah_peserta() ? model(PengajuanDataModel::class)->milik(auth()->id()) : null,
-        ]);
+        return view('akun/profil', ['user' => auth()->user()]);
     }
 
-    public function ubahData()
+    public function kontak()
     {
-        return view('akun/ubah_data', ['user' => auth()->user(), 'ajuan' => model(PengajuanDataModel::class)->milik(auth()->id())]);
+        return view('akun/kontak', ['user' => auth()->user()]);
     }
 
     public function keamanan()
@@ -34,12 +32,14 @@ class Profil extends BaseController
 
     public function simpan()
     {
-        // Nama, NIM, dan prodi peserta tidak dibaca di sini. Perubahannya lewat PengajuanData, dan email lewat email() (AC-P10.2).
+        // Nama, NIM, dan prodi mahasiswa berasal dari kampus, jadi tidak dibaca di sini. Email lewat email() (AC-P10.2).
+        $kontak = ['alamat' => self::ALAMAT, 'telepon' => self::TELEPON];
         $aturan = match (peran()) {
-            'mahasiswa'  => ['telepon' => self::TELEPON],
-            'pengunjung' => ['asal' => 'required|max_length[100]', 'telepon' => self::TELEPON],
+            'mahasiswa'  => $kontak,
+            'pengunjung' => ['nama' => UserModel::ATURAN_DATA['nama'], 'asal' => 'required|max_length[100]'] + $kontak,
             default      => ['nama' => UserModel::ATURAN_DATA['nama']],
         };
+        $halaman = adalah_peserta() ? self::KONTAK : 'profil';
         $data = [];
 
         foreach (array_keys($aturan) as $kolom) {
@@ -53,17 +53,20 @@ class Profil extends BaseController
         if (! $this->validateData($data, $aturan, [
             'nama'    => UserModel::PESAN_DATA['nama'],
             'asal'    => ['required' => 'Isi asal sekolah, kampus, atau instansi.', 'max_length' => 'Asal maksimal 100 karakter.'],
+            'alamat'  => ['max_length' => 'Alamat maksimal 200 karakter.'],
             'telepon' => ['regex_match' => 'Nomor telepon berisi 8 sampai 15 angka.'],
         ])) {
-            return $this->kembali('errors', $this->validator->getErrors());
+            return $this->kembali('errors', $this->validator->getErrors(), $halaman)->with('isian', $data);
         }
 
         $user = auth()->user();
+        // Nama tercetak di sertifikat, jadi nama lamanya dicatat supaya admin bisa menelusuri.
+        $ganti = isset($data['nama']) && $data['nama'] !== $user->nama ? mb_strimwidth("nama lama: {$user->nama}", 0, 100, '...') : '';
         $user->fill(array_map(static fn (string $nilai): ?string => $nilai === '' ? null : $nilai, $data));
         model(UserModel::class)->save($user);
-        AuditLogger::catat('ubah profil');
+        AuditLogger::catat('ubah profil', $ganti);
 
-        return $this->kembali('success', 'Profil sudah disimpan.');
+        return $this->kembali('success', 'Perubahan sudah disimpan.', $halaman);
     }
 
     /**
@@ -79,11 +82,11 @@ class Profil extends BaseController
 
         // Kata sandi diperiksa dulu, supaya email yang sudah terdaftar tidak bisa ditebak dari sini.
         if (! $this->sandiCocok($data['sandi'])) {
-            return $this->kembali('errors', ['Kata sandi salah. Email belum diganti. ' . self::TUNGGU], self::KEAMANAN);
+            return $this->kembali('errors', ['Kata sandi salah. Email belum disimpan. ' . self::TUNGGU], self::KONTAK);
         }
 
         if (! $this->validateData($data, ['email' => UserModel::ATURAN_EMAIL], ['email' => UserModel::PESAN_EMAIL])) {
-            return $this->kembali('errors', $this->validator->getErrors(), self::KEAMANAN);
+            return $this->kembali('errors', $this->validator->getErrors(), self::KONTAK);
         }
 
         $user->email = $data['email'];
@@ -91,7 +94,7 @@ class Profil extends BaseController
         session()->regenerate(true);
         AuditLogger::catat('ganti email');
 
-        return $this->kembali('success', 'Email sudah diganti. Pakai email baru waktu masuk berikutnya.', self::KEAMANAN);
+        return $this->kembali('success', 'Email sudah disimpan. Email ini bisa dipakai untuk masuk.', self::KONTAK);
     }
 
     public function password()
