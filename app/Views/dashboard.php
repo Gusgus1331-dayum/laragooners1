@@ -2,35 +2,27 @@
 <?php $this->section('judul') ?>Dashboard<?php $this->endSection() ?>
 
 <?php $this->section('konten') ?>
-<?= view('partials/pesan') ?>
-<?php $foto = foto_kampus('Foto kampus'); ?>
-<section class="sampul<?= $foto === '' && ! boleh_kelola() ? ' sampul-polos' : '' ?>" aria-labelledby="judul-dashboard">
-    <div class="sampul-isi">
-        <p><?= tanggal(date('Y-m-d H:i:s'), 'EEEE, d MMMM yyyy') ?></p>
-        <h1 id="judul-dashboard">Dashboard</h1>
-        <?php if (boleh_kelola()): ?>
-            <div class="baris">
-                <a class="btn" href="<?= site_url('kegiatan/tambah') ?>"><?= ikon('tambah') ?>Kegiatan baru</a>
-                <?php if ($foto !== ''): ?><a class="btn btn-tenang" href="<?= site_url('foto-kampus') ?>"><?= ikon('gambar') ?>Ganti foto</a><?php endif; ?>
-            </div>
-        <?php endif; ?>
+<div class="baris-sebar kepala-halaman">
+    <div>
+        <h1>Dashboard</h1>
+        <p class="muted"><?= tanggal(date('Y-m-d H:i:s'), 'EEEE, d MMMM yyyy') ?></p>
     </div>
-    <?php if ($foto !== ''): ?>
-        <div class="sampul-foto"><?= $foto ?></div>
-    <?php elseif (boleh_kelola()): ?>
-        <a class="slot sampul-slot" href="<?= site_url('foto-kampus') ?>"><?= ikon('gambar') ?><span>Tambah foto kampus</span></a>
-    <?php endif; ?>
-</section>
-<div class="statistik">
-    <div class="stat"><p class="stat-angka"><?= $angka['berjalan'] ?></p><p class="stat-label">Kegiatan berjalan</p></div>
-    <?php if (boleh_kelola()): ?>
-        <div class="stat"><p class="stat-angka"><?= $angka['draft'] ?></p><p class="stat-label">Masih draft</p></div>
-    <?php endif; ?>
-    <div class="stat"><p class="stat-angka"><?= $angka['selesai'] ?></p><p class="stat-label">Kegiatan selesai</p></div>
-    <div class="stat"><p class="stat-angka"><?= $angka['pendaftar'] ?></p><p class="stat-label">Pendaftar aktif</p></div>
-    <div class="stat"><p class="stat-angka"><?= $angka['perlu_hadir'] ?></p><p class="stat-label">Perlu tanda hadir</p></div>
+    <?php if (boleh_kelola()): ?><a class="btn" href="<?= site_url('kegiatan/tambah') ?>"><?= ikon('tambah') ?>Kegiatan baru</a><?php endif; ?>
 </div>
-<?php if ($perlu !== null): ?><?= view('_perlu', ['perlu' => $perlu, 'ajuan' => $ajuan]) ?><?php endif; ?>
+<?= view('partials/pesan') ?>
+<div class="<?= $perlu === null ? '' : 'dua-sisi' ?>">
+    <?php if ($perlu !== null): ?><?= view('_perlu', ['perlu' => $perlu]) ?><?php endif; ?>
+    <section aria-labelledby="judul-angka">
+        <h2 id="judul-angka">Ringkasan</h2>
+        <dl class="angka-daftar">
+            <div><dt>Kegiatan berjalan</dt><dd><?= $angka['berjalan'] ?></dd></div>
+            <div><dt>Pendaftar aktif</dt><dd><?= $angka['pendaftar'] ?></dd></div>
+            <div><dt>Perlu tanda hadir</dt><dd><?= $angka['perlu_hadir'] ?></dd></div>
+            <?php if (boleh_kelola()): ?><div><dt>Masih draft</dt><dd><?= $angka['draft'] ?></dd></div><?php endif; ?>
+            <div><dt>Kegiatan selesai</dt><dd><?= $angka['selesai'] ?></dd></div>
+        </dl>
+    </section>
+</div>
 <?php if ($terdekat === []): ?>
     <div class="kosong"><h2>Belum ada kegiatan berjalan</h2><p>Kegiatan yang sudah terbit akan muncul di sini.</p></div>
 <?php else: ?>

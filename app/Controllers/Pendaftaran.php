@@ -6,7 +6,6 @@ use App\Libraries\AuditLogger;
 use App\Models\FavoritModel;
 use App\Models\KegiatanModel;
 use App\Models\PendaftaranModel;
-use App\Models\SertifikatModel;
 use CodeIgniter\Exceptions\PageNotFoundException;
 
 class Pendaftaran extends BaseController
@@ -33,14 +32,22 @@ class Pendaftaran extends BaseController
     public function milikSaya()
     {
         $kini   = date('Y-m-d H:i:s');
-        $semua  = model(KegiatanModel::class)->diikuti(auth()->id());
+        $model  = model(KegiatanModel::class);
+        $semua  = $model->diikuti(auth()->id());
         $datang = static fn (array $item): bool => $item['status_daftar'] === 'terdaftar' && $item['tanggal_selesai'] >= $kini;
 
+        $bagian = $this->request->getGet('bagian');
+        $bagian = in_array($bagian, ['riwayat', 'favorit'], true) ? $bagian : 'datang';
+        $isi    = [
+            'datang'  => array_filter($semua, $datang),
+            'riwayat' => array_reverse(array_filter($semua, static fn (array $item): bool => ! $datang($item))),
+        ];
+
         return view('kegiatan/saya', [
-            'favorit'    => model(FavoritModel::class)->jumlah(auth()->id()),
-            'sertifikat' => array_reverse(array_filter($semua, SertifikatModel::tersedia(...))),
-            'akanDatang' => array_filter($semua, $datang),
-            'riwayat'    => array_reverse(array_filter($semua, static fn (array $item): bool => ! $datang($item))),
+            'bagian'   => $bagian,
+            'jumlah'   => array_map(count(...), $isi) + ['favorit' => model(FavoritModel::class)->jumlah(auth()->id())],
+            'kegiatan' => $isi[$bagian] ?? $model->lengkap(false)->denganFavorit(auth()->id(), true)->orderBy('tanggal_mulai')->orderBy('kegiatan.id')->paginate(6),
+            'pager'    => $bagian === 'favorit' ? $model->pager : null,
         ]);
     }
 

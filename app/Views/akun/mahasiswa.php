@@ -3,19 +3,9 @@
 
 <?php $this->section('konten') ?>
 <h1>Peserta</h1>
-<p>Akun mahasiswa dan pengunjung luar.</p>
+<p>Akun mahasiswa berasal dari data kampus. Pengunjung luar mendaftar sendiri.</p>
 <?= view('partials/pesan') ?>
 <?= view('akun/_sandi') ?>
-<?php if ($ajuan !== []): ?>
-    <section class="perlu" aria-label="Permintaan ubah data"><div class="perlu-kolom">
-        <h2>Minta ubah data <span class="perlu-jumlah"><?= count($ajuan) ?></span></h2>
-        <ul>
-            <?php foreach ($ajuan as $item): ?>
-                <li><a href="<?= site_url('mahasiswa/' . (int) $item['user_id']) ?>"><span><?= esc($item['nama']) ?></span> <small><?= tanggal($item['created_at'], 'd MMM yyyy') ?></small></a></li>
-            <?php endforeach; ?>
-        </ul>
-    </div></section>
-<?php endif; ?>
 <form class="filter filter-cari" role="search" aria-label="Cari peserta" action="<?= site_url('mahasiswa') ?>">
     <div class="field">
         <label for="cari">Cari</label>
@@ -43,7 +33,7 @@
                     <th scope="row"><span class="orang"><?= foto_profil($orang['id'], $orang['nama'], $orang['foto']) ?><a href="<?= site_url('mahasiswa/' . (int) $orang['id']) ?>"><?= esc($orang['nama']) ?></a></span></th>
                     <td data-label="NIM"><?= esc($orang['nim'] ?? '-') ?></td>
                     <td data-label="Prodi atau asal"><?= esc(asal_peserta($orang)) ?></td>
-                    <td data-label="Email" class="patah"><?= esc($orang['email']) ?></td>
+                    <td data-label="Email" class="patah"><?= esc(email_akun($orang['email']) ?? '-') ?></td>
                     <td data-label="Status"><?= $orang['active'] ? 'Aktif' : 'Nonaktif' ?></td>
                     <td data-label="Aksi"><?= view('akun/_aksi', ['url' => 'mahasiswa', 'orang' => $orang, 'bolehReset' => true]) ?></td>
                 </tr>

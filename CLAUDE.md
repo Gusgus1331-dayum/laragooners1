@@ -22,6 +22,7 @@ Jika sumber bertentangan, urutannya: perintah terbaru jonjon, file ini, PRD, lal
 - **Tabel `users` lama bisa bentrok dengan milik Shield.** Pindahkan akun lama tanpa kehilangan baris.
 - **Kunci login per akun, bertahap.** Gagal ke-5: 30 detik. Ke-6: 2 menit. Ke-7: 5 menit. Ke-8 dan seterusnya: 15 menit. Hitungan reset setelah login berhasil atau 24 jam tanpa gagal. Batas per IP dan pesan generik tetap mengikuti PRD. Ini mengganti AC-P03.1 dan AC-P03.2.
 - **"Ingat saya" 7 hari, hanya untuk mahasiswa.** Staf tidak mendapat opsi ini.
+- **Akun mahasiswa berasal dari data kampus** (`MahasiswaSeeder`), masuk dengan NIM. Nama, NIM, dan prodi tidak bisa diubah pemiliknya. Pendaftaran hanya untuk pengunjung luar. Ini mengganti FR-P01 untuk mahasiswa.
 - **Tidak ada tiket, pembagian 4 orang, atau peninjau pull request.** Gantinya adalah alur Git di bawah.
 - **AdminLTE dan Bootstrap dicopot**, diganti `portal.css`. Nama `app.css` di PRD berarti `portal.css`. Keputusan ini sudah final, walau desain.md masih menulis perlu persetujuan.
 - **Poster disimpan di `public/uploads/poster/`** sesuai PRD, bukan `writable/` seperti di desain.md. Dokumentasi acara tetap di `writable/`.
@@ -43,7 +44,7 @@ Tampilan v1.5. Aturannya `docs/desain/desain.md`. Jangan merancang ulang. Palet,
 
 - Latar halaman tetap abu. Tombol utama biru dan selalu berisi penuh. Tiap kategori punya warna sendiri (`warna_kategori()`), dipakai di blok tanggal, tabel, kegiatan utama, dan panel pendaftaran. Hijau dan jingga hanya untuk kotak Statistik. Hijau, kuning, dan merah status hanya untuk pesan dan lencana.
 - Jangan membuat gambar atau poster lewat kode (keputusan jonjon). Kegiatan tanpa poster menampilkan tempat kosong 3:4. Poster dan foto unggahan tidak pernah dipotong.
-- Foto kampus diunggah admin lewat `/foto-kampus`, tampil di dashboard, halaman masuk, dan halaman buat akun.
+- Foto kampus diunggah admin lewat `/foto-kampus`, tampil di halaman masuk dan halaman buat akun, tidak di dashboard.
 - Selalu pakai token, bukan hex langsung. Judul memakai Funnel Display, isi memakai Funnel Sans, keduanya file lokal.
 - Mahasiswa: menu atas dan daftar kegiatan per bulan. Staf: sidebar kiri dan tabel.
 - Wajib benar di 360, 768, dan 1280 px, pada mode terang dan gelap.

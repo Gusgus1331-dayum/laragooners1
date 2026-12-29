@@ -1,5 +1,54 @@
 # Catatan Versi
 
+## v2.0 - 29 Desember 2026
+
+Mahasiswa langsung masuk dengan NIM tanpa mendaftar. Portal juga diperiksa keamanannya, dan halaman masuk, profil, detail kegiatan, serta dashboard ditata ulang.
+
+Yang perlu dilakukan tim setelah `git pull`:
+1. Cadangkan database.
+2. Jalankan `composer install`, lalu `php spark migrate`.
+3. Tambahkan `seed.mahasiswa.password = "..."` di `.env` (minimal 8 karakter, huruf dan angka), lalu jalankan `php spark db:seed MahasiswaSeeder`.
+4. Ganti nilai `seed.demo.password` di `.env`, lalu jalankan `php spark db:seed DemoUsersSeeder`. Kata sandi admin yang lama masih terbaca di riwayat Git.
+5. Hapus semua berkas `.json` di `writable/debugbar/`. Isinya bisa memuat kata sandi yang pernah diketik.
+6. Tekan Ctrl+F5 sekali di browser.
+
+Nama, NIM, dan prodi mahasiswa bisa dilihat admin dan superadmin di menu Akun, lalu Peserta. Kata sandi awal semua mahasiswa sama, jadi pakai data contoh dulu, jangan data asli.
+
+### Ditambah
+- Akun mahasiswa dari data kampus, dengan 30 data contoh. Mahasiswa masuk dengan NIM dan kata sandi awal, lalu wajib menggantinya sekali.
+- Data kampus yang asli bisa ditaruh di `writable/mahasiswa.csv` (kolom `nim`, `nama`, `prodi`). Berkas itu tidak ikut ke Git. Menjalankan perintahnya lagi menambah mahasiswa baru dan memperbarui nama serta prodi.
+- Isian alamat di profil. Hanya terlihat pemiliknya dan admin.
+- Tombol "Tutup" untuk kembali ke halaman sebelumnya. Saringan dan posisi baca di daftar kegiatan tidak hilang.
+- Foto profil dan foto dokumentasi membesar saat diklik. Foto dokumentasi bisa digeser ke foto berikutnya.
+- Halaman masuk dan buat akun menampilkan foto kampus dan tiga kegiatan yang masih dibuka.
+- Tombol "Lihat" untuk memeriksa kata sandi yang diketik.
+- Pilihan "Sertifikat" di form kegiatan: ada atau tidak ada.
+
+### Diubah
+- Form daftar hanya untuk pengunjung luar: nama, asal, email, dan kata sandi. Foto bisa ditambahkan di Profil setelah masuk.
+- Nama, NIM, dan prodi mahasiswa tidak bisa diubah. Mahasiswa hanya mengubah alamat, telepon, email, foto, dan kata sandi.
+- Pengunjung luar bebas mengubah profilnya, termasuk nama. Nama lamanya tercatat di Log aktivitas.
+- Halaman Profil dibagi tiga: Data diri, Kontak (atau Ubah profil untuk pengunjung luar), dan Kata sandi.
+- Halaman detail kegiatan dibaca seperti lembar laporan. Narasumber, foto, dan catatan acara langsung terlihat, dengan tautan ke isi lengkapnya.
+- Dashboard admin berisi tugas, ringkasan angka, dan kegiatan terdekat. Foto kampus hanya diatur dari menu Foto kampus.
+- Menu samping staf dikelompokkan dan diberi ikon.
+- Favorit menjadi tab di Kegiatan saya. Alamat lamanya tetap berfungsi.
+- Sertifikat hanya tersedia untuk kegiatan yang memang memberikannya. Kegiatan lama dianggap tanpa sertifikat, kecuali yang sertifikatnya sudah pernah diunduh. Admin bisa mengubahnya di form kegiatan.
+- Foto profil disimpan lebih besar supaya tidak buram saat dibuka. Foto lama perlu diunggah ulang supaya tajam.
+
+### Diperbaiki
+- Tombol tema sekarang menulis mode yang akan dipilih: "Mode terang" saat sedang gelap, dan sebaliknya.
+- Alat bantu pengembang tidak lagi menyimpan kata sandi dan data login di `writable/debugbar/`.
+- Halaman error tidak lagi menampilkan isi `.env`.
+- Berkas proyek seperti `.env` dan `.git` tidak bisa dibuka lewat alamat Laragon.
+- Mengganti atau mereset kata sandi mengeluarkan akun itu dari semua perangkat lain.
+- Menebak kata sandi dari halaman Profil dibatasi seperti di halaman masuk.
+- Browser menolak skrip dari luar portal, dan portal tidak bisa ditempel di dalam situs lain.
+
+### Dihapus
+- Halaman Favorit yang terpisah.
+- Pengajuan ubah data lewat persetujuan admin, karena data mahasiswa sekarang dari kampus.
+
 ## v1.13.2 - 28 Desember 2026
 
 Tombol Keluar lebih mudah ditemukan.

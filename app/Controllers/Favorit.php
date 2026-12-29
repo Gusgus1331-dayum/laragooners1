@@ -8,14 +8,12 @@ use CodeIgniter\Exceptions\PageNotFoundException;
 
 class Favorit extends BaseController
 {
+    /**
+     * Favorit sekarang satu bagian di Kegiatan saya. Alamat lama tetap jalan.
+     */
     public function index()
     {
-        $model = model(KegiatanModel::class);
-
-        return view('kegiatan/favorit', [
-            'kegiatan' => $model->lengkap(false)->denganFavorit(auth()->id(), true)->orderBy('tanggal_mulai')->paginate(6),
-            'pager'    => $model->pager,
-        ]);
+        return redirect()->to(site_url('kegiatan-saya') . '?bagian=favorit');
     }
 
     public function balik(int $id)

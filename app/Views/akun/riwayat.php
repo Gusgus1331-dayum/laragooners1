@@ -2,10 +2,13 @@
 <?php $this->section('judul') ?>Riwayat peserta<?php $this->endSection() ?>
 
 <?php $this->section('konten') ?>
+<div class="remah-baris">
 <nav aria-label="Jejak halaman"><ol class="remah">
     <li><a href="<?= site_url('mahasiswa') ?>">Peserta</a></li>
     <li aria-current="page">Riwayat</li>
 </ol></nav>
+<?= view('partials/tutup', ['ke' => site_url('mahasiswa')]) ?>
+</div>
 <h1>Riwayat: <?= esc($user->nama) ?></h1>
 <?= view('partials/pesan') ?>
 <div class="kenalan">
@@ -14,15 +17,15 @@
     <dt>Jenis akun</dt><dd><?= $user->inGroup('pengunjung') ? 'Pengunjung luar' : 'Mahasiswa' ?></dd>
     <?php if ($user->nim): ?><dt>NIM</dt><dd><?= esc($user->nim) ?></dd><?php endif; ?>
     <dt><?= $user->inGroup('pengunjung') ? 'Asal' : 'Prodi' ?></dt><dd><?= esc(asal_peserta(['prodi' => $user->prodi, 'asal' => $user->asal])) ?></dd>
-    <dt>Email</dt><dd class="patah"><?= esc($user->email) ?></dd>
+    <dt>Email</dt><dd class="patah"><?= esc(email_akun($user->email) ?? '-') ?></dd>
+    <dt>Alamat</dt><dd class="patah"><?= esc($user->alamat ?? '-') ?></dd>
     <dt>Telepon</dt><dd><?= esc($user->telepon ?? '-') ?></dd>
 </dl>
 </div>
-<?php if ($ajuan !== null): ?><?= view('akun/_pengajuan', ['user' => $user, 'ajuan' => $ajuan]) ?><?php endif; ?>
 <?php if ($riwayat === []): ?>
     <div class="kosong"><h2>Belum ada riwayat</h2><p>Kegiatan yang diikuti peserta ini akan muncul di sini.</p></div>
 <?php else: ?>
-    <div class="tabel-bungkus<?= $ajuan !== null ? ' jarak-atas-besar' : '' ?>"><table>
+    <div class="tabel-bungkus"><table>
         <caption>Kegiatan yang pernah diikuti</caption>
         <thead><tr>
             <th scope="col">Kegiatan</th>

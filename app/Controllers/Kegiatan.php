@@ -9,6 +9,7 @@ use App\Models\KategoriModel;
 use App\Models\KegiatanModel;
 use App\Models\NarasumberModel;
 use App\Models\PendaftaranModel;
+use App\Models\SertifikatModel;
 use CodeIgniter\Exceptions\PageNotFoundException;
 use CodeIgniter\I18n\Time;
 
@@ -74,10 +75,16 @@ class Kegiatan extends BaseController
             $this->kegiatan->denganFavorit(auth()->id());
         }
 
+        $item  = $this->pastikanAda($id);
+        $ikut  = $siswa ? model(PendaftaranModel::class)->cari(auth()->id(), $id) : null;
+        $ikut  = ($ikut['status'] ?? '') === 'terdaftar' ? $ikut : null;
+
         return view('kegiatan/detail', [
-            'item'      => $this->pastikanAda($id),
+            'item'       => $item,
             'narasumber' => model(NarasumberModel::class)->milik($id),
-            'terdaftar' => $siswa && (model(PendaftaranModel::class)->cari(auth()->id(), $id)['status'] ?? '') === 'terdaftar',
+            'foto'       => model(DokumentasiModel::class)->milik($id),
+            'ikut'       => $ikut,
+            'sertifikat' => $ikut !== null && SertifikatModel::tersedia($item + ['status_daftar' => 'terdaftar', 'hadir' => $ikut['hadir']]),
         ]);
     }
 
@@ -196,7 +203,7 @@ class Kegiatan extends BaseController
     {
         $data = [];
 
-        foreach (['judul', 'kategori_id', 'kuota', 'deskripsi', 'lokasi', 'tanggal_mulai', 'tanggal_selesai', 'buka_daftar', 'batas_daftar', 'status', 'untuk_umum'] as $kolom) {
+        foreach (['judul', 'kategori_id', 'kuota', 'deskripsi', 'lokasi', 'tanggal_mulai', 'tanggal_selesai', 'buka_daftar', 'batas_daftar', 'status', 'untuk_umum', 'bersertifikat'] as $kolom) {
             $nilai        = $this->request->getPost($kolom);
             $data[$kolom] = is_string($nilai) ? trim($nilai) : '';
         }
@@ -222,6 +229,7 @@ class Kegiatan extends BaseController
             'batas_daftar'    => $tanggal,
             'status'          => 'in_list[draft,terbit]',
             'untuk_umum'      => 'required|in_list[0,1]',
+            'bersertifikat'   => 'permit_empty|in_list[0,1]',
         ];
         $isiTanggal = static fn (string $nama): array => array_fill_keys(['required', 'valid_date'], "Isi {$nama} dengan tanggal dan jam.");
         $pesan      = [
@@ -239,6 +247,7 @@ class Kegiatan extends BaseController
             'buka_daftar'     => $isiTanggal('pendaftaran dibuka'),
             'batas_daftar'    => $isiTanggal('pendaftaran ditutup'),
             'untuk_umum'      => array_fill_keys(['required', 'in_list'], 'Pilih siapa yang boleh mendaftar.'),
+            'bersertifikat'   => ['in_list' => 'Pilih ada atau tidak ada sertifikat.'],
             'status'          => ['in_list' => 'Pilih status draft atau terbit.'],
         ];
 
@@ -255,7 +264,8 @@ class Kegiatan extends BaseController
             $data[$kolom] = $data[$kolom] === '' ? null : str_replace('T', ' ', $data[$kolom]) . ':00';
         }
 
-        $data['untuk_umum'] = (int) $data['untuk_umum'];
+        $data['untuk_umum']    = (int) $data['untuk_umum'];
+        $data['bersertifikat'] = (int) $data['bersertifikat'];
 
         return $data;
     }

@@ -59,7 +59,7 @@ class PengolahGambar
 
     public static function profil(): self
     {
-        return new self(config('Portal')->folderProfil, ['foto' => [400, 50 * 1024]]);
+        return new self(config('Portal')->folderProfil, ['foto' => [800, 120 * 1024]]);
     }
 
     public static function kampus(): self

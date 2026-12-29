@@ -11,7 +11,7 @@ class KegiatanModel extends Model
     protected $returnType    = 'array';
     protected $allowedFields = [
         'judul', 'kategori_id', 'kuota', 'poster_kartu', 'poster_flyer', 'deskripsi', 'lokasi',
-        'tanggal_mulai', 'tanggal_selesai', 'buka_daftar', 'batas_daftar', 'status', 'untuk_umum', 'catatan_acara',
+        'tanggal_mulai', 'tanggal_selesai', 'buka_daftar', 'batas_daftar', 'status', 'untuk_umum', 'bersertifikat', 'catatan_acara',
     ];
     protected $useTimestamps = true;
     protected $afterFind     = ['isiStatusTurunan'];
@@ -47,6 +47,7 @@ class KegiatanModel extends Model
     public function diikuti(int $userId): array
     {
         return $this->lengkap(true)
+            ->denganFavorit($userId)
             ->select('pendaftaran.id AS pendaftaran_id, pendaftaran.status AS status_daftar, pendaftaran.hadir')
             ->join('pendaftaran', 'pendaftaran.kegiatan_id = kegiatan.id')
             ->where('pendaftaran.user_id', $userId)
@@ -266,6 +267,14 @@ class KegiatanModel extends Model
     public function berikutnya(): ?array
     {
         return $this->lengkap(false)->berstatus('dibuka')->orderBy('tanggal_mulai')->orderBy('kegiatan.id')->first();
+    }
+
+    /**
+     * Tiga kegiatan terdekat yang masih dibuka, untuk halaman masuk dan buat akun.
+     */
+    public function mendatang(): array
+    {
+        return $this->lengkap(false)->berstatus('dibuka')->orderBy('tanggal_mulai')->orderBy('kegiatan.id')->findAll(3);
     }
 
     /**

@@ -26,10 +26,6 @@ final class FotoProfilTest extends CIUnitTestCase
 
     protected $namespace;
 
-    private const DAFTAR = [
-        'jenis' => 'pengunjung', 'nama' => 'Tamu Uji', 'asal' => 'SMA Uji', 'email' => 'tamu@uji.test', 'password' => 'Rahasia123', 'konfirmasi' => 'Rahasia123',
-    ];
-
     private function pasang(string $berkas, int $galat = UPLOAD_ERR_OK): void
     {
         service('superglobals')->setFilesArray(['foto' => ['name' => basename($berkas), 'type' => 'image/jpeg', 'tmp_name' => $berkas, 'error' => $galat, 'size' => $galat === UPLOAD_ERR_OK ? filesize($berkas) : 0]]);
@@ -55,7 +51,7 @@ final class FotoProfilTest extends CIUnitTestCase
             $this->kirim('profil/foto', ['id' => 99])->assertSessionHas('success');
             $satu = $this->foto($id);
             $this->assertSame([$satu], $this->berkas());
-            $this->assertSame([400, 480], array_slice(getimagesize(config('Portal')->folderProfil . $satu), 0, 2));
+            $this->assertSame([800, 960], array_slice(getimagesize(config('Portal')->folderProfil . $satu), 0, 2));
 
             $this->pasang($this->gambar('dua.png', 300, 300));
             $this->kirim('profil/foto');
@@ -114,22 +110,14 @@ final class FotoProfilTest extends CIUnitTestCase
         $this->kirim('profil/foto')->assertSessionHas('errors');
         $this->pasang('besar.jpg', UPLOAD_ERR_INI_SIZE);
         $this->kirim('profil/foto')->assertSessionHas('errors');
-        auth()->logout();
-
-        $this->pasang($this->sementara . '/palsu.jpg');
-        $this->kirim('daftar', self::DAFTAR)->assertSessionHas('errors');
         $this->assertSame([], $this->berkas());
-        $this->seeNumRecords(1, 'akun', []);
     }
 
-    public function testDaftarAkunDenganAtauTanpaFoto(): void
+    public function testFormDaftarTidakMenerimaFoto(): void
     {
-        $this->pasang('', UPLOAD_ERR_NO_FILE);
-        $this->kirim('daftar', ['foto' => '../x.jpg'] + self::DAFTAR)->assertRedirectTo(site_url('login'));
-        $this->seeInDatabase('akun', ['nama' => 'Tamu Uji', 'foto' => null]);
-
         $this->pasang($this->gambar('a.jpg', 600, 600));
-        $this->kirim('daftar', ['email' => 'dua@uji.test', 'nama' => 'Dengan Foto'] + self::DAFTAR)->assertRedirectTo(site_url('login'));
-        $this->seeInDatabase('akun', ['nama' => 'Dengan Foto', 'foto' => $this->berkas()[0]]);
+        $this->kirim('daftar', ['foto' => '../x.jpg', 'nama' => 'Tamu Uji', 'asal' => 'SMA Uji', 'email' => 'tamu@uji.test', 'password' => 'Rahasia123'])->assertRedirectTo(site_url('login'));
+        $this->seeInDatabase('akun', ['nama' => 'Tamu Uji', 'foto' => null]);
+        $this->assertSame([], $this->berkas());
     }
 }

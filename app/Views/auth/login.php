@@ -1,19 +1,18 @@
 <?php $this->extend('layouts/publik') ?>
 <?php $this->section('judul') ?>Masuk<?php $this->endSection() ?>
 
-<?php $this->section('kelas') ?>wadah halaman auth<?php $this->endSection() ?>
+<?php $this->section('kelas') ?>wadah halaman masuk<?php $this->endSection() ?>
 
 <?php $this->section('konten') ?>
-    <?= foto_kampus() ?>
-    <div class="auth-isi">
-        <h1>Masuk</h1>
+    <div class="masuk-form">
+        <div class="baris-sebar"><h1>Masuk</h1><?= view('partials/tutup', ['ke' => site_url('kegiatan')]) ?></div>
         <?= view('partials/pesan') ?>
         <form data-validasi method="post" action="<?= site_url('login') ?>">
             <?= csrf_field() ?>
             <div class="field">
                 <label for="email">NIM atau email</label>
-                <span class="petunjuk" id="h-email">Mahasiswa bisa memakai NIM atau email. Pengunjung luar dan staf memakai email.</span>
-                <input id="email" name="email" autocomplete="username" autocapitalize="none" aria-describedby="h-email" spellcheck="false" required data-error="e-email"
+                <span class="petunjuk" id="h-email">Mahasiswa cukup memakai NIM. Dosen, staf, dan pengunjung luar memakai email.</span>
+                <input id="email" name="email" autocomplete="username" autocapitalize="none" autocorrect="off" aria-describedby="h-email" spellcheck="false" required data-error="e-email"
                     value="<?= esc(session('email') ?? '', 'attr') ?>">
                 <span id="e-email" class="galat">Isi NIM atau email.</span>
             </div>
@@ -28,7 +27,8 @@
             </div>
             <button class="btn btn-penuh" type="submit">Masuk</button>
         </form>
-        <p class="jarak-atas">Lupa kata sandi? Hubungi admin kampus untuk mendapat kata sandi sementara.</p>
-        <p>Belum punya akun? <a href="<?= site_url('daftar') ?>">Daftar</a></p>
+        <p class="jarak-atas">Dari luar kampus? <a href="<?= site_url('daftar') ?>">Daftar di sini</a></p>
+        <p class="muted teks-kecil">Lupa atau belum tahu kata sandi? Hubungi admin kampus untuk mendapat kata sandi sementara.</p>
     </div>
+    <?= view('auth/_samping', ['mendatang' => $mendatang]) ?>
 <?php $this->endSection() ?>

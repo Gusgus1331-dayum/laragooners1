@@ -13,12 +13,10 @@
                 <li><a href="<?= site_url('kegiatan') ?>"<?= menu_aktif('kegiatan') ?>>Beranda</a></li>
                 <?php if (peran() === null): ?>
                     <li><a href="<?= site_url('kegiatan/statistik') ?>"<?= menu_aktif('kegiatan/statistik') ?>>Statistik</a></li>
-                    <li><a href="<?= site_url('login') ?>"<?= menu_aktif('login') ?>>Masuk</a></li>
-                    <li><a class="btn btn-kecil" href="<?= site_url('daftar') ?>"<?= menu_aktif('daftar') ?>>Daftar</a></li>
+                    <li><a class="btn btn-kecil" href="<?= site_url('login') ?>"<?= menu_aktif('login') ?>>Masuk</a></li>
                 <?php else: ?>
-                    <li><a href="<?= site_url('favorit') ?>"<?= menu_aktif('favorit') ?>>Favorit</a></li>
                     <li><a href="<?= site_url('kegiatan-saya') ?>"<?= menu_aktif('kegiatan-saya') ?>>Kegiatan saya</a></li>
-                    <li><a href="<?= site_url('profil') ?>"<?= menu_aktif('profil') ?>>Profil</a></li>
+                    <li class="hanya-geser"><a href="<?= site_url('profil') ?>"<?= menu_aktif('profil') ?>>Profil</a></li>
                     <li><?= view('partials/keluar') ?></li>
                 <?php endif; ?>
             </ul>

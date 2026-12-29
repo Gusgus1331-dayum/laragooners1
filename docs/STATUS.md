@@ -1,6 +1,6 @@
 # Status Kerja
 
-Diperbarui: 28 Desember 2026
+Diperbarui: 29 Desember 2026
 
 ## Selesai
 Fase 1 lengkap. v0.1 sampai v0.4 sudah ada di `main` (v0.4 digabung 28 Desember 2026 setelah "oke" jonjon).
@@ -95,14 +95,27 @@ v1.13.1 `claude/jolly-einstein-4f2yto`: foto kampus tidak buram lagi. Digabung k
 
 v1.13.2 `claude/jolly-einstein-4f2yto`: Keluar menjadi tombol berikon di semua menu, menempel di bawah menu staf, dan ada di halaman Profil pada HP. Digabung ke `main` 28 Desember 2026 setelah "oke" jonjon. Tidak perlu migrasi.
 
+v2.0 `claude/blissful-maxwell-ydxr9x`: keamanan dan penataan ulang (FR-P03, P05, P10, P17, P20, P21, P22, P24, P27, P34). Digabung ke `main` 29 Desember 2026 setelah "ok" jonjon. Perlu `composer install` dan `php spark migrate` (kolom baru `kegiatan.bersertifikat` dan `akun.alamat`), lalu `php spark db:seed MahasiswaSeeder`.
+- Akun (FR-P01, P02, P10, P22, permintaan jonjon): mahasiswa berasal dari data kampus dan masuk dengan NIM. Form daftar hanya untuk pengunjung luar. Pengajuan ubah data v1.11 dicopot. Tabel `pengajuan_data` tidak dihapus.
+- Mahasiswa tanpa email: kolom email Shield diisi NIM huruf kecil. Tampilkan email lewat `email_akun()`.
+- Keamanan: toolbar debug mati, halaman error tidak menampilkan `.env`, `.htaccess` menutup folder proyek, sesi lain keluar setelah ganti sandi, tebakan sandi di Profil dibatasi, ada header CSP. Karena CSP, skrip di dalam halaman tidak jalan; semua JavaScript harus di berkas `public/assets/`.
+- Tampilan: halaman masuk, Profil tiga bagian (Data diri, Kontak, Kata sandi), detail seperti laporan, dashboard, menu samping berkelompok, tombol Tutup, foto membesar, Favorit di Kegiatan saya.
+- Sertifikat menjadi pilihan per kegiatan. Kegiatan lama: tidak ada, kecuali yang sertifikatnya sudah pernah diterbitkan.
+- Semua tes lulus. `.htaccess` dicoba di Apache Linux. Tampilan dicek di Chromium pada 360, 768, 1280 px dan dua mode. Belum dicek di Laragon, Firefox, Safari, dan HP sungguhan.
+
 ## Sedang dikerjakan
 Tidak ada.
 
 ## Pertanyaan atau tugas untuk jonjon
+- Setelah v2.0: isi `seed.demo.password` baru di `.env`, lalu jalankan `php spark db:seed DemoUsersSeeder`. Kata sandi admin lama masih terbaca di riwayat Git.
+- Sebelum portal dipasang di internet: `CI_ENVIRONMENT = production` dan HTTPS. Email pengunjung luar belum diverifikasi.
+- Kata sandi awal semua mahasiswa sama. Yang tahu kata sandi itu bisa masuk ke akun yang belum pernah dipakai, jadi sebelum memakai data asli perlu kata sandi awal yang berbeda tiap orang.
+- Akun mahasiswa hasil daftar sendiri sebelum v2.0 tetap ada. Nonaktifkan yang tidak dikenal lewat menu Peserta.
+- Belum ada role dosen. Dosen memakai akun staf atau pengunjung luar. Kalau perlu role sendiri, tentukan dulu haknya.
 - CSV tidak bisa menyimpan warna atau lebar kolom. Kalau mau, rekap bisa dibuat juga sebagai berkas Excel (.xlsx).
 
 ## Langkah berikutnya
-- Menunggu laporan tim setelah mencoba v1.10 sampai v1.13.2. Saran: berhenti menambah fitur dan fokus tes sampai demo.
+- Menunggu laporan tim setelah mencoba v2.0. Saran: berhenti menambah fitur dan fokus tes sampai demo.
 - Tag v1.10 dan seterusnya dibuat dan didorong dari laptop jonjon, karena dari sesi cloud ditolak (403).
 
 ## Keputusan jonjon, 28 Desember 2026
@@ -120,7 +133,7 @@ Tidak ada.
 - Semua dikerjakan di branch, satu per versi. Jonjon mengecek di akhir.
 
 ## Keputusan Fase 3
-- Sertifikat format standar tanpa logo dan tanda tangan, tersedia otomatis setelah kegiatan selesai dan peserta hadir. Batal hadir mencabut sertifikat, hadir lagi memakai nomor yang sama.
+- Sertifikat format standar tanpa logo dan tanda tangan. Sejak v2.0 hanya untuk kegiatan yang memilih "Ada", dan tersedia setelah kegiatan selesai dan peserta hadir. Batal hadir mencabut sertifikat, hadir lagi memakai nomor yang sama.
 - Laporan boleh diunduh sebelum selesai dengan tanda DRAF. CSV peserta tanpa email.
 
 ## Pilihan teknis

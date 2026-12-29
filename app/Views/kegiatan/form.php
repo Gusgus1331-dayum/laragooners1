@@ -75,6 +75,15 @@ $tanggal = static fn (string $kolom): string => esc(old($kolom, isset($item[$kol
         <span id="e-umum" class="galat">Pilih siapa yang boleh mendaftar.</span>
     </div>
     <div class="field">
+        <label for="bersertifikat">Sertifikat</label>
+        <span class="petunjuk" id="h-sertifikat">Kalau ada, peserta yang ditandai hadir bisa mengunduhnya setelah acara selesai.</span>
+        <select id="bersertifikat" name="bersertifikat" aria-describedby="h-sertifikat">
+            <?php foreach (['0' => 'Tidak ada', '1' => 'Ada, untuk peserta yang hadir'] as $kunci => $label): ?>
+                <option value="<?= $kunci ?>"<?= $nilai('bersertifikat', '0') === (string) $kunci ? ' selected' : '' ?>><?= $label ?></option>
+            <?php endforeach; ?>
+        </select>
+    </div>
+    <div class="field">
         <label for="status">Status</label>
         <span class="petunjuk" id="h-status">Draft hanya terlihat oleh admin. Terbit terlihat oleh semua orang.</span>
         <select id="status" name="status" aria-describedby="h-status">

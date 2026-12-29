@@ -36,7 +36,7 @@ Nilai gelap ditulis dua kali di `portal.css` (ikut sistem dan dipaksa tombol). K
 - Portal tidak membuat gambar sendiri. Tampilkan poster lewat `gambar_kegiatan($item, $alt, kecil: true)`. Tanpa poster, helper memberi tempat kosong `.slot` berukuran 3:4.
 - Poster dan foto unggahan tidak pernah dipotong. Di daftar, poster utuh di dalam bingkai 3:4.
 - Foto profil lewat `foto_profil()`. Selalu bulat. Pemiliknya mengatur sendiri bagian yang tampil lewat dialog "Atur foto" (`input[data-potong]`), jadi foto ini boleh terpotong. Tanpa foto memakai huruf awal nama. Hanya terlihat pemilik dan admin.
-- Foto kampus memenuhi latar halaman masuk dan buat akun, jadi tepinya boleh terpotong di sana saja (permintaan jonjon, v1.13).
+- Foto kampus tampil di panel samping halaman masuk dan buat akun, di atas daftar kegiatan yang masih dibuka. Tepinya boleh terpotong di sana saja. Tidak tampil di dashboard (v2.0).
 - Foto kampus lewat `foto_kampus($alt)`. Satu berkas di `public/uploads/kampus/`, lebar maksimal 2560 px, sekitar 1 MB, supaya tajam saat memenuhi layar. Unggahannya maksimal 5 MB.
 - Di daftar, poster hanya hiasan karena judulnya sudah tertulis. Di detail wajib ada `$alt`.
 
@@ -51,7 +51,12 @@ Nilai gelap ditulis dua kali di `portal.css` (ikut sistem dan dipaksa tombol). K
 | Pencarian | `.alat` | Kategori berupa tautan yang membawa saringan lain |
 | Tombol | `.btn`, `.btn-tenang`, `.btn-bahaya`, `.btn-kecil` | Satu tombol utama per bagian. Tombol kedua memakai warna muda. Hapus, batal, dan nonaktif merah, selalu lewat dialog. Ikon dari `ikon()`, selalu dengan tulisan |
 | Status | `.badge-*` | Titik berbeda bentuk dan teks, bukan warna saja |
-| Sampul dashboard | `.sampul` | Judul di tengah, foto kampus utuh di sampingnya |
+| Panel samping masuk | `auth/_samping`, `.samping`, `.agenda` | Foto kampus dan tiga kegiatan yang masih dibuka. Di HP pindah ke bawah form |
+| Tutup | `partials/tutup`, `[data-tutup]` | Di kanan atas halaman turunan. Kembali ke halaman sebelumnya, atau ke induknya |
+| Lembar laporan | `.lembar`, `.lembar-bagian` | Judul bagian di kiri, isi di kanan. Dipakai di detail kegiatan dan Profil |
+| Lihat besar | `[data-lihat]`, `[data-galeri]` | Foto dibuka utuh di dialog. Dalam galeri ada tombol sebelumnya dan berikutnya |
+| Tab halaman | `.tablist` berisi tautan | Kegiatan saya dan Profil. Tiap tab punya alamat sendiri |
+| Tombol tema | `partials/tombol_tema` | Menulis mode tujuan, bukan mode sekarang |
 | Tabel staf | `.tabel-bungkus > table` | Kepala biru tua, baris berselang warna. Setiap `td` wajib punya `data-label`, karena di layar sempit berubah jadi baris bertumpuk |
 | Angka | `.statistik > .stat` | Rata tengah, kotak sama lebar |
 | Form | `.field`, `.galat`, `data-validasi` | Label selalu terlihat, galat menyebut cara memperbaiki |

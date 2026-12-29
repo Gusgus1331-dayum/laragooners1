@@ -1,3 +1,11 @@
+# Folder proyek di atasnya ditutup, jadi folder ini dibuka lagi. Berkas titik seperti .env tetap ditolak.
+<IfModule authz_core_module>
+	Require all granted
+	<FilesMatch "^\.">
+		Require all denied
+	</FilesMatch>
+</IfModule>
+
 # Disable directory browsing
 Options -Indexes
 

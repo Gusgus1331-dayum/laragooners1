@@ -216,8 +216,10 @@ final class PendaftaranTest extends CIUnitTestCase
         $this->kirim("kegiatan/{$id}/favorit");
         $this->seeNumRecords(1, 'favorit', ['user_id' => $this->user->id, 'kegiatan_id' => $id]);
 
-        foreach (['favorit', 'kegiatan?favorit=1'] as $url) {
-            $hasil = $this->get($url, ['favorit' => '1']);
+        // Halaman Favorit lama pindah ke tab di Kegiatan saya; alamatnya tetap mengantar ke sana.
+        $this->get('favorit')->assertRedirectTo(site_url('kegiatan-saya') . '?bagian=favorit');
+        foreach (['kegiatan-saya' => ['bagian' => 'favorit'], 'kegiatan' => ['favorit' => '1']] as $url => $saring) {
+            $hasil = $this->get($url, $saring);
             $hasil->assertSee('Kesukaanku');
             $hasil->assertDontSee('Kesukaan Orang');
         }
@@ -242,16 +244,19 @@ final class PendaftaranTest extends CIUnitTestCase
         $this->daftarkan($this->user->id, $this->buatKegiatan(['judul' => 'Tidak Jadi']), 'batal');
         $this->daftarkan($this->buatAkun('mahasiswa', 'lain@uji.test')->id, $this->buatKegiatan(['judul' => 'Milik Orang']));
 
-        $isi               = $this->get('kegiatan-saya')->response()->getBody();
-        [$datang, $lainnya] = explode('id="p-riwayat"', $isi);
+        $datang  = $this->get('kegiatan-saya')->response()->getBody();
+        $lainnya = $this->get('kegiatan-saya', ['bagian' => 'riwayat'])->response()->getBody();
+        $favorit = $this->get('kegiatan-saya', ['bagian' => 'favorit'])->response()->getBody();
 
         $this->assertStringContainsString('Nanti Ikut', $datang);
         $this->assertStringContainsString('>Terdaftar<', $datang);
+        $this->assertStringNotContainsString('Sudah Hadir', $datang);
+        $this->assertStringNotContainsString('Nanti Ikut', $lainnya);
         $this->assertStringContainsString('Sudah Hadir', $lainnya);
         $this->assertStringContainsString('>Hadir<', $lainnya);
         $this->assertStringContainsString('Tidak Jadi', $lainnya);
         $this->assertStringContainsString('>Batal<', $lainnya);
-        $this->assertStringNotContainsString('Milik Orang', $isi);
+        $this->assertStringNotContainsString('Milik Orang', $datang . $lainnya . $favorit);
     }
 
     // FR-P29, AC-P29.2

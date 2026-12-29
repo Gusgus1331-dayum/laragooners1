@@ -22,6 +22,10 @@ $bisa  = $item['status_turunan'] === 'dibuka' && ! khusus_mahasiswa($item);
                     <button type="button" class="btn btn-bahaya btn-kecil" data-dialog="batal" data-nama="<?= esc($item['judul'], 'attr') ?>"
                         data-aksi="<?= $url ?>/batal" aria-label="Batalkan <?= esc($item['judul'], 'attr') ?>">Batalkan</button>
                 <?php endif; ?>
+                <?php if (App\Models\SertifikatModel::tersedia($item)): ?>
+                    <a class="btn btn-kecil jalur-tautan" href="<?= site_url('sertifikat/' . (int) $item['pendaftaran_id']) ?>" aria-label="Unduh sertifikat <?= esc($item['judul'], 'attr') ?>"><?= ikon('piagam') ?>Unduh sertifikat</a>
+                <?php endif; ?>
+                <?php if (! $draft): ?><?= view('kegiatan/_favorit', ['item' => $item]) ?><?php endif; ?>
             </div>
         <?php else: ?>
             <div class="baris">

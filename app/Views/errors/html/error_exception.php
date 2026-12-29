@@ -159,7 +159,7 @@ $errorId = uniqid('error', true);
 
             <!-- Server -->
             <div class="content" id="server">
-                <?php foreach (['_SERVER', '_SESSION'] as $var) : ?>
+                <?php foreach (['_SESSION'] as $var) : ?>
                     <?php
                     if (empty($GLOBALS[$var]) || ! is_array($GLOBALS[$var])) {
                         continue;

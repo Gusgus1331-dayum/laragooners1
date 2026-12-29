@@ -165,7 +165,7 @@ final class SertifikatTest extends CIUnitTestCase
         $hasil->assertHeader('Content-Type', 'application/pdf; charset=UTF-8');
         $this->assertStringStartsWith('%PDF-', $hasil->response()->getBody());
 
-        $isi = $this->get('kegiatan-saya')->response()->getBody();
+        $isi = $this->get('kegiatan-saya', ['bagian' => 'riwayat'])->response()->getBody();
         $this->assertStringContainsString("sertifikat/{$id}\"", $isi);
         $this->assertStringNotContainsString("sertifikat/{$belum}\"", $isi);
     }

@@ -3,7 +3,6 @@
 namespace App\Controllers;
 
 use App\Models\KegiatanModel;
-use App\Models\PengajuanDataModel;
 use App\Models\UserModel;
 
 /**
@@ -25,7 +24,6 @@ class Mahasiswa extends KelolaAkun
             'akun'  => $model->berperan(self::ROLE, $cari)->paginate(20),
             'pager' => $model->pager,
             'cari'  => $cari,
-            'ajuan' => model(PengajuanDataModel::class)->menunggu(),
         ]);
     }
 
@@ -36,7 +34,6 @@ class Mahasiswa extends KelolaAkun
     {
         return view('akun/riwayat', [
             'user'    => $this->temukan($id, self::ROLE),
-            'ajuan'   => model(PengajuanDataModel::class)->milik($id, 'menunggu'),
             'riwayat' => array_reverse(model(KegiatanModel::class)->diikuti($id)),
         ]);
     }

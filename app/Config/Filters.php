@@ -36,6 +36,7 @@ class Filters extends BaseFilters
         'performance'   => PerformanceMetrics::class,
         'tertutup'      => \App\Filters\TertutupFilter::class,
         'role'          => \App\Filters\RoleFilter::class,
+        'headeraman'    => \App\Filters\HeaderAmanFilter::class,
     ];
 
     /**
@@ -59,7 +60,7 @@ class Filters extends BaseFilters
         'after' => [
             'pagecache',   // Web Page Caching
             'performance', // Performance Metrics
-            'toolbar',     // Debug Toolbar
+            // Debug toolbar sengaja mati: catatannya menyimpan kata sandi dan sesi semua orang.
         ],
     ];
 
@@ -81,7 +82,7 @@ class Filters extends BaseFilters
         ],
         'after' => [
             // 'honeypot',
-            // 'secureheaders',
+            'headeraman',
         ],
     ];
 

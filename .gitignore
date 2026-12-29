@@ -63,6 +63,8 @@ Vagrantfile
 /writable/backup/*
 !/writable/backup/index.html
 
+/writable/mahasiswa.csv
+
 /writable/debugbar/*
 !/writable/debugbar/index.html
 
