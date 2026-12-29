@@ -55,7 +55,7 @@ final class FotoProfilTest extends CIUnitTestCase
             $this->kirim('profil/foto', ['id' => 99])->assertSessionHas('success');
             $satu = $this->foto($id);
             $this->assertSame([$satu], $this->berkas());
-            $this->assertSame([400, 480], array_slice(getimagesize(config('Portal')->folderProfil . $satu), 0, 2));
+            $this->assertSame([800, 960], array_slice(getimagesize(config('Portal')->folderProfil . $satu), 0, 2));
 
             $this->pasang($this->gambar('dua.png', 300, 300));
             $this->kirim('profil/foto');

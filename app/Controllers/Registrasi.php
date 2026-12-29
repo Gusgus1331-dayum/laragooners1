@@ -5,6 +5,7 @@ namespace App\Controllers;
 use App\Libraries\AuditLogger;
 use App\Libraries\LoginThrottle;
 use App\Libraries\PengolahGambar;
+use App\Models\KegiatanModel;
 use App\Models\UserModel;
 use CodeIgniter\Database\Exceptions\DatabaseException;
 use Throwable;
@@ -13,7 +14,10 @@ class Registrasi extends BaseController
 {
     public function form()
     {
-        return view('auth/daftar', ['pengunjung' => $this->request->getGet('jenis') === 'pengunjung']);
+        return view('auth/daftar', [
+            'pengunjung' => $this->request->getGet('jenis') === 'pengunjung',
+            'mendatang'  => model(KegiatanModel::class)->mendatang(),
+        ]);
     }
 
     public function simpan()
@@ -68,6 +72,7 @@ class Registrasi extends BaseController
         try {
             $berkas = $adaFoto ? $pengolah->buat($foto->getTempName()) : [];
         } catch (Throwable $e) {
+            $pembatas->catat(LoginThrottle::DAFTAR, $data['email'], false);
             log_message('error', 'Foto pendaftaran gagal: ' . $e->getMessage());
 
             return $this->ulangi($data, ['Foto tidak bisa dipakai. Pilih foto lain, atau kosongkan dulu.']);

@@ -2,10 +2,13 @@
 <?php $this->section('judul') ?>Riwayat peserta<?php $this->endSection() ?>
 
 <?php $this->section('konten') ?>
+<div class="remah-baris">
 <nav aria-label="Jejak halaman"><ol class="remah">
     <li><a href="<?= site_url('mahasiswa') ?>">Peserta</a></li>
     <li aria-current="page">Riwayat</li>
 </ol></nav>
+<?= view('partials/tutup', ['ke' => site_url('mahasiswa')]) ?>
+</div>
 <h1>Riwayat: <?= esc($user->nama) ?></h1>
 <?= view('partials/pesan') ?>
 <div class="kenalan">

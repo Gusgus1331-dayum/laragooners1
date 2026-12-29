@@ -15,11 +15,12 @@ class SertifikatModel extends Model
     protected $allowedFields = ['pendaftaran_id', 'nomor', 'diterbitkan_pada', 'dicabut_pada'];
 
     /**
-     * @param array $data Kolom `status_daftar`, `hadir`, dan `tanggal_selesai`.
+     * @param array $data Kolom `bersertifikat`, `status_daftar`, `hadir`, dan `tanggal_selesai`.
      */
     public static function tersedia(array $data): bool
     {
-        return $data['status_daftar'] === 'terdaftar'
+        return (int) $data['bersertifikat'] === 1
+            && $data['status_daftar'] === 'terdaftar'
             && $data['hadir'] === '1'
             && Time::now()->toDateTimeString() >= $data['tanggal_selesai'];
     }
@@ -31,7 +32,7 @@ class SertifikatModel extends Model
     public function ambil(int $pendaftaranId, int $userId): ?array
     {
         $data = $this->db->table('pendaftaran p')
-            ->select('p.id, p.status AS status_daftar, p.hadir, k.id AS kegiatan_id, k.judul, k.tanggal_mulai, k.tanggal_selesai, a.nama')
+            ->select('p.id, p.status AS status_daftar, p.hadir, k.id AS kegiatan_id, k.bersertifikat, k.judul, k.tanggal_mulai, k.tanggal_selesai, a.nama')
             ->join('kegiatan k', 'k.id = p.kegiatan_id')
             ->join('akun a', 'a.id = p.user_id')
             ->where(['p.id' => $pendaftaranId, 'p.user_id' => $userId])

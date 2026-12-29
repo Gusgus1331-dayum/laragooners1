@@ -1,13 +1,12 @@
 <?php $this->extend('layouts/publik') ?>
 <?php $this->section('judul') ?>Buat akun<?php $this->endSection() ?>
 
-<?php $this->section('kelas') ?>wadah halaman auth<?php $this->endSection() ?>
+<?php $this->section('kelas') ?>wadah halaman masuk<?php $this->endSection() ?>
 
 <?php $this->section('konten') ?>
     <?php $isian = session('isian') ?? []; ?>
-    <?= foto_kampus() ?>
-    <div class="auth-isi">
-        <h1>Buat akun</h1>
+    <div class="masuk-form">
+        <div class="baris-sebar"><h1>Buat akun</h1><?= view('partials/tutup', ['ke' => site_url('kegiatan')]) ?></div>
         <?= view('partials/pesan') ?>
         <nav class="pilih-jenis" aria-label="Jenis akun">
             <a href="<?= site_url('daftar') ?>"<?= $pengunjung ? '' : ' aria-current="true"' ?>>Mahasiswa</a>
@@ -79,4 +78,5 @@
         </form>
         <p class="jarak-atas">Sudah punya akun? <a href="<?= site_url('login') ?>">Masuk</a></p>
     </div>
+    <?= view('auth/_samping', ['mendatang' => $mendatang]) ?>
 <?php $this->endSection() ?>

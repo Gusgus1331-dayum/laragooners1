@@ -58,12 +58,12 @@ final class KelolaAkunTest extends CIUnitTestCase
 
             $this->assertTrue($this->cobaMasuk("baru-{$role}@uji.test", $sandi));
             $this->assertSame($role, peran());
-            $this->get('dashboard')->assertRedirectTo(site_url('profil'));
-            $this->get('kegiatan')->assertRedirectTo(site_url('profil'));
-            $this->get('profil')->assertSee('Ganti kata sandi dulu');
+            $this->get('dashboard')->assertRedirectTo(site_url('profil/keamanan'));
+            $this->get('kegiatan')->assertRedirectTo(site_url('profil/keamanan'));
+            $this->get('profil/keamanan')->assertSee('Ganti kata sandi dulu');
 
             $this->kirim('profil/password', ['lama' => $sandi, 'password' => $sandi, 'konfirmasi' => $sandi])->assertSessionHas('errors');
-            $this->get('dashboard')->assertRedirectTo(site_url('profil'));
+            $this->get('dashboard')->assertRedirectTo(site_url('profil/keamanan'));
 
             $this->kirim('profil/password', ['lama' => $sandi, 'password' => 'SandiBaru77', 'konfirmasi' => 'SandiBaru77'])->assertSessionHas('success');
             $this->get('dashboard')->assertOK();
@@ -130,7 +130,7 @@ final class KelolaAkunTest extends CIUnitTestCase
 
         $this->assertFalse($this->cobaMasuk('mahasiswa@uji.test', 'Rahasia123'));
         $this->assertTrue($this->cobaMasuk('mahasiswa@uji.test', $sandi));
-        $this->get('kegiatan-saya')->assertRedirectTo(site_url('profil'));
+        $this->get('kegiatan-saya')->assertRedirectTo(site_url('profil/keamanan'));
     }
 
     public function testAdminTidakBisaMenyentuhStafLewatRuteMahasiswa(): void

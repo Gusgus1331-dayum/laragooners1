@@ -7,7 +7,7 @@ use App\Libraries\PengolahGambar;
 use Throwable;
 
 /**
- * Satu foto kampus untuk dashboard, halaman masuk, dan halaman buat akun.
+ * Satu foto kampus untuk halaman masuk dan halaman buat akun.
  */
 class FotoKampus extends BaseController
 {
@@ -40,7 +40,7 @@ class FotoKampus extends BaseController
         $pengolah->hapus($lama);
         AuditLogger::catat('ganti foto kampus');
 
-        return redirect()->to(site_url('dashboard'))->with('success', 'Foto kampus sudah diganti.');
+        return redirect()->to(site_url('foto-kampus'))->with('success', 'Foto kampus sudah diganti.');
     }
 
     public function hapus()
@@ -48,6 +48,6 @@ class FotoKampus extends BaseController
         PengolahGambar::kampus()->hapus(berkas_foto_kampus());
         AuditLogger::catat('hapus foto kampus');
 
-        return redirect()->to(site_url('dashboard'))->with('success', 'Foto kampus sudah dihapus.');
+        return redirect()->to(site_url('foto-kampus'))->with('success', 'Foto kampus sudah dihapus.');
     }
 }

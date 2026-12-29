@@ -1,6 +1,14 @@
 <?php // Pengajuan ubah nama, NIM, dan prodi. Isian yang gagal terkirim ditampilkan lagi. ?>
+<?php $this->extend('layouts/publik') ?>
+<?php $this->section('judul') ?>Ubah data<?php $this->endSection() ?>
+
+<?php $this->section('konten') ?>
+<?= view('akun/_kepala', ['user' => $user]) ?>
+<?php $siswa = peran() === 'mahasiswa'; ?>
 <?php $isian = (session('isian') ?? []) + ['nama' => $user->nama, 'nim' => $user->nim, 'prodi' => $user->prodi, 'alasan' => '']; ?>
-<h2 class="jarak-atas-besar"><?= $siswa ? 'Ubah nama, NIM, atau prodi' : 'Ubah nama' ?></h2>
+<div class="lembar"><section class="lembar-bagian" aria-labelledby="j-ubah">
+<h2 id="j-ubah"><?= $siswa ? 'Ubah nama, NIM, atau prodi' : 'Ubah nama' ?></h2>
+<div>
 <?php if ($ajuan !== null && $ajuan['status'] === 'menunggu'): ?>
     <p>Pengajuanmu sedang menunggu admin.</p>
     <dl class="fakta">
@@ -54,3 +62,6 @@
         <button class="btn" type="submit">Ajukan ke admin</button>
     </form>
 <?php endif; ?>
+</div>
+</section></div>
+<?php $this->endSection() ?>

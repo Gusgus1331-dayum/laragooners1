@@ -26,11 +26,11 @@
     <div class="kosong jarak-atas-besar"><h2>Belum ada foto</h2><p>Foto acara akan muncul di sini.</p></div>
 <?php else: ?>
     <h2 class="jarak-atas-besar"><?= count($foto) ?> foto</h2>
-    <ul class="galeri">
+    <ul class="galeri" data-galeri>
         <?php foreach ($foto as $nomor => $satu): ?>
             <?php $url = site_url('dokumentasi/' . (int) $satu['id']); $teks = $satu['keterangan'] ?: 'Foto ' . ($nomor + 1); ?>
             <li>
-                <a href="<?= $url ?>/full"><img src="<?= $url ?>/thumb" alt="<?= esc($teks, 'attr') ?>, lihat ukuran penuh" width="400" height="300" loading="lazy"></a>
+                <a href="<?= $url ?>/full" data-lihat="<?= esc($teks, 'attr') ?>"><img src="<?= $url ?>/thumb" alt="<?= esc($teks, 'attr') ?>, lihat ukuran penuh" width="400" height="300" loading="lazy"></a>
                 <?php if ($satu['keterangan']): ?><p class="teks-kecil"><?= esc($satu['keterangan']) ?></p><?php endif; ?>
                 <?php if (boleh_kelola()): ?>
                     <button type="button" class="btn btn-bahaya btn-kecil" data-dialog="hapus" data-nama="Foto <?= $nomor + 1 ?>"

@@ -88,6 +88,7 @@ trait BuatKegiatan
             'batas_daftar'    => '2027-02-08T23:59',
             'status'          => 'terbit',
             'untuk_umum'      => '0',
+            'bersertifikat'   => '1',
         ];
     }
 
@@ -104,10 +105,10 @@ trait BuatKegiatan
     }
 
     /**
-     * Kegiatan yang selesai satu jam lalu.
+     * Kegiatan bersertifikat yang selesai satu jam lalu.
      */
     protected function buatKegiatanSelesai(array $ganti = []): int
     {
-        return $this->buatKegiatan($ganti + ['batas_daftar' => $this->jam(-9), 'tanggal_mulai' => $this->jam(-8), 'tanggal_selesai' => $this->jam(-1)]);
+        return $this->buatKegiatan($ganti + ['bersertifikat' => 1, 'batas_daftar' => $this->jam(-9), 'tanggal_mulai' => $this->jam(-8), 'tanggal_selesai' => $this->jam(-1)]);
     }
 }

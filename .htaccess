@@ -1,0 +1,7 @@
+# Folder proyek tidak boleh dibuka lewat browser, karena di sini ada .env dan .git. Yang boleh hanya folder public.
+<IfModule authz_core_module>
+	Require all denied
+</IfModule>
+<IfModule !authz_core_module>
+	Deny from all
+</IfModule>

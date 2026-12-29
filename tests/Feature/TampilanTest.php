@@ -101,9 +101,9 @@ final class TampilanTest extends CIUnitTestCase
     {
         $this->assertStringNotContainsString('foto-kampus', $this->get('login')->response()->getBody());
         $this->actingAs($this->buatAkun('admin'));
-        $this->get('dashboard')->assertSee('Tambah foto kampus');
+        $this->get('foto-kampus')->assertOK();
 
-        $this->unggahFoto($this->gambar('satu.jpg', 3000, 1500))->assertRedirectTo(site_url('dashboard'));
+        $this->unggahFoto($this->gambar('satu.jpg', 3000, 1500))->assertRedirectTo(site_url('foto-kampus'));
         $satu = berkas_foto_kampus();
         $this->assertSame([2560, 1280], array_slice(getimagesize(config('Portal')->folderKampus . $satu[0]), 0, 2));
 
@@ -115,7 +115,8 @@ final class TampilanTest extends CIUnitTestCase
         file_put_contents($this->sementara . '/palsu.jpg', '<?php echo 1;');
         $this->unggahFoto($this->sementara . '/palsu.jpg')->assertSessionHas('errors');
         $this->assertSame($dua, berkas_foto_kampus());
-        $this->assertStringContainsString($dua[0], $this->get('dashboard')->response()->getBody());
+        $this->assertStringContainsString($dua[0], $this->get('foto-kampus')->response()->getBody());
+        $this->assertStringNotContainsString($dua[0], $this->get('dashboard')->response()->getBody());
 
         $this->kirim('foto-kampus/hapus');
         $this->assertSame([], berkas_foto_kampus());
@@ -131,7 +132,7 @@ final class TampilanTest extends CIUnitTestCase
         $berkas = $this->gambar('pas.jpg', 100, 100);
         file_put_contents($berkas, str_repeat('x', $maks * 1024 * 1024 - filesize($berkas)), FILE_APPEND);
         clearstatcache();
-        $this->unggahFoto($berkas)->assertRedirectTo(site_url('dashboard'));
+        $this->unggahFoto($berkas)->assertRedirectTo(site_url('foto-kampus'));
         $ada = berkas_foto_kampus();
         $this->assertCount(1, $ada);
 

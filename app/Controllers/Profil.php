@@ -3,20 +3,33 @@
 namespace App\Controllers;
 
 use App\Libraries\AuditLogger;
+use App\Libraries\LoginThrottle;
 use App\Models\PengajuanDataModel;
 use App\Models\UserModel;
+use SensitiveParameter;
 
 class Profil extends BaseController
 {
-    private const TELEPON = 'permit_empty|regex_match[/\A\+?[0-9]{8,15}\z/]';
+    private const KEAMANAN = 'profil/keamanan';
+    private const TUNGGU   = 'Kalau sudah beberapa kali gagal, tunggu sebentar lalu coba lagi.';
+    private const TELEPON  = 'permit_empty|regex_match[/\A\+?[0-9]{8,15}\z/]';
 
     public function index()
     {
         return view('akun/profil', [
-            'user'       => auth()->user(),
-            'wajibGanti' => auth()->user()->requiresPasswordReset(),
-            'ajuan'      => adalah_peserta() ? model(PengajuanDataModel::class)->milik(auth()->id()) : null,
+            'user'  => auth()->user(),
+            'ajuan' => adalah_peserta() ? model(PengajuanDataModel::class)->milik(auth()->id()) : null,
         ]);
+    }
+
+    public function ubahData()
+    {
+        return view('akun/ubah_data', ['user' => auth()->user(), 'ajuan' => model(PengajuanDataModel::class)->milik(auth()->id())]);
+    }
+
+    public function keamanan()
+    {
+        return view('akun/keamanan', ['user' => auth()->user(), 'wajibGanti' => auth()->user()->requiresPasswordReset()]);
     }
 
     public function simpan()
@@ -65,12 +78,12 @@ class Profil extends BaseController
         $user = auth()->user();
 
         // Kata sandi diperiksa dulu, supaya email yang sudah terdaftar tidak bisa ditebak dari sini.
-        if (! service('passwords')->verify($data['sandi'], (string) $user->getPasswordHash())) {
-            return $this->kembali('errors', ['Kata sandi salah. Email belum diganti.']);
+        if (! $this->sandiCocok($data['sandi'])) {
+            return $this->kembali('errors', ['Kata sandi salah. Email belum diganti. ' . self::TUNGGU], self::KEAMANAN);
         }
 
         if (! $this->validateData($data, ['email' => UserModel::ATURAN_EMAIL], ['email' => UserModel::PESAN_EMAIL])) {
-            return $this->kembali('errors', $this->validator->getErrors());
+            return $this->kembali('errors', $this->validator->getErrors(), self::KEAMANAN);
         }
 
         $user->email = $data['email'];
@@ -78,7 +91,7 @@ class Profil extends BaseController
         session()->regenerate(true);
         AuditLogger::catat('ganti email');
 
-        return $this->kembali('success', 'Email sudah diganti. Pakai email baru waktu masuk berikutnya.');
+        return $this->kembali('success', 'Email sudah diganti. Pakai email baru waktu masuk berikutnya.', self::KEAMANAN);
     }
 
     public function password()
@@ -99,24 +112,46 @@ class Profil extends BaseController
         ]);
 
         if (! $sah) {
-            return $this->kembali('errors', $this->validator->getErrors());
+            return $this->kembali('errors', $this->validator->getErrors(), self::KEAMANAN);
         }
 
         $user = auth()->user();
 
-        if (! service('passwords')->verify($data['lama'], (string) $user->getPasswordHash())) {
-            return $this->kembali('errors', ['Kata sandi lama salah.']);
+        if (! $this->sandiCocok($data['lama'])) {
+            return $this->kembali('errors', ['Kata sandi lama salah. ' . self::TUNGGU], self::KEAMANAN);
         }
 
         model(UserModel::class)->gantiSandi($user, $data['password'], false);
+        session()->remove('sidik_sandi');
         session()->regenerate(true);
         AuditLogger::catat('ganti kata sandi');
 
-        return $this->kembali('success', 'Kata sandi sudah diganti.');
+        return $this->kembali('success', 'Kata sandi sudah diganti. Perangkat lain yang masih masuk ikut dikeluarkan.', self::KEAMANAN);
     }
 
-    private function kembali(string $jenis, $pesan)
+    /**
+     * Memakai pembatas yang sama dengan halaman masuk, supaya sesi yang tertinggal tidak bisa dipakai menebak kata sandi.
+     */
+    private function sandiCocok(#[SensitiveParameter] string $sandi): bool
     {
-        return redirect()->to(site_url('profil'))->with($jenis, $pesan);
+        $user     = auth()->user();
+        $pembatas = new LoginThrottle();
+
+        if ($pembatas->loginDitolak((string) $user->email, $this->request->getIPAddress())) {
+            return false;
+        }
+
+        $cocok = service('passwords')->verify($sandi, (string) $user->getPasswordHash());
+
+        if (! $cocok) {
+            $pembatas->catat(LoginThrottle::LOGIN, (string) $user->email, false, (int) $user->id);
+        }
+
+        return $cocok;
+    }
+
+    private function kembali(string $jenis, $pesan, string $halaman = 'profil')
+    {
+        return redirect()->to(site_url($halaman))->with($jenis, $pesan);
     }
 }

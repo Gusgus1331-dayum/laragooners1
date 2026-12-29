@@ -4,6 +4,7 @@ namespace App\Controllers;
 
 use App\Libraries\AuditLogger;
 use App\Libraries\LoginThrottle;
+use App\Models\KegiatanModel;
 use App\Models\UserModel;
 use CodeIgniter\Shield\Authentication\Authenticators\Session;
 
@@ -13,7 +14,7 @@ class Auth extends BaseController
 
     public function login()
     {
-        return view('auth/login');
+        return view('auth/login', ['mendatang' => model(KegiatanModel::class)->mendatang()]);
     }
 
     public function proses()

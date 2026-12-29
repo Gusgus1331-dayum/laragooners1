@@ -1,21 +1,23 @@
 /* portal.js | JS minimal. Semua halaman tetap terbaca tanpa skrip,
-   skrip hanya menambah: drawer menu, toggle favorit, tab, dialog hapus, galat form. */
+   skrip hanya menambah: menu geser, tombol Tutup, foto besar, lihat kata sandi, dialog hapus, galat form. */
 (() => {
   'use strict';
+  const SILANG = '<svg class="ikon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>';
 
-  /* 0. Tema terang/gelap. Awal: pilihan tersimpan, atau pengaturan sistem. Tombol: [data-tema] dengan aria-pressed. */
+  /* 0. Tema terang/gelap. Awal: pilihan tersimpan, atau pengaturan sistem. Tulisan dan ikon tombolnya diatur CSS.
+     Kliknya dibaca dari dokumen, supaya tombol di salinan menu HP ikut jalan. */
   const akar = document.documentElement;
   const mqGelap = matchMedia('(prefers-color-scheme: dark)');
-  const gelap = () => (akar.dataset.theme || (mqGelap.matches ? 'dark' : 'light')) === 'dark';
-  const sinkron = () => document.querySelectorAll('[data-tema]').forEach(b => b.setAttribute('aria-pressed', String(gelap())));
-  document.querySelectorAll('[data-tema]').forEach(b => b.addEventListener('click', () => {
-    const baru = gelap() ? 'light' : 'dark';
-    akar.dataset.theme = baru;
-    try { localStorage.setItem('portal-tema', baru); } catch (_) {}
-    sinkron();
-  }));
-  mqGelap.addEventListener('change', sinkron);
-  sinkron();
+  const sistem = () => mqGelap.matches ? 'dark' : 'light';
+  const pasang = tema => { tema ? akar.dataset.theme = tema : delete akar.dataset.theme; };
+  document.addEventListener('click', e => {
+    if (!e.target.closest('[data-tema]')) return;
+    const baru = (akar.dataset.theme || sistem()) === 'dark' ? 'light' : 'dark';
+    const simpan = baru === sistem() ? null : baru;      // sama dengan sistem berarti kembali mengikuti sistem
+    pasang(simpan);
+    try { simpan ? localStorage.setItem('portal-tema', simpan) : localStorage.removeItem('portal-tema'); } catch (_) {}
+  });
+  addEventListener('storage', e => { if (e.key === 'portal-tema') pasang(e.newValue); });   // tab lain ikut berubah
 
   /* 1. Drawer menu HP. Isi dikloning dari <nav data-nav>. Memakai <dialog> modal. */
   const navSumber = document.querySelector('[data-nav]');
@@ -25,7 +27,7 @@
     dlg.className = 'drawer';
     dlg.setAttribute('aria-label', 'Menu utama');
     dlg.innerHTML = '<div class="drawer-sheet"><button type="button" class="hamburger drawer-tutup" aria-label="Tutup menu" autofocus>' +
-      '<svg class="ikon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>';
+      SILANG + '</button></div>';
     const sheet = dlg.firstElementChild;
     const salinan = navSumber.cloneNode(true);
     salinan.removeAttribute('data-nav');
@@ -48,39 +50,76 @@
     matchMedia('(min-width: 900px)').addEventListener('change', e => { if (e.matches && dlg.open) tutup(); });
   }
 
-  /* 2. Toggle favorit (aria-pressed). Di aplikasi nyata ini mengirim POST lalu mengubah state. */
+  /* 2. Tombol Tutup. Kembali lewat riwayat jika halaman sebelumnya bukan anak halaman ini, supaya tidak berputar-putar. */
+  document.querySelectorAll('[data-tutup]').forEach(a => a.addEventListener('click', e => {
+    const dari = document.referrer && new URL(document.referrer);
+    const masuk = dari && /\/(login|daftar)$/.test(dari.pathname);
+    if (!dari || masuk || dari.origin !== location.origin || history.length < 2 || e.ctrlKey || e.metaKey || e.shiftKey) return;
+    if (dari.pathname.startsWith(location.pathname) || dari.pathname.startsWith(new URL(a.href).pathname + '/')) return;
+    e.preventDefault();
+    history.back();
+  }));
+
+  /* 3. Lihat foto besar: a[data-lihat] membuka dialog. Foto di dalam [data-galeri] bisa digeser. Tanpa skrip, tautannya membuka foto. */
+  let lihat;
+  const buatLihat = () => {
+    const d = document.createElement('dialog');
+    d.className = 'lihat';
+    d.setAttribute('aria-label', 'Foto ukuran besar');
+    d.innerHTML = '<div class="lihat-atas"><p aria-live="polite"></p><button type="button" class="btn btn-kecil" data-arah="0" autofocus>' + SILANG + 'Tutup</button></div>' +
+      '<img alt=""><div class="lihat-bawah"><button type="button" class="btn btn-kecil" data-arah="-1">Sebelumnya</button><button type="button" class="btn btn-kecil" data-arah="1">Berikutnya</button></div>';
+    document.body.append(d);
+    let isi = [], ke = 0;
+    const tampil = () => {
+      const teks = isi[ke].dataset.lihat;
+      const img = d.querySelector('img');
+      img.src = isi[ke].href;
+      img.alt = teks;
+      d.querySelector('p').textContent = isi.length > 1 ? `${teks} (${ke + 1} dari ${isi.length})` : teks;
+    };
+    const pindah = n => { ke = (ke + n + isi.length) % isi.length; tampil(); };
+    d.addEventListener('click', e => {
+      const arah = e.target.closest('[data-arah]')?.dataset.arah;
+      if (arah === '0' || (!arah && e.target.tagName !== 'IMG')) d.close();
+      else if (arah) pindah(+arah);
+    });
+    d.addEventListener('keydown', e => {
+      const n = { ArrowLeft: -1, ArrowRight: 1 }[e.key];
+      if (n && isi.length > 1) pindah(n);
+    });
+    return a => {
+      isi = [...(a.closest('[data-galeri]')?.querySelectorAll('a[data-lihat]') ?? [a])];
+      ke = isi.indexOf(a);
+      d.querySelector('.lihat-bawah').hidden = isi.length < 2;
+      tampil();
+      d.showModal();
+    };
+  };
   document.addEventListener('click', e => {
-    const f = e.target.closest('.fav');
-    if (!f || f.form) return; // Di dalam form, server yang mengubah keadaannya.
-    const on = f.getAttribute('aria-pressed') !== 'true';
-    f.setAttribute('aria-pressed', String(on));
-    const t = f.querySelector('[data-teks]');
-    if (t) t.textContent = on ? 'Tersimpan' : 'Simpan';
+    const a = e.target.closest('a[data-lihat]');
+    if (!a || e.ctrlKey || e.metaKey || e.shiftKey) return;
+    e.preventDefault();
+    lihat ??= buatLihat();
+    lihat(a);
   });
 
-  /* 3. Tab. Pilihan mengikuti fokus, panah kiri/kanan, Home/End. */
-  document.querySelectorAll('[data-tabs]').forEach(grup => {
-    const tabs = [...grup.querySelectorAll('[role="tab"]')];
-    const panel = t => document.getElementById(t.dataset.panel);
-    const pilih = (tab, fokus) => {
-      tabs.forEach(t => {
-        const aktif = t === tab;
-        t.setAttribute('aria-selected', String(aktif));
-        t.tabIndex = aktif ? 0 : -1;
-        const p = panel(t);
-        if (p) { p.hidden = !aktif; }
-      });
-      if (fokus) tab.focus();
+  /* Tombol lihat kata sandi. Disembunyikan lagi sebelum dikirim. */
+  document.querySelectorAll('input[type="password"]').forEach(input => {
+    const kotak = document.createElement('div');
+    kotak.className = 'sandi';
+    input.before(kotak);
+    kotak.append(input);
+    const tombol = document.createElement('button');
+    tombol.type = 'button';
+    const atur = buka => {
+      input.type = buka ? 'text' : 'password';
+      tombol.textContent = buka ? 'Tutupi' : 'Lihat';
+      tombol.setAttribute('aria-label', buka ? 'Tutupi kata sandi' : 'Lihat kata sandi');
     };
-    tabs.forEach((t, i) => {
-      t.addEventListener('click', () => pilih(t));
-      t.addEventListener('keydown', e => {
-        const k = { ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: tabs.length - 1 }[e.key];
-        if (k === undefined) return;
-        e.preventDefault();
-        pilih(tabs[(k + tabs.length) % tabs.length], true);
-      });
-    });
+    atur(false);
+    tombol.addEventListener('click', () => atur(input.type === 'password'));
+    input.form.addEventListener('submit', () => atur(false));
+    kotak.append(tombol);
   });
 
   /* 4. Dialog konfirmasi hapus: tombol [data-dialog="id"] membuka dialog modal. */
@@ -141,7 +180,10 @@
         x = img.naturalWidth / 2;
         y = img.naturalHeight / 2;
         gambar();
-      }, teruskan);                                     // bukan gambar: server dan pemeriksaan biasa yang menolak
+      }, () => {                                        // bukan gambar: server yang menolak dan memberi tahu
+        teruskan();
+        if ('kirim' in input.dataset && input.checkValidity()) input.form.requestSubmit();
+      });
     });
     bidang.addEventListener('pointerdown', e => { if (e.button === 0) { bidang.setPointerCapture(e.pointerId); awal = [e.clientX, e.clientY]; } });
     bidang.addEventListener('pointermove', e => {

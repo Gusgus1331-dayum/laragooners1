@@ -6,6 +6,7 @@ use CodeIgniter\Shield\Entities\User;
 use CodeIgniter\Shield\Models\RememberModel;
 use CodeIgniter\Shield\Models\UserModel as ShieldUserModel;
 use Throwable;
+use SensitiveParameter;
 
 class UserModel extends ShieldUserModel
 {
@@ -86,7 +87,7 @@ class UserModel extends ShieldUserModel
     /**
      * Membuat akun staf dengan kata sandi dari superadmin, yang wajib diganti saat pertama masuk (AP-04).
      */
-    public function buatStaf(string $nama, string $email, string $sandi, string $role): User
+    public function buatStaf(string $nama, string $email, #[SensitiveParameter] string $sandi, string $role): User
     {
         $user = $this->buatAkun(['nama' => $nama, 'email' => $email, 'password' => $sandi], $role);
         $user->forcePasswordReset();
@@ -105,7 +106,7 @@ class UserModel extends ShieldUserModel
     /**
      * Mengganti kata sandi dan mencabut semua token "ingat saya" akun itu.
      */
-    public function gantiSandi(User $user, string $sandi, bool $sementara): void
+    public function gantiSandi(User $user, #[SensitiveParameter] string $sandi, bool $sementara): void
     {
         $this->db->transException(true)->transStart();
 

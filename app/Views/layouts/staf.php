@@ -14,18 +14,21 @@
 <aside class="sidebar" aria-label="Navigasi staf">
     <a class="merek" href="<?= beranda() ?>"><?= view('partials/merek') ?></a>
     <nav aria-label="Menu staf" data-nav>
-        <ul>
-            <?php foreach (menu_staf() as $path => $label): ?>
-                <li><a href="<?= site_url($path) ?>"<?= menu_aktif($path) ?>><?= $label ?></a></li>
-            <?php endforeach; ?>
-        </ul>
+        <?php foreach (menu_staf() as $kelompok => $menu): ?>
+            <?php if ($kelompok !== ''): ?><p class="menu-judul" id="menu-<?= url_title($kelompok, '-', true) ?>"><?= $kelompok ?></p><?php endif; ?>
+            <ul<?= $kelompok === '' ? '' : ' aria-labelledby="menu-' . url_title($kelompok, '-', true) . '"' ?>>
+                <?php foreach ($menu as $path => [$label, $ikon]): ?>
+                    <li><a href="<?= site_url($path) ?>"<?= menu_aktif($path) ?>><?= ikon($ikon) ?><?= $label ?></a></li>
+                <?php endforeach; ?>
+            </ul>
+        <?php endforeach; ?>
         <?php $aku = auth()->user(); ?>
         <div class="sidebar-akun">
-            <p class="sidebar-judul orang"><?= foto_profil($aku->id, $aku->nama, $aku->foto) ?><span><?= esc($aku->nama) ?> (<?= esc(peran()) ?>)</span></p>
+            <a class="orang" href="<?= site_url('profil') ?>"<?= menu_aktif('profil') ?>><?= foto_profil($aku->id, $aku->nama, $aku->foto) ?><span><?= esc($aku->nama) ?><small><?= esc(ucfirst(peran())) ?>, lihat profil</small></span></a>
+            <?= view('partials/tombol_tema', ['teks' => true]) ?>
             <?= view('partials/keluar') ?>
         </div>
     </nav>
-    <?= view('partials/tombol_tema', ['teks' => true]) ?>
 </aside>
 <main id="isi" class="konten-staf"><div class="isi">
 <?= $this->renderSection('konten') ?>

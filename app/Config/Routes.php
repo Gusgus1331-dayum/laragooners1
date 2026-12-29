@@ -26,6 +26,8 @@ $routes->post('logout', 'Auth::logout', $login);
 $routes->get('dashboard', 'Dashboard::index', $login);
 $routes->get('profil', 'Profil::index', $login);
 $routes->post('profil', 'Profil::simpan', $login);
+$routes->get('profil/ubah-data', 'Profil::ubahData', $siswa);
+$routes->get('profil/keamanan', 'Profil::keamanan', $login);
 $routes->post('profil/password', 'Profil::password', $login);
 $routes->post('profil/foto', 'FotoProfil::simpan', $login);
 $routes->post('profil/foto/hapus', 'FotoProfil::hapus', $login);

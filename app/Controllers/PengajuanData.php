@@ -82,6 +82,6 @@ class PengajuanData extends BaseController
 
     private function keProfil()
     {
-        return redirect()->to(site_url('profil'));
+        return redirect()->to(site_url('profil/ubah-data'));
     }
 }
