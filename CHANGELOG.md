@@ -8,8 +8,11 @@ Yang perlu dilakukan tim setelah `git pull`:
 1. Cadangkan database.
 2. Jalankan `composer install`, lalu `php spark migrate`.
 3. Tambahkan `seed.mahasiswa.password = "..."` di `.env` (minimal 8 karakter, huruf dan angka), lalu jalankan `php spark db:seed MahasiswaSeeder`.
-4. Hapus semua berkas `.json` di `writable/debugbar/`. Isinya bisa memuat kata sandi yang pernah diketik.
-5. Tekan Ctrl+F5 sekali di browser.
+4. Ganti nilai `seed.demo.password` di `.env`, lalu jalankan `php spark db:seed DemoUsersSeeder`. Kata sandi admin yang lama masih terbaca di riwayat Git.
+5. Hapus semua berkas `.json` di `writable/debugbar/`. Isinya bisa memuat kata sandi yang pernah diketik.
+6. Tekan Ctrl+F5 sekali di browser.
+
+Nama, NIM, dan prodi mahasiswa bisa dilihat admin dan superadmin di menu Akun, lalu Peserta. Kata sandi awal semua mahasiswa sama, jadi pakai data contoh dulu, jangan data asli.
 
 ### Ditambah
 - Akun mahasiswa dari data kampus, dengan 30 data contoh. Mahasiswa masuk dengan NIM dan kata sandi awal, lalu wajib menggantinya sekali.
