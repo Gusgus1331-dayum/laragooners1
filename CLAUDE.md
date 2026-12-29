@@ -43,7 +43,7 @@ Tampilan v1.5. Aturannya `docs/desain/desain.md`. Jangan merancang ulang. Palet,
 
 - Latar halaman tetap abu. Tombol utama biru dan selalu berisi penuh. Tiap kategori punya warna sendiri (`warna_kategori()`), dipakai di blok tanggal, tabel, kegiatan utama, dan panel pendaftaran. Hijau dan jingga hanya untuk kotak Statistik. Hijau, kuning, dan merah status hanya untuk pesan dan lencana.
 - Jangan membuat gambar atau poster lewat kode (keputusan jonjon). Kegiatan tanpa poster menampilkan tempat kosong 3:4. Poster dan foto unggahan tidak pernah dipotong.
-- Foto kampus diunggah admin lewat `/foto-kampus`, tampil di dashboard, halaman masuk, dan halaman buat akun.
+- Foto kampus diunggah admin lewat `/foto-kampus`, tampil di halaman masuk dan halaman buat akun, tidak di dashboard.
 - Selalu pakai token, bukan hex langsung. Judul memakai Funnel Display, isi memakai Funnel Sans, keduanya file lokal.
 - Mahasiswa: menu atas dan daftar kegiatan per bulan. Staf: sidebar kiri dan tabel.
 - Wajib benar di 360, 768, dan 1280 px, pada mode terang dan gelap.
