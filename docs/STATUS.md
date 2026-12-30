@@ -1,6 +1,6 @@
 # Status Kerja
 
-Diperbarui: 29 Desember 2026
+Diperbarui: 30 Desember 2026
 
 ## Selesai
 Fase 1 lengkap. v0.1 sampai v0.4 sudah ada di `main` (v0.4 digabung 28 Desember 2026 setelah "oke" jonjon).
@@ -104,7 +104,7 @@ v2.0 `claude/blissful-maxwell-ydxr9x`: keamanan dan penataan ulang (FR-P03, P05,
 - Semua tes lulus. `.htaccess` dicoba di Apache Linux. Tampilan dicek di Chromium pada 360, 768, 1280 px dan dua mode. Belum dicek di Laragon, Firefox, Safari, dan HP sungguhan.
 
 ## Sedang dikerjakan
-Tidak ada.
+Branch `alat/graphify`: peta proyek graphify untuk membantu Claude mencari kode. Fitur portal tidak berubah, tidak perlu migrasi. Menunggu "oke" jonjon.
 
 ## Pertanyaan atau tugas untuk jonjon
 - Setelah v2.0: isi `seed.demo.password` baru di `.env`, lalu jalankan `php spark db:seed DemoUsersSeeder`. Kata sandi admin lama masih terbaca di riwayat Git.
