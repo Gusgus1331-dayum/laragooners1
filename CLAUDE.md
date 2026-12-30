@@ -109,11 +109,11 @@ Jika sebuah skill tidak terpasang, lanjut tanpa skill itu dan beri tahu jonjon.
 
 ## graphify
 
-This project has a knowledge graph at graphify-out/ with god nodes, community structure, and cross-file relationships.
+Peta proyek ada di `graphify-out/graph.json`. Pakai hanya kalau lebih hemat daripada mencari biasa.
 
-Rules:
-- When graphify-out/graph.json exists, run `graphify query "<question>"` before your first grep, search or source-file read for a codebase question, and put this rule in every subagent prompt that explores code. Read raw files only for lines the graph or an earlier read already located. Use `graphify path "<A>" "<B>"` for relationships and `graphify explain "<concept>"` for focused concepts. When the answer is under a Markdown heading, `graphify section "<heading>"` prints that section's text, so the .md need not be opened. These return a scoped subgraph, usually much smaller than GRAPH_REPORT.md or raw grep output.
-- If graphify-out/wiki/index.md exists, use it for broad navigation instead of raw source browsing.
-- Read graphify-out/GRAPH_REPORT.md only for broad architecture review or when query/path/explain do not surface enough context.
-- After modifying code, run `graphify update .` to keep the graph current (AST-only, no API cost).
-- A committed graphify-out/graph.json is rewritten whole on every build, so a large diff to it in a pull request is expected. Do not flag it as churn or suggest skipping the graph rebuild or its hooks.
+- **Pakai** sebelum mengubah logika yang dipakai di banyak tempat (login, hak akses, kuota, sertifikat, model): `graphify affected "Nama"` atau `graphify explain "Nama"`. Untuk hubungan dua bagian: `graphify path "A" "B"`.
+- **Jangan pakai** untuk tampilan (view, CSS, JavaScript), teks, atau file yang sudah diketahui. Langsung cari dan buka filenya. CSS tidak ada di peta, dan hubungan controller ke view tidak tercatat.
+- `graphify query` hanya untuk pertanyaan luas, dengan `--budget 600`. Jangan membaca `graph.json` atau `GRAPH_REPORT.md` utuh.
+- Peta bisa ketinggalan. Pastikan di kode aslinya sebelum mengubah.
+- Jika kode PHP atau JavaScript berubah, jalankan `graphify update .` sekali sebelum push terakhir, bukan setiap edit. Perintah ini gratis. Jangan menjalankan `/graphify` ulang tanpa izin jonjon, karena mahal.
+- Jika graphify tidak terpasang, lanjut tanpa alat ini.
