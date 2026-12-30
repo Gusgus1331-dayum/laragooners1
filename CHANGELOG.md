@@ -1,5 +1,19 @@
 # Catatan Versi
 
+## v2.0.1 - 30 Desember 2026
+
+Peta proyek untuk membantu Claude mencari kode. Tampilan dan fitur portal tidak berubah.
+
+Tim cukup `git pull`. Tidak perlu `composer install` atau `php spark migrate`, dan tidak ada yang perlu dites di browser.
+
+### Ditambah
+- Peta proyek dan laporannya di `graphify-out/`, dibuat dengan alat bernama graphify. Tim tidak perlu memasang alat ini.
+- Aturan pakai peta itu untuk Claude, di `CLAUDE.md` dan folder `.claude/`.
+
+### Diubah
+- Berkas sementara graphify tidak ikut ke Git.
+- Catatan kata sandi admin lama di `docs/STATUS.md` diperbarui: sudah tidak dipakai akun mana pun di laptop jonjon. Laptop lain yang memasang portal ini perlu mengganti `seed.demo.password` sendiri.
+
 ## v2.0 - 29 Desember 2026
 
 Mahasiswa langsung masuk dengan NIM tanpa mendaftar. Portal juga diperiksa keamanannya, dan halaman masuk, profil, detail kegiatan, serta dashboard ditata ulang.

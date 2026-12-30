@@ -1,6 +1,6 @@
 # Status Kerja
 
-Diperbarui: 29 Desember 2026
+Diperbarui: 30 Desember 2026
 
 ## Selesai
 Fase 1 lengkap. v0.1 sampai v0.4 sudah ada di `main` (v0.4 digabung 28 Desember 2026 setelah "oke" jonjon).
@@ -103,11 +103,13 @@ v2.0 `claude/blissful-maxwell-ydxr9x`: keamanan dan penataan ulang (FR-P03, P05,
 - Sertifikat menjadi pilihan per kegiatan. Kegiatan lama: tidak ada, kecuali yang sertifikatnya sudah pernah diterbitkan.
 - Semua tes lulus. `.htaccess` dicoba di Apache Linux. Tampilan dicek di Chromium pada 360, 768, 1280 px dan dua mode. Belum dicek di Laragon, Firefox, Safari, dan HP sungguhan.
 
+v2.0.1 `alat/graphify`: peta proyek graphify untuk membantu Claude mencari kode. Digabung ke `main` 30 Desember 2026 setelah "oke" jonjon. Fitur portal tidak berubah, tidak perlu migrasi.
+
 ## Sedang dikerjakan
 Tidak ada.
 
 ## Pertanyaan atau tugas untuk jonjon
-- Setelah v2.0: isi `seed.demo.password` baru di `.env`, lalu jalankan `php spark db:seed DemoUsersSeeder`. Kata sandi admin lama masih terbaca di riwayat Git.
+- Kata sandi admin lama di riwayat Git sudah tidak dipakai akun mana pun di laptop jonjon (dicek 30 Desember 2026). Komputer lain yang memasang portal ini perlu mengganti `seed.demo.password` sendiri.
 - Sebelum portal dipasang di internet: `CI_ENVIRONMENT = production` dan HTTPS. Email pengunjung luar belum diverifikasi.
 - Kata sandi awal semua mahasiswa sama. Yang tahu kata sandi itu bisa masuk ke akun yang belum pernah dipakai, jadi sebelum memakai data asli perlu kata sandi awal yang berbeda tiap orang.
 - Akun mahasiswa hasil daftar sendiri sebelum v2.0 tetap ada. Nonaktifkan yang tidak dikenal lewat menu Peserta.
