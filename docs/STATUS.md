@@ -107,7 +107,7 @@ v2.0 `claude/blissful-maxwell-ydxr9x`: keamanan dan penataan ulang (FR-P03, P05,
 Branch `alat/graphify`: peta proyek graphify untuk membantu Claude mencari kode. Fitur portal tidak berubah, tidak perlu migrasi. Menunggu "oke" jonjon.
 
 ## Pertanyaan atau tugas untuk jonjon
-- Setelah v2.0: isi `seed.demo.password` baru di `.env`, lalu jalankan `php spark db:seed DemoUsersSeeder`. Kata sandi admin lama masih terbaca di riwayat Git.
+- Kata sandi admin lama di riwayat Git sudah tidak dipakai akun mana pun di laptop jonjon (dicek 30 Desember 2026). Komputer lain yang memasang portal ini perlu mengganti `seed.demo.password` sendiri.
 - Sebelum portal dipasang di internet: `CI_ENVIRONMENT = production` dan HTTPS. Email pengunjung luar belum diverifikasi.
 - Kata sandi awal semua mahasiswa sama. Yang tahu kata sandi itu bisa masuk ke akun yang belum pernah dipakai, jadi sebelum memakai data asli perlu kata sandi awal yang berbeda tiap orang.
 - Akun mahasiswa hasil daftar sendiri sebelum v2.0 tetap ada. Nonaktifkan yang tidak dikenal lewat menu Peserta.
