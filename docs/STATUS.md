@@ -105,8 +105,10 @@ v2.0 `claude/blissful-maxwell-ydxr9x`: keamanan dan penataan ulang (FR-P03, P05,
 
 v2.0.1 `alat/graphify`: peta proyek graphify untuk membantu Claude mencari kode. Digabung ke `main` 30 Desember 2026 setelah "oke" jonjon. Fitur portal tidak berubah, tidak perlu migrasi.
 
+v2.0.2 `alat/graphify-hemat`: graphify hanya dipakai untuk logika, tidak untuk tampilan, dan pengingat otomatisnya dicabut. Digabung ke `main` 30 Desember 2026 setelah "oke" jonjon. Tidak perlu migrasi.
+
 ## Sedang dikerjakan
-Branch `alat/graphify-hemat`: graphify hanya dipakai untuk logika, tidak untuk tampilan, dan pengingat otomatisnya dicabut supaya hemat token. Fitur portal tidak berubah. Menunggu "oke" jonjon.
+Tidak ada.
 
 ## Pertanyaan atau tugas untuk jonjon
 - Kata sandi admin lama di riwayat Git sudah tidak dipakai akun mana pun di laptop jonjon (dicek 30 Desember 2026). Komputer lain yang memasang portal ini perlu mengganti `seed.demo.password` sendiri.
