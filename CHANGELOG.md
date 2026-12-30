@@ -1,5 +1,18 @@
 # Catatan Versi
 
+## v2.0.2 - 30 Desember 2026
+
+Claude memakai peta proyek hanya saat memang menghemat token. Tampilan dan fitur portal tidak berubah.
+
+Tim cukup `git pull`. Tidak perlu `composer install` atau `php spark migrate`, dan tidak ada yang perlu dites di browser.
+
+### Diubah
+- Peta proyek dipakai untuk mengubah logika seperti login, kuota, dan sertifikat. Untuk tampilan, Claude langsung membuka filenya.
+- Peta diperbarui sekali sebelum push terakhir, bukan setiap perubahan. Membuat ulang peta dari nol perlu izin jonjon.
+
+### Dihapus
+- Pengingat otomatis graphify, karena berjalan setiap kali Claude mencari atau membuka file.
+
 ## v2.0.1 - 30 Desember 2026
 
 Peta proyek untuk membantu Claude mencari kode. Tampilan dan fitur portal tidak berubah.

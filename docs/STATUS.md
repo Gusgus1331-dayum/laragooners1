@@ -105,6 +105,8 @@ v2.0 `claude/blissful-maxwell-ydxr9x`: keamanan dan penataan ulang (FR-P03, P05,
 
 v2.0.1 `alat/graphify`: peta proyek graphify untuk membantu Claude mencari kode. Digabung ke `main` 30 Desember 2026 setelah "oke" jonjon. Fitur portal tidak berubah, tidak perlu migrasi.
 
+v2.0.2 `alat/graphify-hemat`: graphify hanya dipakai untuk logika, tidak untuk tampilan, dan pengingat otomatisnya dicabut. Digabung ke `main` 30 Desember 2026 setelah "oke" jonjon. Tidak perlu migrasi.
+
 ## Sedang dikerjakan
 Tidak ada.
 
