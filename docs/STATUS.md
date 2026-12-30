@@ -103,8 +103,10 @@ v2.0 `claude/blissful-maxwell-ydxr9x`: keamanan dan penataan ulang (FR-P03, P05,
 - Sertifikat menjadi pilihan per kegiatan. Kegiatan lama: tidak ada, kecuali yang sertifikatnya sudah pernah diterbitkan.
 - Semua tes lulus. `.htaccess` dicoba di Apache Linux. Tampilan dicek di Chromium pada 360, 768, 1280 px dan dua mode. Belum dicek di Laragon, Firefox, Safari, dan HP sungguhan.
 
+v2.0.1 `alat/graphify`: peta proyek graphify untuk membantu Claude mencari kode. Digabung ke `main` 30 Desember 2026 setelah "oke" jonjon. Fitur portal tidak berubah, tidak perlu migrasi.
+
 ## Sedang dikerjakan
-Branch `alat/graphify`: peta proyek graphify untuk membantu Claude mencari kode. Fitur portal tidak berubah, tidak perlu migrasi. Menunggu "oke" jonjon.
+Tidak ada.
 
 ## Pertanyaan atau tugas untuk jonjon
 - Kata sandi admin lama di riwayat Git sudah tidak dipakai akun mana pun di laptop jonjon (dicek 30 Desember 2026). Komputer lain yang memasang portal ini perlu mengganti `seed.demo.password` sendiri.
