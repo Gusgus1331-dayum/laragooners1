@@ -1,6 +1,6 @@
 # Status Kerja
 
-Diperbarui: 30 Desember 2026
+Diperbarui: 31 Desember 2026
 
 ## Selesai
 Fase 1 lengkap. v0.1 sampai v0.4 sudah ada di `main` (v0.4 digabung 28 Desember 2026 setelah "oke" jonjon).
@@ -108,7 +108,7 @@ v2.0.1 `alat/graphify`: peta proyek graphify untuk membantu Claude mencari kode.
 v2.0.2 `alat/graphify-hemat`: graphify hanya dipakai untuk logika, tidak untuk tampilan, dan pengingat otomatisnya dicabut. Digabung ke `main` 30 Desember 2026 setelah "oke" jonjon. Tidak perlu migrasi.
 
 ## Sedang dikerjakan
-Tidak ada.
+v2.0.3 `claude/great-cannon-7dddxy`: graphify dicopot dan file yang tidak dipakai dihapus untuk pengumpulan ke dosen. Menunggu "oke" jonjon. Fitur portal tidak berubah, tidak perlu migrasi.
 
 ## Pertanyaan atau tugas untuk jonjon
 - Kata sandi admin lama di riwayat Git sudah tidak dipakai akun mana pun di laptop jonjon (dicek 30 Desember 2026). Komputer lain yang memasang portal ini perlu mengganti `seed.demo.password` sendiri.

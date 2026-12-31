@@ -1,8 +1,6 @@
 # Aturan Desain, Portal Kegiatan Kampus
 
-Berlaku sejak v1.5. Sumber kebenaran: `public/assets/portal.css`. `contoh-d.html` adalah titik awalnya, tetapi gambar dari kode sudah tidak dipakai.
-
-Halaman contoh lain di folder ini (`index.html`, `kegiatan.html`, `portal.css`, dan seterusnya) adalah desain rak buku sebelum v1.5. Simpan sebagai arsip, jangan disalin.
+Berlaku sejak v1.5. Sumber kebenaran: `public/assets/portal.css`.
 
 ## Prinsip
 

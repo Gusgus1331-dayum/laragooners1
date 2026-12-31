@@ -106,14 +106,3 @@ Berlaku saat jonjon menulis "mode malam". Dia sedang tidur dan tidak bisa menjaw
 - **unslop**: sekali di akhir Fase 2 untuk memoles. Palet, font, dan tata letak tidak boleh diubah.
 
 Jika sebuah skill tidak terpasang, lanjut tanpa skill itu dan beri tahu jonjon.
-
-## graphify
-
-Peta proyek ada di `graphify-out/graph.json`. Pakai hanya kalau lebih hemat daripada mencari biasa.
-
-- **Pakai** sebelum mengubah logika yang dipakai di banyak tempat (login, hak akses, kuota, sertifikat, model): `graphify affected "Nama"` atau `graphify explain "Nama"`. Untuk hubungan dua bagian: `graphify path "A" "B"`.
-- **Jangan pakai** untuk tampilan (view, CSS, JavaScript), teks, atau file yang sudah diketahui. Langsung cari dan buka filenya. CSS tidak ada di peta, dan hubungan controller ke view tidak tercatat.
-- `graphify query` hanya untuk pertanyaan luas, dengan `--budget 600`. Jangan membaca `graph.json` atau `GRAPH_REPORT.md` utuh.
-- Peta bisa ketinggalan. Pastikan di kode aslinya sebelum mengubah.
-- Jika kode PHP atau JavaScript berubah, jalankan `graphify update .` sekali sebelum push terakhir, bukan setiap edit. Perintah ini gratis. Jangan menjalankan `/graphify` ulang tanpa izin jonjon, karena mahal.
-- Jika graphify tidak terpasang, lanjut tanpa alat ini.
