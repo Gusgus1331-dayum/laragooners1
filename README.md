@@ -93,6 +93,5 @@ Jangan mengirim kata sandi atau isi file `.env`.
 
 ## Dokumen
 
-- `docs/STATUS.md`: posisi kerja terakhir
 - `docs/PRD-Portal-Kegiatan-Kampus.MD`: fitur dan aturan
 - `docs/desain/desain.md`: aturan tampilan
