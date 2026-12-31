@@ -1,5 +1,20 @@
 # Catatan Versi
 
+## v2.0.3 - 31 Desember 2026
+
+Merapikan proyek untuk dikumpulkan. Tampilan dan fitur portal tidak berubah.
+
+Tim cukup `git pull`. Tidak perlu `composer install` atau `php spark migrate`.
+
+### Diubah
+- Daftar dokumen di `README.md` dan pengantar `docs/desain/desain.md` disesuaikan dengan file yang masih ada.
+
+### Dihapus
+- Alat graphify beserta peta proyeknya (`.claude/` dan `graphify-out/`).
+- Catatan kerja `CLAUDE.md` dan `docs/STATUS.md`.
+- Halaman contoh desain lama di `docs/desain/`. Aturan desainnya tetap ada di `desain.md`.
+- File bawaan CodeIgniter yang tidak dipakai: `builds`, `preload.php`, tes contoh, dan `.gitkeep`.
+
 ## v2.0.2 - 30 Desember 2026
 
 Claude memakai peta proyek hanya saat memang menghemat token. Tampilan dan fitur portal tidak berubah.
